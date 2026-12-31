@@ -28,3 +28,5 @@ camera gimbal, antenna tracker etc.
     Configure Motor Range (optional) <set-motor-range>
     Failsafe Mechanisms <failsafe-landing-page>
     Flight Modes <flight-modes>
+
+.. note:: Following each of the above steps followed by :ref:`the instructions for first flights and tuning here <flying-arducopter>` will usually result in a safe setup and tuning process and adequate tune for most users. Alternatively consider using the `Methodic Configurator <https://ardupilot.github.io/MethodicConfigurator/>`__ for step-by-step setup

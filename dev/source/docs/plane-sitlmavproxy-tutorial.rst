@@ -54,8 +54,8 @@ The *MAVProxy Command Prompt*, *Console* and *Map* should be arranged
 conveniently so you can observe the status and send commands at the same
 time.
 
-.. image:: ../images/mavproxy_sitl_console_and_map.jpg
-    :target: ../_images/mavproxy_sitl_console_and_map.jpg
+.. image:: ../images/mavproxy_sitl_console_and_map_plane.jpg
+    :target: ../_images/mavproxy_sitl_console_and_map_plane.jpg
 
 Taking off
 ==========
@@ -71,7 +71,7 @@ command as shown below (this mission contains the takeoff command):
 
 ::
 
-    wp load ..\Tools\autotest\Generic_Missions\CMAC-circuit.txt
+    wp load ../Tools/autotest/Generic_Missions/CMAC-circuit.txt
     wp list
 
 Once the mission is loaded you can take off by arming the throttle and
@@ -155,8 +155,8 @@ the map:
 
 #. Right-click on the map and then select **Mission \| Draw**.
 
-   .. figure:: ../images/MAVProxyCopter_Mission_Draw.jpg
-      :target: ../_images/MAVProxyCopter_Mission_Draw.jpg
+   .. figure:: ../images/MAVProxyPlane_Mission_Draw.jpg
+      :target: ../_images/MAVProxyPlane_Mission_Draw.jpg
 
       MAVProxy: Draw Mission Menu
 
@@ -215,8 +215,8 @@ First change the mode:
 The easiest way to set a target point is to right-click on the map where
 you want to go, select **Fly to**, and then enter the target altitude.
 
-.. figure:: ../images/MAVProxyCopter_flyto.jpg
-   :target: ../_images/MAVProxyCopter_flyto.jpg
+.. figure:: ../images/MAVProxyPlane_flyto.jpg
+   :target: ../_images/MAVProxyPlane_flyto.jpg
 
    MAVProxy: Fly toLocation
 
@@ -243,7 +243,7 @@ movement of the vehicle (and move it to a safe location if control is
 lost). Plane allows you to specify an arbitrarily shaped region on the
 map for the fence, and an upper and lower altitude. If the fence is
 breached, Plane will fly to the centre of the fence and circle (or a
-rally poin)t. :ref:`Geo-Fencing in Plane <plane:geofencing>`
+rally point). :ref:`Geo-Fencing in Plane <plane:geofencing>`
 describes the fence in more detail.
 
 The fence behaviour is set using the :ref:`Plane Fence Parameters <plane:FENCE_ACTION>`.
@@ -311,7 +311,7 @@ Creating the fence is very similar to creating a waypoint mission:
 
 Instead of flying to the centre of the fence you can instead add a
 :ref:`rally point <plane:common-rally-points>`
-to the map and fly to it by enabling the parameter ``FENCE_RET_RALLY``.
+to the map and fly to it by enabling the parameter :ref:`FENCE_RET_RALLY<plane:FENCE_RET_RALLY>`.
 
 Testing the vehicle
 ===================

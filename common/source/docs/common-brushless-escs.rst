@@ -18,16 +18,16 @@ PWM ESCs use a periodic input pulse of width typically between 1000uS and 2000uS
 
 [site wiki="copter"]
 - Set :ref:`MOT_PWM_TYPE <MOT_PWM_TYPE>` to 0/Normal (the default) and reboot the autopilot
-- :ref:`MOT_PWM_MIN <MOT_PWM_MIN>` and :ref:`MOT_PWM_MAX <MOT_PWM_MAX>` specify the PWM range sent to motors (e.g. where :ref:`SERVOx_FUNCTION <SERVO1_FUNCTION>` = "Motor1", "Motor2", etc).  See :ref:`ESC Calibration <esc-calibration>` for info on aligning the autopilot's output range with the ESC's input range.
+- :ref:`MOT_PWM_MIN <MOT_PWM_MIN>` and :ref:`MOT_PWM_MAX <MOT_PWM_MAX>` specify the PWM range sent to motors (e.g. where ``SERVOx_FUNCTION`` = "Motor1", "Motor2", etc).  See :ref:`ESC Calibration <esc-calibration>` for info on aligning the autopilot's output range with the ESC's input range.
 [/site]
 [site wiki="rover"]
 - Set :ref:`MOT_PWM_TYPE <MOT_PWM_TYPE>` to 0/Normal (the default) and reboot the autopilot
-- The PWM range for each channel is specified by the corresponding :ref:`SERVOx_MIN <SERVO3_MIN>` and :ref:`SERVOx_MAX <SERVO3_MAX>` parameters.
+- The PWM range for each channel is specified by the corresponding ``SERVOx_MIN`` and ``SERVOx_MAX`` parameters.
 [/site]
 [site wiki="plane"]
-- Forward motors will use normal PWM unless OneShot (see below) or :ref:`DShot <common-dshot-escs>` has been enabled.  The PWM range for each channel is specified by the corresponding :ref:`SERVOx_MIN <SERVO3_MIN>` and :ref:`SERVOx_MAX <SERVO3_MAX>` parameters.
+- Forward motors will use normal PWM unless OneShot (see below) or :ref:`DShot <common-dshot-escs>` has been enabled.  The PWM range for each channel is specified by the corresponding ``SERVOx_MIN`` and ``SERVOx_MAX`` parameters.
 - VTOL motors will use normal PWM when :ref:`Q_M_PWM_TYPE <Q_M_PWM_TYPE>` is 0/Normal (the default).  The PWM range is specified by the :ref:`Q_M_PWM_MIN <Q_M_PWM_MIN>` and :ref:`Q_M_PWM_MAX <Q_M_PWM_MAX>` parameters
-- See :ref:`ESC Calibration <guide-esc-calibration>` for info on aligning the autopilot's output range with the ESC's input range.
+- See :ref:`ESC Calibration <common-esc-calibration>` for info on aligning the autopilot's output range with the ESC's input range.
 
 .. note:: The autopilot should be re-booted after changing the protocol type.
 [/site]
@@ -74,7 +74,7 @@ The OneShot125 (sometimes confusingly shortened to just OneShot) protocol is sim
 - VTOL motors will use OneShot125 if :ref:`Q_M_PWM_TYPE <Q_M_PWM_TYPE>` is 2 (OneShot125)
 [/site]
 
-If using an autopilot with an IOMCU (e.g. Pixhawk, CubeOrange) the ESCs should be connected to the AUX outputs and the corresponding :ref:`SERVOx_FUNCTION <SERVO9_FUNCTION>` values should be set to "Motor1", etc.  This can be most easily done using Mission Planner's "Servo Output" page
+If using an autopilot with an IOMCU (e.g. Pixhawk, CubeOrange) the ESCs should be connected to the AUX outputs and the corresponding ``SERVOx_FUNCTION`` values should be set to "Motor1", etc.  This can be most easily done using Mission Planner's "Servo Output" page
 
 .. image:: ../../../images/dshot-setup-mp-servooutput.png
 
@@ -95,6 +95,6 @@ While all the servo/motor outputs of an ArduPilot autopilot are capable of Norma
 
 #. Groups of outputs sharing a common timer, MUST have the same advanced configuration. Usually, these are specified in the autopilot's hardware description linked from the :ref:`common-autopilots` page. For example, if an output is configured for OneShot125 in a group, then you cannot use another output in that group for Normal PWM ESC **or** normal PWM servo operation.
 
-.. note:: Everytime the autopilot initializes, it sends the "RC Banner" to the ground control station, showing which outputs are PWM, OneShot, OneShot125 or DShot. The remaining higher numbered outputs are assigned as GPIOs.
+.. note:: Every time the autopilot initializes, it sends the "RC Banner" to the ground control station, showing which outputs are PWM, OneShot, OneShot125 or DShot. The remaining higher numbered outputs are assigned as GPIOs.
 
 .. image:: ../../../images/RCOutbanner.jpg

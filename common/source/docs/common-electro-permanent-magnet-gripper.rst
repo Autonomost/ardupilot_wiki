@@ -1,8 +1,8 @@
 .. _common-electro-permanent-magnet-gripper:
 
-=========================================
-Electro Permanent Magnet Gripper (EPM688)
-=========================================
+========================================================
+Electro Permanent Magnet Gripper (EPM688) (discontinued)
+========================================================
 
 This article shows how to use the `Electro Permanent Magnet Gripper (EPM688) <http://nicadrone.com/index.php?id_product=13&controller=product>`__
 with ArduPilot.
@@ -33,12 +33,14 @@ Connecting to a Pixhawk
 The EPM is connected to the Pixhawk in the same way as a
 :ref:`servo <common-servo>`.
 
--  If using Copter, Connect the EPM to AUX OUT 1, 2, 3 or 4.  MAIN OUT 1
+-  If using Copter, connect the EPM to AUX OUT 1 ~ 6.  MAIN OUT 1
    ~ 8 cannot be used because the EPM does not accept the 400hz update
-   rate.  AUX OUT 5 an 6 cannot be used because they are reserved for
-   :ref:`Relays <common-relay>`.
+   rate.
+-  If an output has been set up as a GPIO for a :ref:`Relay <common-relay>`
+   (its ``SERVOx_FUNCTION`` set to "-1"), it must be given back a servo
+   function, and its ``RELAYx_PIN`` set to -1, before it can drive the EPM.
 -  If using Plane or Rover where all pwm pins update at 50hz, any unused
-   MAIN OUT or AUX OUT 1 ~ 4 may be used.
+   MAIN OUT or AUX OUT 1 ~ 6 may be used.
 -  A BEC or ESC should be used that can provide 600milliamps of current
    at 5V for the short period that the gripper is first activated to
    latch onto the cargo.
@@ -83,9 +85,9 @@ bring the switch high and then return the switch to neutral.
 To release the cargo, momentarily bring the switch low and then return
 it to neutral.
 
-Note: the :ref:`Copter Ch7/Ch8 switch <copter:channel-7-and-8-options>`
-includes options for the EPM but these unfortunately do not function
-properly.
+Note: the :ref:`Copter auxiliary switch <copter:common-auxiliary-functions>`
+Gripper option can be assigned to the EPM but these unfortunately do
+not function properly.
 
 Note: it is also possible (if using an older style, non ppm-sum
 receiver) to directly connect one signal wire from the receiver to the
@@ -117,9 +119,8 @@ Parameters List and set the :ref:`SERVO9_FUNCTION<SERVO9_FUNCTION>` (or RC9_FUNC
 Note that if the EPM is connected to Pixhawk's AUX OUT 2 then
 :ref:`SERVO10_FUNCTION<SERVO10_FUNCTION>` (or RC10_FUNCTION) should be set instead, etc.
 
-Create the mission you wish to fly and add pairs of ``DO_SET_SERVO``
-commands to grip or release the cargo and then return the EPM to
-neutral.
+Create the mission you wish to fly and add pairs of ``DO_GRIPPER``
+commands to grip or release the cargo .The EPM is returned to neutral after each command.
 
 -  "Ser No" should be set according to which output the EPM is connected
    to (i.e. "9" = Pixhawk's AUX OUT 1, "10" = APM2's RC10).
@@ -129,7 +130,7 @@ neutral.
 .. image:: ../../../images/EPM_Mission.jpg
     :target: ../_images/EPM_Mission.jpg
 
-In the example above the vehicle takes off to 20m, flies west 150m where
+In the example above the vehicle takes off to 20ft, flies west 548ft where
 it delays for 5 seconds, releases the cargo, delays another 5 seconds
 and then returns home.
 
@@ -205,5 +206,6 @@ will also provide power the CPU and may hide any voltage disturbance.
 User Video
 ==========
 
-..  youtube:: _iyTo9H7HAk#t=190
+..  youtube:: _iyTo9H7HAk
     :width: 100%
+    :url_parameters: ?start=190

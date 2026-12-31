@@ -11,8 +11,9 @@ Supported Protocols
 ===================
 
 `I2C <https://en.wikipedia.org/wiki/I%C2%B2C>`__, `SPI <https://en.wikipedia.org/wiki/Serial_Peripheral_Interface_Bus>`__,
-`UART (aka Serial) <https://en.wikipedia.org/wiki/Universal_asynchronous_receiver/transmitter>`__ and `CANBUS <https://en.wikipedia.org/wiki/CAN_bus>`__ (in particular UAVCAN) protocols are supported.
-If you plan to write a new driver, you will likely need to refer to the sensor's datasheet in order to determine which protocol it uses.
+`UART (aka Serial) <https://en.wikipedia.org/wiki/Universal_asynchronous_receiver/transmitter>`__ and `CANBUS <https://en.wikipedia.org/wiki/CAN_bus>`__ (in particular UAVCAN/DroneCAN) protocols are supported.
+
+If you plan to write a new driver, you will likely need to refer to the sensor's datasheet in order to determine which protocol it uses. Alternatively, you could utilize an intermediary node to move the necessary data back to the autopilot. 
 
 I2C
 ---
@@ -89,17 +90,42 @@ Vehicle Code and Front-End Example
 ==================================
 
 The example below shows how the Copter vehicle code pulls data from range finder (aka sonar, lidar) drivers.
-The Copter code's `scheduler <https://github.com/ArduPilot/ardupilot/blob/master/ArduCopter/Copter.cpp#L107>`__ calls the vehicle's read_rangefinder() method at 20Hz.
-Below is a picture of this method, the latest version can be seen in the `sensors.cpp <https://github.com/ArduPilot/ardupilot/blob/master/ArduCopter/sensors.cpp>`__ file.
+The Copter code's `scheduler <https://github.com/ArduPilot/ardupilot/blob/master/ArduCopter/Copter.cpp#L170>`__ calls the vehicle's read_rangefinder() method at 20Hz.
+Below is this method, the latest version can be seen in the `sensors.cpp <https://github.com/ArduPilot/ardupilot/blob/master/ArduCopter/sensors.cpp#L25>`__ file.
 The rangefinder.update() method is a call into the driver's front-end.
 
-.. image:: ../images/code-overview-sensor-driver1.png
+.. code:: cpp
 
-Below is the range finder driver's front-end `update method <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_RangeFinder/AP_RangeFinder.cpp#L289>`__.
+    void Copter::read_rangefinder(void)
+    {
+        rangefinder.update();
+
+        rangefinder_state.update();
+        rangefinder_up_state.update();
+        // ...
+    }
+
+Below is the range finder driver's front-end `update method <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_RangeFinder/AP_RangeFinder.cpp#L253>`__.
 This gives the driver a chance to do any general processing it might want to within the main thread.
 Each back-end's update method is called in turn.
 
-.. image:: ../images/code-overview-sensor-driver2.png
+.. code:: cpp
+
+    void RangeFinder::update(void)
+    {
+        for (uint8_t i=0; i<num_instances; i++) {
+            if (drivers[i] != nullptr) {
+                if ((Type)params[i].type.get() == Type::NONE) {
+                    // allow user to disable a rangefinder at runtime
+                    state[i].status = Status::NotConnected;
+                    state[i].range_valid_count = 0;
+                    continue;
+                }
+                drivers[i]->update();
+            }
+        }
+        // ...
+    }
 
 UART/Serial Back-End Example
 ============================

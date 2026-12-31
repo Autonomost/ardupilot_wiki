@@ -1,8 +1,8 @@
 .. _common-minim-osd-quick-installation-guide:
 
-==================================
-Minim OSD Quick Installation Guide
-==================================
+========================================
+Minim/MWOSD OSD Quick Installation Guide
+========================================
 
 `MinimOSD <https://code.google.com/archive/p/arducam-osd/wikis/minimosd.wiki>`__
 "On-Screen Display" is a small circuit board that pulls telemetry data
@@ -19,7 +19,7 @@ Connect the MinimOSD to the any of the autopilot's serial ports as shown below. 
 .. image:: ../../../images/MinimOSD_Pixhawk.jpg
     :target: ../_images/MinimOSD_Pixhawk.jpg
 
-Set :ref:`SERIALx_PROTOCOL <SERIAL2_PROTOCOL>` = 1 (MAVLink1) because MinimOSD does not understand MAVLink2
+Set ``SERIALx_PROTOCOL`` = 1 (MAVLink1) because MinimOSD does not understand MAVLink2
 
 Basic wiring Diagram
 ====================
@@ -69,12 +69,13 @@ Core functionality is broadly similar between the two firmwares.
 
 
 MWOSD
-===============================
+=====
 
 * The project is located `here <https://github.com/ShikOfTheRa/scarab-osd>`__.
 * The documentation is located `here <https://github.com/ShikOfTheRa/scarab-osd/wiki>`__.
 * The support thread is located `here <https://fpvlab.com/forums/showthread.php?34250-MWOSD-for-BETAFLIGHT-CLEANFLIGHT-RACEFLIGHT-PIXHAWK-KISS-DRONIN-INAV-and-others>`__.
 
+.. note:: MWOSD not has a DisplayPort Mode
 
 MWOSD is a very popular OSD which has been around for many years initially supporting the muiltiwii based autopilots - iNav, betaflight, etc. Recent versions now provides full support for ArduPilot based FC.
 
@@ -105,8 +106,7 @@ The following links contain a quick start overview and an ardupilot specific ins
 - https://github.com/ShikOfTheRa/scarab-osd/wiki/MAVLINK-installation
 
 MinimOSD-extra NG
-===============================
-
+=================
 * The project is located `here <https://github.com/night-ghost/minimosd-extra>`__.
 * The documentation is located `here <https://github.com/night-ghost/minimosd-extra/wiki>`__.
 * The support thread is located `here <https://www.rcgroups.com/forums/showthread.php?2591835-New-MinimOSD-fork>`__.
@@ -123,7 +123,7 @@ Some of the differences from the old traditional firmware are:
 * 4 screens instead of 2
 * Individual control of sign icon visibility of each panel per screen
 * voltage, current & RSSI can be measured on external pins (which can be found on some MinimOSD boards)
-* TLOG player in configurator - now settings can be checked without working plane/copter!
+* TLOG player in configurator - now settings can be checked without working plane,copter!
 * Small panels can be placed in unused areas of big panels
 * RADAR (like in MiniNAZAosd) and ILS in Horizon, can be enabled individually
 * Horizon angles can be adjusted via configurator, independently for PAL and NTSC
@@ -175,7 +175,7 @@ The minimOSD w/ KV team mod is adds extra analogue/digital IO pins for direct vo
 
 The Micro MinimOSD board is only 15mm x 15mm and is ideal for micro UAV projects.
 
-The AEROMAX is slightly smaller than tradional minimOSD, has the additional KV mods,further I/O pins, a more efficient power consumption and a hardware IC that is far more resilient to power fluctuations providing a cleaner image.
+The AEROMAX is slightly smaller than traditional minimOSD, has the additional KV mods,further I/O pins, a more efficient power consumption and a hardware IC that is far more resilient to power fluctuations providing a cleaner image.
 
 .. image:: ../../../images/MinimOSD_Micro.jpg
     :target: ../_images/MinimOSD_Micro.jpg

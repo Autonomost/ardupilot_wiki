@@ -1,11 +1,15 @@
 .. _common-scripted-aerobatics:
 
+[copywiki destination="plane"]
 ===================
 Scripted Aerobatics
 ===================
 
+.. role:: unsupported-strong(strong)
+   :class: unsupported
 
-.. note:: this capability is in ArduPlane 4.2 and higher
+
+.. note:: **ARCHIVED:** This page applies to firmware versions prior to 4.4. See :ref:`common-scripted-aerobatics-4.4` for current firmware.
 
 ArduPilot has the capability of executing aerobatics from a LUA script. Either via AUTO mode mission items, or via scripts executed in many normal plane flight modes, usually controlled via a transmitter switch and selection RC channels.
 
@@ -18,55 +22,36 @@ The SCRIPT_TIME waypoint type allows for a :ref:`LUA<common-lua-scripts>` script
 
 The format of the SCRIPT_TIME item is:
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Mission Planner Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>param1</strong></td>
-   <td>
-   </td>
-   <td>Command ID number, accessible from running script to identify requested maneuver</td>
-   </tr>
-   <tr>
-   <td><strong>param2</strong></td>
-   <td></td>
-   <td>Maximu time in seconds before next mission item is processed</td>
-   </tr>
-   <tr>
-   <td><strong>param3</strong></td>
-   <td></td>
-   <td>Parameter which is accessible from running script for maneuver use a first variable.</td>
-   </tr>
-   <tr>
-   <td><strong>param4</strong></td>
-   <td></td>
-   <td>Parameter which is accessible from running script for maneuver use as a second variable..</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param5</strong></td>
-   <td>Lat</td>
-   <td>Target latitude</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param6</strong></td>
-   <td>Lon</td>
-   <td>Target longitude</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>param7</strong></td>
-   <td>Alt</td>
-   <td>Target altitude</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Command Field
+     - Mission Planner Field
+     - Description
+   * - **param1**
+     -
+     - Command ID number, accessible from running script to identify requested maneuver
+   * - **param2**
+     -
+     - Maximu time in seconds before next mission item is processed
+   * - **param3**
+     -
+     - Parameter which is accessible from running script for maneuver use a first variable.
+   * - **param4**
+     -
+     - Parameter which is accessible from running script for maneuver use as a second variable..
+   * - :unsupported-strong:`param5`
+     - Lat
+     - Target latitude
+   * - :unsupported-strong:`param6`
+     - Lon
+     - Target longitude
+   * - :unsupported-strong:`param7`
+     - Alt
+     - Target altitude
 
-A LUA script would need to be running when the above mission command is encountered to recognize that it needs to take control, and start sending pitch/roll/yaw rate inputs into the flight controller to control its attitude and/or trajectory. It can use the two variable input parameters of the command to control aspects of the maneuver, such as rate of rolls/loops, repeat counts, time for certain segments of the maneuver, etc. An example is provided in the LUA Scripting examples directory called `plane_aerobatics.lua <https://github.com/ArduPilot/ardupilot/tree/master/libraries/AP_Scripting/examples/Aerobatics/Missions>`__ for several types of tricks.
+A LUA script would need to be running when the above mission command is encountered to recognize that it needs to take control, and start sending pitch/roll/yaw rate inputs into the autopilot to control its attitude and/or trajectory. It can use the two variable input parameters of the command to control aspects of the maneuver, such as rate of rolls/loops, repeat counts, time for certain segments of the maneuver, etc. An example is provided in the LUA Scripting examples directory called `plane_aerobatics.lua <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_Scripting/applets/Aerobatics/FixedWing/plane_aerobatics.lua>`__ for several types of tricks.
 
 The execution of a script running during the NAV_SCRIPT_TIME item can easily be interrupted by switching modes out of AUTO.
 
@@ -87,7 +72,7 @@ In addition to allowing LUA scripts to take over the vehicles rate controllers d
 
 - Enable the  feature with a specific call "vehicle:nav_scripting_enable(..)" which returns a boolean indicating  success or failure.
 
-- Call the "vehicle:set_target_throttle_rpy(....)" function regularly (at least every 50ms) to set the roll/pitch/yaw rates and throttle percentage. Failure to do so, will disable the control overide and return control to the original flight mode. Changing flight modes also disables script control.
+- Call the "vehicle:set_target_throttle_rpy(....)" function regularly (at least every 50ms) to set the roll/pitch/yaw rates and throttle percentage. Failure to do so, will disable the control override and return control to the original flight mode. Changing flight modes also disables script control.
 
 This allows the implementation of "Tricks on a Switch" where an activation switch driving an RC channel is used to enable an aerobatics trick script, which is selected by another RC channel. An example system is given `here <https://github.com/ArduPilot/ardupilot/tree/master/libraries/AP_Scripting/examples/Aerobatics/Via_Switch>`_.
 
@@ -118,4 +103,13 @@ Setup Instructions for Example Tricks on a Switch Scripts
 - You can bail out of the trick by putting activation switch low, change modes, or set selector to 0
 
 Remember: ALTITUDE IS YOUR FRIEND! dont attempt your first one below 200feet! and FPV is a good way to try it out first, if you have trouble with seeing the vehicle at that altitude.
-[copywiki destination="plane"]
+
+Tuning for Aerobatics
+=====================
+
+Normal ArduPilot Autotune provides a safe, stable PID tune for most vehicles. As such, its not optimized for precision aerobatics which require a tight tune. See below:
+
+.. toctree::
+   :maxdepth: 1
+
+   Aerobatic Tuning <common-aerobatics-tuning>

@@ -4,7 +4,7 @@
 Mamba Basic F405 Flight Controllers
 ===================================
 
-The Mamba Basic line of flight controllers are produced by [Diatone](https://www.diatone.us).
+The Mamba Basic line of autopilots are produced by [Diatone](https://www.diatone.us).
 
 Features
 ========
@@ -14,6 +14,24 @@ Features
  - AT7456E OSD
  - 4 UARTs
  - 4 PWM outputs
+
+Barometer-less Operation
+========================
+
+This autopilot does not include a barometer sensor for altitude information and therefore has restricted modes of operation:
+
+Plane
+-----
+An altitude source must be provided for any operation. Attach a GPS and follow the instructions in [site wiki="plane,copter,rover"]:ref:`common-gps-for-alt`\ [/site][site wiki="blimp"]:ref:`copter:common-gps-for-alt`\ [/site][site wiki="sub"]Using GPS for Altitude Sensing[/site].
+
+Copter
+------
+Arming and operation in ACRO and STABILIZE modes is possible. It is also possible to arm and fly in ALTHOLD, but altitude hold performance relies on accelerometer/gyro exclusively and could be exceptionally poor, even resulting in a crash so is not recommended. As with Plane you can use a GPS for altitude data, but Rangefinders and Beacons can also be used and the ``EK3_SRCx_POSZ`` parameters set appropriately.
+
+Rover
+-----
+Rover does not require an altitude source and the ``EK3_SRCx_POSZ`` parameters can be set to "0"
+
 
 Where to Buy
 ============
@@ -69,7 +87,7 @@ Any UART can be used for RC system connections in ArduPilot also, and is compati
 OSD Support
 ===========
 
-The Mamba F405 MK2 has an integrated OSD enabled by :ref:`OSD_TYPE<OSD_TYPE>` =` 1 (MAX7456 driver).
+The Mamba F405 MK2 has an integrated OSD enabled by [site wiki="plane,copter,rover,sub"]:ref:`OSD_TYPE<OSD_TYPE>`\ [/site][site wiki="blimp"]:ref:`OSD_TYPE<copter:OSD_TYPE>`\ [/site] =` 1 (MAX7456 driver).
 
 PWM Output
 ==========
@@ -91,15 +109,15 @@ LiPo batteries. An external current sense input is also provided.
 The correct battery setting parameters are:
 
  - :ref:`BATT_MONITOR<BATT_MONITOR>` = 3 for voltage only or = 4 if external current sense is also used.
- - :ref:`BATT_VOLT_PIN<BATT_VOLT_PIN>` = 11
- - :ref:`BATT_VOLT_MULT<BATT_VOLT_MULT>` = 11.0
- - :ref:`BATT_CURR_PIN<BATT_CURR_PIN>` = 13
- - :ref:`BATT_AMP_PERVLT<BATT_AMP_PERVLT>` depends on external current sensor used
+ - :ref:`BATT_VOLT_PIN<BATT_VOLT_PIN__AP_BattMonitor_Analog>` = 11
+ - :ref:`BATT_VOLT_MULT<BATT_VOLT_MULT__AP_BattMonitor_Analog>` = 11.0
+ - :ref:`BATT_CURR_PIN<BATT_CURR_PIN__AP_BattMonitor_Analog>` = 13
+ - :ref:`BATT_AMP_PERVLT<BATT_AMP_PERVLT__AP_BattMonitor_Analog>` depends on external current sensor used
 
 Compass
 =======
 
-The Mamba Basic flight controllers do not have a builting compass, but you can attach an external compass using I2C on the SDA and SCL pads or refer to :ref:`common-compassless`.
+The Mamba Basic autopilots do not have a builtin compass, but you can attach an external compass using I2C on the SDA and SCL pads or refer to [site wiki="plane,copter,rover"]:ref:`common-compassless`\ [/site][site wiki="blimp"]:ref:`copter:common-compassless`\ [/site][site wiki="sub"]Compass-less Operation[/site].
 
 Firmware
 ========
@@ -114,4 +132,4 @@ Once the initial firmware is loaded you can update the firmware using
 any ArduPilot ground station software. Updates should be done with the
 ".apj" firmware files.
 
-[copywiki destination="plane,copter,rover,blimp"]
+[copywiki destination="plane,copter,rover,blimp,sub"]

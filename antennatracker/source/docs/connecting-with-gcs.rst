@@ -31,8 +31,8 @@ Connect with a USB cable
 .. image:: ../images/AntennaTracker_ConnectToGCS_USBCable.jpg
     :target: ../_images/AntennaTracker_ConnectToGCS_USBCable.jpg
 
-If the antenna controller is a Pixhawk you can simply connect your
-ground station computer to the Pixhawk using a long micro USB cable.
+You can simply connect your ground station computer to the autopilot
+using a long micro USB cable.
 
 Connect a 2nd pair of radios
 ============================
@@ -47,7 +47,7 @@ the ground station.
 If using a :ref:`SIK radio <copter:common-sik-telemetry-radio>`
 the Net IDs of the radios connecting the Antenna Tracker to the PC
 should be different than the Net IDs for the radio connecting the vehicle
-to the Antenna Tracker. Net IDs can be changed by :ref:`configuring <common-configuring-a-telemetry-radio-using-mission-planner>` them in Mission Planner.
+to the Antenna Tracker. Net IDs can be changed by :ref:`configuring <copter:common-configuring-a-telemetry-radio-using-mission-planner>` them in Mission Planner.
 
 Connect one more radio and use multi-point SiK radio software
 =============================================================

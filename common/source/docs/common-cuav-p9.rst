@@ -1,5 +1,5 @@
 .. _common-cuav-p9:
-[copywiki destination="copter,plane,rover,blimp"]
+[copywiki destination="copter,plane,rover,sub,blimp"]
 =============
 CUAV P9 Radio
 =============
@@ -83,7 +83,7 @@ Connection with Flight Control
 
 .. image:: ../../../images/cuav-radio/connect-to-fc.jpg
 
-V5+/v5 nano/X7/X7 PRO/NORA ： Green connector is connected flight controller's telemetry UART, white connector is connected to P8 radio.
+V5+/v5 nano/X7/X7 PRO/NORA ： Green connector is connected autopilot's telemetry UART, white connector is connected to P8 radio.
 
 
 More information

@@ -4,18 +4,14 @@
 Holybro Kakute F7 and KAKUTE F7 AIO
 ===================================
 
-.. image:: ../../../images/holybro-kakutef7aio.png
-    :target: ../_images/holybro-kakutef7aio.png
+.. image:: ../../../images/holybro-kakutef7aio.jpg
+    :target: ../_images/holybro-kakutef7aio.jpg
 
-*above image and some content courtesy of* `Holybro <http://www.holybro.com/product/59>`__
-
-.. note::
-
-   Support for these two boards are available with Copter-3.6.0 (and higher)
+*above image and some content courtesy of* `Holybro <http://www.holybro.com/product/kakute-f7-aio-v1-5/>`__
 
 .. note::
 
-	Due to flash memory limitations, this board does not include all ArduPilot features.
+    Due to flash memory limitations, this board does not include all ArduPilot features.
         See :ref:`Firmware Limitations <common-limited_firmware>` for details.
 
 Specifications
@@ -125,7 +121,7 @@ FrSky Telemetry is supported using the T6 pin (UART6 transmit). You need to set 
 OSD Support
 ===========
 
-The KakuteF7 AIO supports OSD using :ref:`OSD_TYPE<OSD_TYPE>` 1 (MAX7456 driver).
+The KakuteF7 AIO supports OSD using [site wiki="plane,copter,rover,sub"]:ref:`OSD_TYPE<OSD_TYPE>`\ [/site][site wiki="blimp"]:ref:`OSD_TYPE<copter:OSD_TYPE>`\ [/site] 1 (MAX7456 driver).
 
 PWM Output
 ==========
@@ -152,10 +148,10 @@ LiPo batteries.
 The correct battery setting parameters are:
 
  - :ref:`BATT_MONITOR<BATT_MONITOR>` 4
- - :ref:`BATT_VOLT_PIN<BATT_VOLT_PIN>` 13
- - :ref:`BATT_CURR_PIN<BATT_CURR_PIN>` 12
- - :ref:`BATT_VOLT_MULT<BATT_VOLT_MULT>` 10.1
- - :ref:`BATT_AMP_PERVLT<BATT_AMP_PERVLT>` 17.0
+ - :ref:`BATT_VOLT_PIN<BATT_VOLT_PIN__AP_BattMonitor_Analog>` 13
+ - :ref:`BATT_CURR_PIN<BATT_CURR_PIN__AP_BattMonitor_Analog>` 12
+ - :ref:`BATT_VOLT_MULT<BATT_VOLT_MULT__AP_BattMonitor_Analog>` 10.1
+ - :ref:`BATT_AMP_PERVLT<BATT_AMP_PERVLT__AP_BattMonitor_Analog>` 17.0
 
 Compass
 =======
@@ -186,8 +182,8 @@ Firmware
 Firmware for this board can be found `here <https://firmware.ardupilot.org>`_ in  sub-folders labeled
 "KakuteF7".
 
-Firmware for this board which supports :ref:`bi-directional Dshot <bidir-dshot>` is labeled "KakuteF7-bdshot". 
+Firmware for this board which supports [site wiki="plane,copter,rover,sub"]:ref:`bi-directional Dshot <bidir-dshot>`\ [/site][site wiki="blimp"]:ref:`bi-directional Dshot <copter:bidir-dshot>`\ [/site] is labeled "KakuteF7-bdshot". 
 
-.. note:: Output 5 is disabled in this firmware and Output 6 only supports normal Dshot and PWM.
+.. note:: Output 5 is disabled in bi-directional Dshot firmware and Output 6 only supports normal Dshot and PWM.
 
-[copywiki destination="plane,copter,rover,blimp"]
+[copywiki destination="plane,copter,rover,blimp,sub"]

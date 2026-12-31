@@ -28,8 +28,9 @@ ground station.
 -  `Code can be found here <https://code.google.com/archive/p/vrgimbal/source>`__
 -  Hardware schematics coming soon
 
-..  youtube:: KIqWXnAuKPo#t=25
+..  youtube:: KIqWXnAuKPo
     :width: 100%
+    :url_parameters: ?start=25
 
 .. note::
 
@@ -66,7 +67,7 @@ image above) should turn on immediately.  The gimbal should not be
 touched within the first 10seconds after start-up as it will be
 performing an IMU calibration.  Once the calibration is done the red LED
 (immediately left of the green LED) will come on and the controller will
-attempt to stabilize the cmaera.
+attempt to stabilize the camera.
 
 **LED meanings**
 

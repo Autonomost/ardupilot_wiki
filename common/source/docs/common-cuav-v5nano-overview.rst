@@ -69,7 +69,7 @@ Where to Buy
 
 Order from `here <https://store.cuav.net/index.php>`__.
 
-Official retailers are listed `here  <https://leixun.aliexpress.com/>`__.
+Official retailers are listed `here  <https://www.cuav.net/en/resellers/>`__.
 
 Quick Start
 ===========
@@ -116,7 +116,7 @@ Interfaces
 RC Input
 ========
 
-The RC pin on the MAIN/AUX interface and the DSM/SBUS RC pin are tied together, which by default is mappped to a timer input, and can be used for all ArduPilot supported receiver protocols, except CRSF/ELRS and SRXL2 which require a true full UART connection. Bi-directional protocols which include telemetry, such as CRSF/ELRS, SRXL2, and FPort, can also provide telemetry if the correct parameters are set when using these protocols, if the TX input of UART6 (SERIAL5) is also used.
+The RC pin on the MAIN/AUX interface and the DSM/SBUS RC pin are tied together, which by default is mapped to a timer input, and can be used for all ArduPilot supported receiver protocols, except CRSF/ELRS and SRXL2 which require a true full UART connection. Bi-directional protocols which include telemetry, such as CRSF/ELRS, SRXL2, and FPort, can also provide telemetry if the correct parameters are set when using these protocols, if the TX input of UART6 (SERIAL5) is also used.
 
 In order for SRXL2 and FPort to provide telemetry, :ref:`SERIAL5_PROTOCOL<SERIAL5_PROTOCOL>` should be set to "23", enabling the UART6 TX function instead of the timer interrupt, and:
 
@@ -172,7 +172,7 @@ Loading Firmware
 ================
 
 The board comes pre-installed with an ArduPilot compatible bootloader,
-allowing the loading of xxxxxx.apj firmware files with any ArduPilot
+allowing the loading of \*.apj firmware files with any ArduPilot
 compatible ground station.
 
 Firmware for this board can be found `here <https://firmware.ardupilot.org>`_ in  sub-folders labeled "CUAVv5Nano".
@@ -181,7 +181,9 @@ Firmware for this board can be found `here <https://firmware.ardupilot.org>`_ in
 More Information
 ================
 
-CUAV V5 Nano PDF `here <http://manual.cuav.net/V5-nano.pdf>`__
+`CUAV docs <https://doc.cuav.net/en/controller/v5-nano/v5-nano.html>`__.
+
+CUAV V5 Nano PDF `here <https://manual.cuav.net/V5-nano.pdf>`__
 
 `Schematics <https://github.com/ArduPilot/Schematics/tree/master/CUAV>`__
 
@@ -192,4 +194,4 @@ More Images
     :target: ../_images/cuav_autopilot/v5-nano/v5-nano_02.png
     :width: 360px
     
-[copywiki destination="plane,copter,rover,blimp"]
+[copywiki destination="plane,copter,rover,blimp,sub"]

@@ -1,8 +1,16 @@
 .. _sitl-with-morse:
 
-=====================
-Using SITL with Morse
-=====================
+===============================
+Archived: Using SITL with Morse
+===============================
+
+.. warning::
+
+    This topic is archived. Morse is no longer maintained, and its
+    ArduPilot simulation backend is no longer tested. Developers wanting a
+    3D robotics simulation environment should use :ref:`Webots <sitl-with-webots>`,
+    :ref:`Gazebo <sitl-with-gazebo>` or :ref:`PteroSim <sitl-with-pterosim>` instead.
+    See :ref:`Simulation <simulation-2>` for the full list of supported simulators.
 
 ..  youtube:: Zk8MYmt03-Q
     :width: 100%
@@ -13,10 +21,6 @@ environment to create a complete robotics platform.
 
 ArduPilot has a Morse SITL simulation backend that allows ArduPilot to
 control vehicles created within Morse.
-
-.. warning::
-
-    Morse is no longer maintained so we recommend developers use :ref:`AirSim <sitl-with-airsim>` or :ref:`Webots <sitl-with-webots>`.
 
 .. note::
 
@@ -83,8 +87,8 @@ The following steps will get you running with the Skid Rover example.
 
 - A window like below should appear:
 
-  .. image:: ../images/morse_rover_sitl.jpg
-    :target: ../_images/morse_rover_sitl.jpg
+  .. image:: ../images/morse_rover_sitl.png
+    :target: ../_images/morse_rover_sitl.png
 
 - Use the ArduPilot SITL console to control the vehicle (i.e. "arm throttle" to arm the vehicle, "rc 3 1800" to raise throttle to 80%, etc)
 
@@ -119,8 +123,8 @@ To run the Quadcopter example:
 
 - A window like below should appear:
 
-  .. image:: ../images/morse_quad.jpg
-    :target: ../_images/morse_quad.jpg
+  .. image:: ../images/morse_quad.png
+    :target: ../_images/morse_quad.png
              
 Note that in the image above a wire-frame view is shown instead of a
 rendered 3D view. That is configured by setting fastmode=True in the

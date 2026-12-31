@@ -36,14 +36,20 @@ Check the Transmitter's Setup
   - Pitch stick should control channel 2
   - Throttle stick should control channel 3
   - Yaw stick should control channel 4
-  - A 3 position switch (to control the flight mode) should be setup to control Channel 5 (if using Copter) or Channel 8 (if using Rover or Plane).  This channel can be moved by setting the :ref:`FLTMODE_CH <FLTMODE_CH>` parameter
+  - A 3 or 6 position switch (to control the flight mode) should be setup to control Channel 5 (default,if using Copter) or Channel 8 (default, if using Rover or Plane).  This channel can be moved by setting the [site wiki="copter,plane,blimp"]:ref:`FLTMODE_CH <FLTMODE_CH>`\ [/site][site wiki="planner"]:ref:`FLTMODE_CH <copter:FLTMODE_CH>`\ [/site][site wiki="rover"]:ref:`FLTMODE_CH <copter:FLTMODE_CH>`\ [/site] parameter in Plane or Copter, or [site wiki="rover"]:ref:`MODE_CH<MODE_CH>`\ [/site][site wiki="blimp"]:ref:`MODE_CH<rover:MODE_CH>`\ [/site][site wiki="copter,plane,planner"]:ref:`MODE_CH<rover:MODE_CH>`\ [/site] in Rover.
   - On Copter, a tuning knob should control Channel 6
   - On Copter and Rover, any remaining two or three position switches can be setup to control auxiliary functions by mapping them to channels 7 to 12
-- Move the transmitter's roll, pitch, throttle and yaw sticks and ensure the green bars move in the correct direction:
+- Note that for reversing motor controls on Plane and Rover, the throttle range is range is normally divided into two parts:
+  - Reverse throttle control: From ``RCx_TRIM`` (typically 1500us) to ``RCx_MIN``, where x is usually "3" for normal RC throttle input channel. This corresponds to motor outputs from ``SERVOx_TRIM`` to ``SERVOx_MIN``, where "x" is the output controlling the motor, and assumes the ``SERVOx_REVERSED`` bit is not set.
+  - Forward throttle control: From ``RCx_TRIM`` (typically 1500us) to ``RCx_MAX``, where x is usually "3" for normal RC throttle input channel. This corresponds to motor outputs from ``SERVOx_TRIM`` to ``SERVOx_MAX``, where "x" is the output controlling the motor, and assumes the ``SERVOx_REVERSED`` bit is not set. Using a spring-loaded stick may be most convenient, as it naturally returns to the neutral (stopped) position at ``RCx_TRIM``.
 
-  - for roll, throttle and yaw channels, the green bars should move in the same direction as the transmitter's physical sticks
-  - for pitch, the green bar should move in the opposite direction to the transmitter's physical stick
-  - if one of the green bars moves in the incorrect direction reverse the channel in the transmitter itself.  If it is not possible to reverse the channel in the transmitter you may reverse the channel in ArduPilot by checking the "Reversed" checkbox (Plane and Rover only).  If the checkbox is not visible it is possible to reverse the channel by directly changing the RCx_REVERSED parameter (where "x" is the input channel from 1 to 4).
+  .. note:: For Plane, it is possible to use an AUX RC switch to provide easie reverse thrust control using the entire throttle stick range on non-sprung throttle sticks. Also, many set up a switch controlled mix in their RC transmitter to map throttle low stick position to output ``RCx_TRIM`` after calibration and either output RC as the stick is raised for reverse or forward operation depending on the TX switch position, giving full throttle stick range to forward or reverse operation.
+
+- Move the transmitter's roll, pitch, throttle, and yaw sticks and ensure the green bars move in the correct direction:
+
+  - For roll, throttle and yaw channels, the green bars should move in the same direction as the transmitter's physical sticks.
+  - For pitch, the green bar should move in the **opposite** direction to the transmitter's physical stick. **This is not the default for many transmitters.**
+  - If one of the green bars moves in the incorrect direction, reverse the channel in the transmitter itself so that logging and outputs etc. are consistent. You may instead reverse the channel in ArduPilot by checking the "Reversed" checkbox (if shown), or directly changing the ``RCx_REVERSED`` parameter (where "x" is the input channel from 1 to 4).
 
 .. figure:: ../../../images/mp_radio_calibration.png
    :target: ../_images/mp_radio_calibration.png
@@ -67,7 +73,7 @@ Calibration
 [site wiki="plane,copter,planner"]
 - A window will appear with the prompt, "Ensure all your sticks are centered and throttle is down and click ok to continue".  Move the throttle to zero and press "OK".
 [/site]
-[site wiki="rover"]
+[site wiki="rover,sub"]
 - A window will appear with the prompt, "Ensure all your sticks are centered and throttle is down and click ok to continue".  **Move the throttle to the center** and press "OK".
 [/site]
 
@@ -75,6 +81,8 @@ Calibration
 
    .. figure:: ../../../images/radi-calib-results.png
       :target: ../_images/radi-calib-results.png
+
+- If when testing your throttle stick you notice that the motor turns in a single direction, check in the full parameters list that ``RCx_TRIM`` for the throttle channel is set to the motor controller's neutral value (usually about 1500 us). This should be detected and set automatically during calibration if you followed the procedure without forgetting to **center** your throttle in the last calibration step instead of the normal **low** position.
 
 Mode1 and Mode2 Transmitters
 ----------------------------
@@ -88,6 +96,15 @@ There are two main transmitter configurations:
 
 .. figure:: ../../../images/radio_setup_mode_1.png
    :target: ../_images/radio_setup_mode_1.png
+
+There are two alternative configurations:
+
+-  *Mode 3*: left stick controls pitch and roll, the right stick will
+   control throttle and yaw.
+-  *Mode 4*: left stick controls throttle and roll; the right stick will
+   control pitch and yaw.
+
+Mode 3 is the opposite of Mode 2 and Mode 4 is the opposite of Mode 1, giving complete right handed/left handed user options.
 
 [site wiki="rover"]Rover users may prefer to control both throttle and roll from the same stick.[/site]
 
@@ -139,13 +156,29 @@ If the transmitter is capable of programming multiple throttle curves controlled
 
 [/site]
 
+[site wiki="sub"]
+
+Sub default channel mappings are:
+
+-  **Channel 1**: Pitch
+-  **Channel 2**: Roll
+-  **Channel 3**: Throttle (vertical)
+-  **Channel 4**: Yaw
+-  **Channel 5**: Forward
+-  **Channel 6**: Lateral
+-  **Channel 7**: Camera mount gimbal yaw
+-  **Channel 8**: Camera mount gimbal pitch
+
+There is no default flight mode channel.
+[/site]
+
 Further Reading
 ---------------
 
-- Roll, pitch, throttle and yaw channel mappings can be changed using :ref:`RCMAP Input Channel Mapping <common-rcmap>`
+- Roll, pitch, throttle and yaw channel mappings can be changed using [site wiki="copter,plane,rover,sub"]:ref:`RCMAP Input Channel Mapping <common-rcmap>` [/site][site wiki="planner"]:ref:`RCMAP Input Channel Mapping <copter:common-rcmap>` [/site][site wiki="blimp"]:ref:`RCMAP Input Channel Mapping <copter:common-rcmap>` [/site]
 - Flight mode switch setup to specify which vehicle modes are enabled by each switch position can be found on the :ref:`RC Transmitter Flight Mode Configuration <common-rc-transmitter-flight-mode-configuration>` page
 [site wiki="rover"]
 - Rover steering and reversing behaviour setup are described on the :ref:`Steering Input Type and Reversing Behaviour <rover-steering-input-type-and-reversing-behaviour>` page
 [/site]
 
-[copywiki destination="copter,plane,rover,planner,blimp"]
+[copywiki destination="copter,plane,rover,planner,blimp,sub"]

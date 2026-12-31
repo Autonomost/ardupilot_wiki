@@ -1,10 +1,10 @@
-.. _common-uavlogviewer.rst:
+.. _common-uavlogviewer:
 
 =============
 UAV LogViewer
 =============
 
-This utility provides an easy to use viewer for ArduPilot dataflash and telemetry logs. Data can be plotted and even manipulated, and the flight visually re-flown in 3D. It is accessed `here <http://plot.ardupilot.org>`__ and is web based, although most of the computations are done locally in the web browser. Both Chrome/Chromium and FireFox are supported browsers.
+This utility provides an easy to use viewer for ArduPilot dataflash and telemetry logs. Data can be plotted and even manipulated, and the flight visually re-flown in 3D. It is accessed `HERE <http://plot.ardupilot.org>`__ and is web based, although most of the computations are done locally in the web browser. Both Chrome/Chromium and FireFox are supported browsers.
 
 
 Initial Screen
@@ -58,7 +58,7 @@ Plot Features
 
 #. You can remove a data plot by clicking the trash can icon.
 
-#. You can even create and plot expressions that use the fields by "Add Expression" button. See ` Graph Expressions for MavExplorer <https://ardupilot.org/dev/docs/using-mavexplorer-for-log-analysis.html#graph-expressions>`__ for examples of using expressions in a plot analysis.
+#. You can even create and plot expressions that use the fields by "Add Expression" button. See `Graph Expressions for MavExplorer <https://ardupilot.org/dev/docs/using-mavexplorer-for-log-analysis.html#graph-expressions>`__ for examples of using expressions in a plot analysis.
 
 #. You can also save the present plot and its setup using the "Save Preset" button. These are persistent from session to session. A preset can be removed by tbd.
 
@@ -87,4 +87,4 @@ Three widgets are available when you click the widgets menu at the top left of t
 These are sizable (bottom right corners) and movable (upper left corner) panels that display the log messages up to the cursor point, the joystick positions (first 4 rc channels), and a searchable parameter list. These can be shown or dismissed with their buttons when in this setup menu. Click "Plot" or "3D" to return to those screens.
 
 
-[copywiki destination="copter,plane,rover,dev,antennatracker,planner"]
+[copywiki destination="copter,plane,rover,dev,sub,antennatracker,planner"]

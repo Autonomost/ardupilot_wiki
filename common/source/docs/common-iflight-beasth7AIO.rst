@@ -19,7 +19,7 @@ Specifications
 -  **Sensors**
 
    -  InvenSense MPU6000 IMU (accel, gyro) 
-   -  DSP310 barometer
+   -  DSP310 barometer (not in V2 version)
    -  Voltage & 300A Current sensor
 
 
@@ -47,7 +47,25 @@ Specifications
    - 8.5g
 
 
-.. warning:: This board has no compass and no way to connect an external compass. Applications requiring accurate heading information must rely on ArduPilots :ref:`common-compassless` operation.
+.. warning:: This board has no compass and no way to connect an external compass. Applications requiring accurate heading information must rely on ArduPilots [site wiki="plane,copter,rover"]:ref:`common-compassless`\ [/site][site wiki="blimp"]:ref:`copter:common-compassless`\ [/site][site wiki="sub"]Compass-less Operation[/site] operation.
+
+Barometer-less Operation
+========================
+
+Depending on version, this autopilot may not include a barometer sensor for altitude information and therefore has restricted modes of operation:
+
+Plane
+-----
+An altitude source must be provided for any operation. Attach a GPS and follow the instructions in [site wiki="plane,copter,rover"]:ref:`common-gps-for-alt`\ [/site][site wiki="blimp"]:ref:`copter:common-gps-for-alt`\ [/site][site wiki="sub"]Using GPS for Altitude Sensing[/site].
+
+Copter
+------
+Arming and operation in ACRO and STABILIZE modes is possible. It is also possible to arm and fly in ALTHOLD, but altitude hold performance relies on accelerometer/gyro exclusively and could be exceptionally poor, even resulting in a crash so is not recommended. As with Plane you can use a GPS for altitude data, but Rangefinders and Beacons can also be used and the ``EK3_SRCx_POSZ`` parameters set appropriately.
+
+Rover
+-----
+Rover does not require an altitude source and the ``EK3_SRCx_POSZ`` parameters can be set to "0"
+
 
 Where to Buy
 ============
@@ -95,10 +113,10 @@ The board has a built-in voltage and current sensors.
 The correct battery monitor parameters are:
 
 -    :ref:`BATT_MONITOR<BATT_MONITOR>` =  4
--    :ref:`BATT_VOLT_PIN<BATT_VOLT_PIN>` = 12
--    :ref:`BATT_VOLT_MULT<BATT_VOLT_MULT>` ~ 10.9
--    :ref:`BATT_CURR_PIN<BATT_CURR_PIN>` = 13
--    :ref:`BATT_AMP_PERVLT<BATT_AMP_PERVLT>` ~ 100
+-    :ref:`BATT_VOLT_PIN<BATT_VOLT_PIN__AP_BattMonitor_Analog>` = 12
+-    :ref:`BATT_VOLT_MULT<BATT_VOLT_MULT__AP_BattMonitor_Analog>` ~ 10.9
+-    :ref:`BATT_CURR_PIN<BATT_CURR_PIN__AP_BattMonitor_Analog>` = 13
+-    :ref:`BATT_AMP_PERVLT<BATT_AMP_PERVLT__AP_BattMonitor_Analog>` ~ 100
 
 These are set by default in the firmware.
 
@@ -107,4 +125,4 @@ Flashing Firmware
 
 Usually these boards are sold pre-flashed with Betaflight firmware and require both firmware and bootloader to be updated if you want to use ArduPilot. See :ref:`common-loading-firmware-onto-chibios-only-boards`.
 
-[copywiki destination="plane,copter,rover,blimp"]
+[copywiki destination="plane,copter,rover,blimp,sub"]

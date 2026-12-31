@@ -16,5 +16,5 @@ This section covers items required for your first drive including basic tuning r
     Tuning Speed and Throttle <rover-tuning-throttle-and-speed>
     Tuning Turn Rate <rover-tuning-steering-rate>
     Tuning Pivot Turns <rover-tuning-pivot-turns>
+    QuikTune <quiktune>
     Tuning Navigation <rover-tuning-navigation>
-

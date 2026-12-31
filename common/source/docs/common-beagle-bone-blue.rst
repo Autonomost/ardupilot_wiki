@@ -7,10 +7,6 @@ BeagleBone Blue
 `BeagleBone Blue <https://beagleboard.org/blue>`__ (BBBlue) is a complete, Linux-enabled robotics computer.
 Community-supported and fully open-source, the real-time performance, flexible networking and rich set of robotics-oriented peripherals make building mobile robots quick and affordable.
 
-.. note::
-
-   Copter support was added in Copter-3.5.
-
 .. image:: ../../../images/beagle-bone-blue-annotated.png
     :target: ../_images/beagle-bone-blue-annotated.png
     :width: 800 px
@@ -27,7 +23,7 @@ Specifications
 -  **Processor**
 
    -  1GHz ARM Cortex-A8
-   -  2×32-bit 200-MHz programmable real-time units (PRUs)
+   -  2x32-bit 200-MHz programmable real-time units (PRUs)
    -  512MB DDR3 RAM integrated
    -  4GB 8-bit eMMC flash
 
@@ -76,13 +72,13 @@ Connect BBBlue to the internet using a shared internet connection over USB (see 
 
 On the BBBlue configure gateway and nameserver.
 
-::
+.. code-block:: bash
     
     sudo nano /etc/network/interfaces
     
 Then paste the following lines under ``iface lo inet loopback``
 
-::
+.. code-block::
 
     iface usb0 inet static
     address 192.168.7.2
@@ -112,13 +108,13 @@ Next, configure the Host (Linux or Windows):
 
 Host computer's command prompt:
 
-::
+.. code-block:: bash
 
     ifconfig
     
 use this output to figure out which is your internet connected network adapter and replace in the following 'wlan0' by the name of it:
 
-::
+.. code-block:: bash
 
     sudo sysctl net.ipv4.ip_forward=1
     sudo iptables -t nat -A POSTROUTING -o wlan0 -j MASQUERADE
@@ -128,19 +124,19 @@ use this output to figure out which is your internet connected network adapter a
 
 Reboot the BBBlue and then reconnect again using SSH
 
-::
+.. code-block:: bash
 
     sudo reboot
 
 Eliminate the necessity for the user to enter the sudoer password:
 
-::
+.. code-block:: bash
 
     echo "debian ALL=(ALL) NOPASSWD: ALL" | sudo tee -a /etc/sudoers.d/debian >/dev/null
 
 Install locales (a lot of programs complain otherwise) and set them:
 
-::
+.. code-block:: bash
     
     sudo apt -y update
     sudo apt install -y locales
@@ -148,7 +144,7 @@ Install locales (a lot of programs complain otherwise) and set them:
 
 Choose a locale (e.g. en_US.UTF-8 = English, United States, UTF8). This may take a while.
 
-::
+.. code-block:: bash
 
     sudo apt -y dist-upgrade
     sudo apt install -y git
@@ -156,7 +152,7 @@ Choose a locale (e.g. en_US.UTF-8 = English, United States, UTF8). This may take
 
 Set CPU profile to "Performance":
 
-::
+.. code-block:: bash
 
     sudo sed -i 's/GOVERNOR="ondemand"/GOVERNOR="performance"/g' /etc/init.d/cpufrequtils
     
@@ -168,13 +164,13 @@ The following instructions show how to setup ArduPlane. It is the same for other
 
 Create an empty service file so that ardupilot automatically starts on boot and runs in the background:
 
-::
+.. code-block:: bash
 
     sudo nano /lib/systemd/system/arduplane.service
 
 Paste following text. And replace ``<target IP address>`` with the IP address of the telemetry receiving computer:
 
-::
+.. code-block:: systemd
 
     [Unit]
     Description=ArduPlane Service
@@ -190,13 +186,13 @@ Paste following text. And replace ``<target IP address>`` with the IP address of
     [Install]
     WantedBy=multi-user.target
 
-::
+.. code-block:: bash
 
     sudo mkdir -p /usr/bin/ardupilot
 
 Download the latest ArduPilot binary for the ``blue`` target/FC from https://firmware.ardupilot.org/ (`Plane/stable-4.1.6/blue/arduplane <https://firmware.ardupilot.org/Plane/stable-4.1.6/blue/arduplane>`__ used in this example). Copy this file to `/usr/bin/ardupilot/`.
 
-::
+.. code-block:: bash
 
     sudo wget -O /usr/bin/ardupilot/arduplane https://firmware.ardupilot.org/Plane/stable-4.1.6/blue/arduplane
     
@@ -207,7 +203,7 @@ Alternatively there are other possible sources like the https://custom.ardupilot
    In case this image does not exist anymore or is outdated, go to https://firmware.ardupilot.org/ and look for the vehicle type you want. Then look for the firmware you want - usually the most recent ``stable`` - and within that folder look for ``blue``. In this folder you will find some text files and the firmware binary/executable.
    
 
-::
+.. code-block:: bash
 
     sudo chmod 0755 /usr/bin/ardupilot/a*
     sudo systemctl enable arduplane.service
@@ -230,14 +226,14 @@ Via Wifi
 
 Connect the BBBlue to an available access point - this does NOT setup the BBBlue to act as access point itself.
 
-::
+.. code-block:: bash
 
     connmanctl services | grep 'YOUR_SSID' | grep -Po 'wifi_[^ ]+'
     cat >/var/lib/connman/wifi.config
 
 One line at a time, we're writing a file line by line:
 
-::
+.. code-block:: systemd
 
     [service_<OUTPUT-FROM-CONNMANCTL-COMMAND>]
     Type = wifi
@@ -247,7 +243,7 @@ One line at a time, we're writing a file line by line:
 
 CTRL + C, should save File contents. Make sure to add a new line (press Enter) after Passphrase = ***** 
 
-::
+.. code-block:: bash
 
     sudo reboot
 
@@ -255,7 +251,7 @@ Again, ssh into the BBBlue at the former IP.
 
 Obtain the IP of the BBBlue wifi interface:
 
-::
+.. code-block:: bash
 
     ip addr
 
@@ -274,22 +270,21 @@ Generally you can compile ArduPilot on the BBBlue itself. But this takes a lot o
 
 Install Ubuntu 20.04 64-Bit as build machine (e.g. can be VM or github action).
 
-::
+.. code-block:: bash
 
     sudo apt update
     sudo apt install git
-    git clone https://github.com/ardupilot/ardupilot.git
+    git clone --recurse-submodules https://github.com/ardupilot/ardupilot.git
     cd ardupilot
 
-use either the stable tag ``ArduPlane-stable`` or the current Plane branch ``Plane-4.1`` (in the moment both refer to Plane-4.1.6) - make sure to use a ``stable`` version
+check out the stable tag ``ArduPlane-stable`` - make sure to use a ``stable`` version
 
-::
+.. code-block:: bash
 
     ./Tools/environment_install/install-prereqs-ubuntu.sh
-    git checkout Plane-4.1
-    git submodule update --init --recursive
+    git checkout ArduPlane-stable
 
-::
+.. code-block:: bash
 
     ./waf configure --board=blue
     ./waf plane
@@ -303,20 +298,20 @@ In this section we update the kernel. There are two types of kernels: Real-time 
 
 Update local scripts:
 
-::
+.. code-block:: bash
 
     cd /opt/scripts && git pull
 
 Update kernel:
 
-::
+.. code-block:: bash
 
     sudo /opt/scripts/tools/update_kernel.sh --bone-rt-kernel --lts-5_10
 
 
 Specify device tree binary to be used at startup:
 
-::
+.. code-block:: bash
 
     sudo sed -i 's/#dtb=/dtb=am335x-boneblue.dtb/g' /boot/uEnv.txt
 
@@ -329,7 +324,7 @@ There are two types of drivers available for the PRU's (Programmable Realtime Un
 
 Open uEnv.txt for editing:
 
-::
+.. code-block:: bash
 
     sudo nano /boot/uEnv.txt
 
@@ -338,19 +333,19 @@ Set ``uboot_overlay_pru=AM335X-PRU-UIO-00A0.dtbo``.
 
 Finally reboot the board to finalize configuration.
 
-::
+.. code-block:: bash
 
     sudo reboot
 
 Test to see if the device tree blob (DTB) is loaded
 
-::
+.. code-block:: bash
 
     lsmod |grep uio
 
 It should show something like this:
 
-::
+.. code-block::
 
     uio_pruss       4928 0
     uio_pdrv_genirq 3539 0
@@ -362,7 +357,7 @@ Flash SD card to eMMC
 
 You can use the following steps to copy everything over to the eMMC. This way the SD card can be removed or used for other purposes.
 
-::
+.. code-block:: bash
 
     sudo nano /boot/uEnv.txt
 
@@ -370,7 +365,7 @@ Uncomment the line ``#cmdline=init=/opt/scripts/tools/eMMC/init-eMMC-flasher-v3.
 
 It should now be:
 
-::
+.. code-block:: bash
 
     cmdline=init=/opt/scripts/tools/eMMC/init-eMMC-flasher-v3.sh
 
@@ -385,20 +380,20 @@ Power it up again and it should boot as usual.
 Check if booted from eMMC or SD card
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-::
+.. code-block:: bash
 
     sudo apt-get install tiomapconf
 
 Boot from eMMC:
 
-::
+.. code-block:: bash
 
     sudo omapconf read 0x44E10040
     0040033C
 
 Boot from microSD (boot button pressed):
 
-::
+.. code-block:: bash
 
     sudo omapconf read 0x44E10040
     00400338
@@ -412,17 +407,17 @@ Via built-in Bluetooth
 
 In order to use the built-in Bluetooth connection as MAVLink some steps are required. First, we need a Python script that provides a rfcomm bluetooth service. The script also creates a virtual serial port (/dev/pts/0) which we will specify as ardupilot telemetry channel later. Everything that is sent or received to or from the virtual serial port will be redirected over bluetooth to our client application or ardupilot.
 
-::
+.. code-block:: bash
 
-    sudo pip3 install pybluez
-    sudo pip3 install pyserial
+    sudo python3 -m pip install pybluez
+    sudo python3 -m pip install pyserial
 
     sudo mkdir /usr/bin/bluetooth-serial
     sudo nano /usr/bin/bluetooth-serial/bluetooth-serial.py
 
 Paste the following script
 
-::
+.. code-block:: python
 
     import os, pty, serial, time
     from bluetooth import *
@@ -450,7 +445,7 @@ Paste the following script
         server.bind(("", PORT_ANY))
         server.listen(1)
         port = server.getsockname()[1]
-        advertise_service(server, "BBBlue-MAVLink", service_id = service_uuid, service_classes = [servi$
+        advertise_service(server, "BBBlue-MAVLink", service_id = service_uuid, service_classes = [SERIAL_PORT_CLASS], profiles = [SERIAL_PORT_PROFILE])
         client, client_info = server.accept()
         receive_thread = threading.Thread(target=receive, args=(client, master))
         send_thread = threading.Thread(target=send, args=(client, master))
@@ -470,7 +465,7 @@ Paste the following script
         try:
             start_server_and_listen(master)
         except:
-            print("Exception occured, restarting server...")
+            print("Exception occurred, restarting server...")
 
     client.close()
     server.close()
@@ -478,13 +473,13 @@ Paste the following script
     
 Next we create a systemd service for this script.
 
-::
+.. code-block:: bash
 
     sudo nano /lib/systemd/system/bluetooth-serial.service
     
 And paste the following text.
 
-::
+.. code-block:: systemd
 
     [Unit]
     Description=Bluetooth Serial Service
@@ -500,14 +495,14 @@ And paste the following text.
 
 We now have to adjust the previously created ardupilot service. Open the service file:
 
-::
+.. code-block:: bash
 
     sudo nano /lib/systemd/system/arduplane.service
     
 
 It's mandatory that the bluetooth-serial.service starts before ardupilot. We can replace the After=[...] to
 
-::
+.. code-block:: systemd
 
     After=bluetooth-serial.service
     
@@ -515,19 +510,20 @@ to achieve this behaviour.
 
 Next let's adjust the communication channel to our newly created virtual serial port:
 
-::
+.. code-block:: systemd
 
     ExecStart=/usr/bin/ardupilot/arduplane -A /dev/pts/0
 
 Enable service:
-::
+
+.. code-block:: bash
 
     sudo systemctl enable bluetooth-serial.service
 
 
 Save the file and reboot.
 
-::
+.. code-block:: bash
 
     sudo reboot
     
@@ -556,13 +552,13 @@ Careful: The uboot_overlay_pru version in this Github comment is outdated. Use t
 Check system config
 -------------------
 
-::
+.. code-block:: bash
 
     sudo /opt/scripts/tools/version.sh
 
 The ``current`` config should look like this (Use diffchecker or similar tool):
 
-::
+.. code-block:: bash
 
     git:/opt/scripts/:[1583f354594aabfaff08dee2a4aabdfe61433024]
     eeprom:[A335BNLTBLA21736EL001182]
@@ -608,8 +604,8 @@ The ``current`` config should look like this (Use diffchecker or similar tool):
     dmesg | grep gpio-of-helper
     END
 
-Video of BBBlue flying Copter-3.5
-==========================================
+Video of BBBlue flying Copter
+=============================
 
 ..  youtube:: v2xWtlyYrtE
     :width: 100%
@@ -630,12 +626,11 @@ More Links
 - `Pinouts · beagleboard/beaglebone-blue Wiki <https://github.com/beagleboard/beaglebone-blue/wiki/Pinouts>`__
 - `ArduPilot Blue - A beginner's guide <https://github.com/imfatant/test>`__
 - `EE192 Getting Started with the Beaglebone Blue <https://inst.eecs.berkeley.edu/~ee192/sp21/files/GettingStartedBBBL.pdf>`__
-- `ArduPilot for beginners. Installation and configuration on BeagleBone Blue / Sudo Null IT News <https://sudonull.com/post/8513-ArduPilot-for-beginners-Installation-and-configuration-on-BeagleBone-Blue>`__
 - `How to compile using a github action workflow <https://github.com/drtrigon/ardupilot-beagle-bone-blue-binaries/>`__
 - `Building ArduPilot <https://github.com/ArduPilot/ardupilot/blob/master/BUILD.md>`__
 - `Enabling the UIO PRU driver in recent kernels <https://catch22eu.github.io/website/beaglebone/beaglebone-pru-uio/>`__
 - `Enabling the UIO Drivers on the Beaglebone Black <http://www.ofitselfso.com/BeagleNotes/Enabling_the_UIO_Drivers_on_the_Beaglebone_Black.php>`__
 
 
-[copywiki destination="plane,copter,rover,blimp"]
+[copywiki destination="plane,copter,rover,blimp,sub"]
 

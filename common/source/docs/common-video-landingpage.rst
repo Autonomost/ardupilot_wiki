@@ -1,47 +1,25 @@
 .. _common-video-landingpage:
 
 ======================================
-High Definition Live Video FPV Systems 
+High Definition Live Video FPV Systems
 ======================================
 
-This sections covers live video systems which can provide a high definition first-person video (FPV) from the vehicle back to either a ground station or FPV goggles. For other FPV systems, see :ref:`common-fpv-first-person-view` section.
+This sections covers live video systems which can provide a high definition (HD) first-person video (FPV) from the vehicle back to either a ground station or FPV goggles. For other standard definition (SD) FPV systems, see :ref:`common-fpv-first-person-view` section.
 
 
 Herelink HD Video Transmission System
 =====================================
 
-.. figure:: ../../../images/Herelink1-2.jpg
-   :target: ../_images/Herelink1-2.jpg
-
-
+.. figure:: ../../../images/herelink.jpg
+   :target: ../_images/herelink.jpg
 
 Overview
 --------
 
 Herelink is an integrated remote controller, ground station and wireless digital transmission system designed to be used with the Cube and other autopilots, using ArduPilot or PX4 firmware.  
 
-Herelink allows RC control, HD video and telemetry data to be transmitted upto 20km between the ground station and air unit, the Herelink remote controller features custom Solex TX and QGC applications and both air unit and ground station feature an integrated 8 core SOC for custom application development.
 
-
-
-Features
---------
-* Android based smart device with 5.46 inch 1080P capacitive touch screen.
-* Integrated digital transmission system simultaneously transmitting video, telemetry and control. 
-* Custom Solex TX and QGC ground station software with MAVLink support for ArduPilot and PX4.
-* Dual hall effect self centering gimbals with removable sticks. 
-* 1080P HD video with dual digital video inputs. 
-* Dual S.bus signal output for simultaneous control of autopilot and pan/tilt cameras.
-* 6 customizable MAVLink buttons and Mavlink/Sbus hardware wheel. 
-* RC gimbal control on dedicated service independent from Solex TX / QGC. 
-* Tether and share video and telemetry via wifi ground station such as Mission Planner. 
-* Onboard Arm Cortex A53 & Cortex A53 SOC in both air and ground units for custom applications. 
-
-More Info on Herelink can be found on 
-
--   `Cubepilot <https://docs.cubepilot.org/user-guides/herelink/herelink-overview>`_
--   `Hex HereLink Website <http://www.proficnc.com/all-products/211-gps-module.html>`_
--   `Cubepilot Support Forum <https://discuss.cubepilot.org>`_
+More Info on Herelink can be found on the :ref:`Herelink page <common-herelink>`
 
 ------------------------------------------------
 
@@ -50,7 +28,7 @@ CUAV H16 series HD Video Transmission and remote control system
 
 .. figure:: ../../../images/cuav-video/h16.jpg
    :target: ../_images/cuav-video/h16.jpg
-     
+
 Overview
 --------
 
@@ -85,7 +63,7 @@ DJI Digital FPV System
 .. figure:: ../../../images/DJI_FPV.jpg
    :target: ../_images/DJI_FPV.jpg
    
-See :ref:`common-msp-osd-overview` for setup instructions for OSD display on DJI goggles.
+See :ref:`common-msp-osd-overview-4.2` for setup instructions for OSD display on DJI goggles.
 
 Overview
 --------
@@ -112,7 +90,7 @@ DJI Ocusync Air System
    :target: ../_images/DJI_Ocustnc.jpg
 
 
-The DJI OcuSync Air System is an integrated high-resolution video transmission solution consisting of a camera, Air Unit module, three antennas, and other connectors. Working with DJI Goggles RE, the OcuSync Air System supports wireless transmission of video, images, and flight controller information. 
+The DJI OcuSync Air System is an integrated high-resolution video transmission solution consisting of a camera, Air Unit module, three antennas, and other connectors. Working with DJI Goggles RE, the OcuSync Air System supports wireless transmission of video, images, and autopilot information. 
 
 The Air Unit can be attached to racing drones, model airplanes, RC cars, or unmanned enterprise vehicles used for rescue operations and inspections and supports both MSP and MAVLink telemetry input from firmware V01.05.00 and later.
 
@@ -183,26 +161,29 @@ Unboxing video
 
 --------------------------------------------------------
 
-XBLink 4G LTE Transmission System
+XBLink Plus
 =================================
-.. figure:: https://xbstation.com/assets/images/xblink.png
-   :target:  https://xbstation.com/store/xblink
+.. figure:: https://cdn-images.xbstation.com/only_xblink_plus.png
+   :target:  https://xbstation.com/store/xblink-plus
    
 Overview
 --------
-XBLink is a Plug and Play hardware for BVLOS Flight based on Real time 4G LTE connective. Perfect fit with Cube.
+The XBLink 4G Plus is a plug-and-play hardware solution for BVLOS drone operations, offering seamless control, secure data transmission, and high-quality video streaming. Compatible with multiple platforms and payloads, it’s designed to enhance the capabilities of UAV systems for professional applications, perfect fit with CubePilot.
 
 Features
 --------
 * Control UAV via MissionPlanner and QGroundControl
-* Platform supported: MacOS, WindowsOS, AndroidOS
+* Supported platforms: MacOS, Windows, Android
 * MAVLink compatible
 * HD video streaming
-* AES 256 encryption
-* HTTPS, WebSockets over SSL/TLS
-* Video and telemetry streaming sharing
+* Compatible with Herelink, Siyi, and other remote controller systems
+* Secondary pilot control
+* RTK NTRIP via 4G
+* Supports various payloads for UAV systems, including USB cameras, IP cameras, RTK GPS, and more
+* Sony camera control
+* Gremsy gimbal control
 
-More info about XBLink can be found on `XBStation <https://xbstation.com/store/xblink>`_
+More info about XBLink can be found on `XBStation <https://xbstation.com/store/xblink-plus>`_
 
 Other Systems
 =============

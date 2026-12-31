@@ -8,6 +8,14 @@ ArduPilot, is extremely capable and flexible. But with high performance and flex
 
 This WIKI documentation attempts to reduce the effort of configuring and operating your ArduPilot based vehicle by providing as much accurate information on configuration, parameters, and operating modes as possible, and is continuously being updated as new releases occur or areas needing further explanation arise. Your assistance in that effort is welcomed and solicited. See :ref:`common_wiki_editing_guide`
 
+.. note:: Enabling and using the logging capability of ArduPilot is usually a key requirement when seeking assistance from other in diagnosing issues that you cannot resolve yourself by following the suggestions below.
+
+.. toctree::
+   :maxdepth: 1
+
+   Logs <common-logs>
+
+
 What to do if you have an issue
 ===============================
 
@@ -17,7 +25,26 @@ What to do if you have an issue
 
 3. Having a :Ref:`dataflash log <common-diagnosing-problems-using-logs>` will help you, or someone helping you, to diagnose the issue.
 
-.. note:: WatchDog resets ("WDG:") should be reported `on this page <https://github.com/ArduPilot/ardupilot/issues/15915>`_ , Internal Errors ("Internal Error:") should be reported `here <https://github.com/ArduPilot/ardupilot/issues/15916>`_
+.. note:: WatchDog resets ("WDG:") should be reported as a `new issue <https://github.com/ArduPilot/ardupilot/issues/new/choose>`__ on the ArduPilot GitHub repository. Include the crash_dump.bin file, the firmware version, the autopilot board, and a log if one is available (see :ref:`Reporting a Watchdog / Crash Dump <crash_dump>`). Internal Errors ("Internal Errors 0x...") should be reported as a `new issue <https://github.com/ArduPilot/ardupilot/issues/new/choose>`__ on the ArduPilot GitHub repository. Include the full error message, the firmware version, the autopilot board, and a log if one is available.
+
+
+Vehicle Will Not Arm
+====================
+
+See :ref:`common-prearm-safety-checks`. Do not disable arming checks except for bench setup testing. Doing so puts your vehicle at risk for a crash. Always track down the reason why a pre-arm check failure is occurring and correct it before operating the vehicle!
+
+Interference issues on Electric Vehicles
+========================================
+
+Routing high current carrying wiring for motors in close proximity to ESCs or Servo Control wiring can result in interference with those peripherals controls due to electromagnetic coupling. Below is a video of aileron servos having their operation disrupted due to induced noise from adjacent motor high current wiring:
+
+.. youtube:: kY8VCUVSCf4
+
+.. image:: ../../../images/EMI.png
+
+This can be resolved by separating the power conducting and the signaling wiring by several inches or by using a more noise tolerant servo such as DroneCAN servos.
+
+See also :ref:`common-esc-issues` for similar issues with ESCs.
 
 
 [site wiki="copter"]

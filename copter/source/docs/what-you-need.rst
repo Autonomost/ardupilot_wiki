@@ -13,7 +13,7 @@ Multicopter frame including motors, ESCs and propellers
 There are numerous frames, ESCs and motors available. Some components
 you might consider are discussed in 
 :ref:`Choosing a Multicopter Frame <choosing-a-frame>` and the 
-:ref:`Detailed Vehicle Builds <common-common-airframe-builds>`.
+:ref:`Detailed Vehicle Builds <plane:common-common-airframe-builds>`.
 
 Many other designs and configurations including Traditional Helicopters
 are also supported.
@@ -33,7 +33,7 @@ Autopilot (Autopilot hardware)
 ==============================
 
 Copter's autopilot board determines its capabilities for autonomous
-flight. See the :ref:`ArduPilot compatible autopilot page<Common-autopilots>` for a list.
+flight. See the :ref:`ArduPilot compatible autopilot page<common-autopilots>` for a list.
 An autopilot with the following features is recommended:
 
 - An SD card for logging, terrain data base, scripting (if desired)
@@ -45,11 +45,8 @@ An autopilot with the following features is recommended:
 
 .. note:: many autopilots have an internal compass, but in order to avoid motor interference, an external compass is sometimes desirable.
 
-
 Developers creating UAV vision applications should consider using a
 separate Companion Computer, or a Linux based autopilot board.
-
-For more options, see the topic :ref:`Choosing an Autopilot <common-choosing-a-flight-controller>`.
 
 GPS module
 ==========

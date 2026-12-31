@@ -6,7 +6,7 @@ Pixhawk Overview
 
 .. note::
 
-	Older versions of Pixhawk use an early version of the STM32F427 chip (RevA, RevY and Rev1).
+    Older versions of Pixhawk use an early version of the STM32F427 chip (RevA, RevY and Rev1).
         A hardware bug is present in these chips that limit the flash memory to 1 MB. Any boards
         containing this chip cannot include all ArduPilot features due to this limitation. See
         :ref:`Firmware Limitations <common-limited_firmware>` for details.
@@ -65,6 +65,12 @@ A slightly improved but fully compatible variant can now be obtained from mRo:
 Pixhawk connector assignments
 =============================
 
+.. warning::
+   
+   Many Pixhawk clones use Molex picoblade connectors instead of DF13 connectors.
+   They have rectangular pins, rather than square ones, and cannot be assumed compatible.
+
+
 .. image:: ../../../images/Pixhawk_with_legend.jpg
     :target: ../_images/Pixhawk_with_legend.jpg
 
@@ -82,6 +88,8 @@ Pixhawk PWM connectors for servos and ESCs and PPM-SUM in and SBUS out
 
 .. image:: ../../../images/pixhawkPWM.jpg
     :target: ../_images/pixhawkPWM.jpg
+
+.. note:: DShot on the 8 MAIN outputs (IO controller) requires :ref:`BRD_IO_DSHOT<BRD_IO_DSHOT>` to be set to 1, followed by a reboot, which loads the DShot firmware onto the IO controller. Doing so disables PPM, iBus, SUMD, SRXL and ST24 input on the IO controller's RC input pin. SBUS and FPort on that pin, and DSM receivers on the DSM port, continue to work.
 
 Pixhawk connector diagram
 =========================
@@ -102,94 +110,62 @@ Pixhawk connector pin assignments
 TELEM1, TELEM2 ports
 ~~~~~~~~~~~~~~~~~~~~
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin </th>
-   <th>Signal </th>
-   <th>Volt </th>
-   </tr>
-   <tr>
-   <td>1 (red)</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2 (blk)</td>
-   <td>TX (OUT)</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>3 (blk)</td>
-   <td>RX (IN)</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>4 (blk)</td>
-   <td>CTS</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>5 (blk)</td>
-   <td>RTS</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>6 (blk)</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Pin
+     - Signal
+     - Volt
+   * - 1 (red)
+     - VCC
+     - +5V
+   * - 2 (blk)
+     - TX (OUT)
+     - +3.3V
+   * - 3 (blk)
+     - RX (IN)
+     - +3.3V
+   * - 4 (blk)
+     - CTS
+     - +3.3V
+   * - 5 (blk)
+     - RTS
+     - +3.3V
+   * - 6 (blk)
+     - GND
+     - GND
 
 
 
 GPS port
 ~~~~~~~~
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin</th>
-   <th>Signal</th>
-   <th>Volt</th>
-   </tr>
-   <tr>
-   <td>1 (red)</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2 (blk)</td>
-   <td>TX (OUT)</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>3 (blk)</td>
-   <td>RX (IN)</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>4 (blk)</td>
-   <td>CAN2 TX</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>5 (blk)</td>
-   <td>CAN2 RX</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>6 (blk)</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Pin
+     - Signal
+     - Volt
+   * - 1 (red)
+     - VCC
+     - +5V
+   * - 2 (blk)
+     - TX (OUT)
+     - +3.3V
+   * - 3 (blk)
+     - RX (IN)
+     - +3.3V
+   * - 4 (blk)
+     - CAN2 TX
+     - +3.3V
+   * - 5 (blk)
+     - CAN2 RX
+     - +3.3V
+   * - 6 (blk)
+     - GND
+     - GND
 
 
 
@@ -198,79 +174,53 @@ SERIAL 4/5 port - due to space constraints two ports are on one connector.
 
 
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin</th>
-   <th>Signal</th>
-   <th>Volt</th>
-   </tr>
-   <tr>
-   <td>1 (red)</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2 (blk)</td>
-   <td>TX (#4)</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>3 (blk)</td>
-   <td>RX (#4)</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>4 (blk)</td>
-   <td>TX (#5)</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>5 (blk)</td>
-   <td>RX (#5)</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>6 (blk)</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Pin
+     - Signal
+     - Volt
+   * - 1 (red)
+     - VCC
+     - +5V
+   * - 2 (blk)
+     - TX (#4)
+     - +3.3V
+   * - 3 (blk)
+     - RX (#4)
+     - +3.3V
+   * - 4 (blk)
+     - TX (#5)
+     - +3.3V
+   * - 5 (blk)
+     - RX (#5)
+     - +3.3V
+   * - 6 (blk)
+     - GND
+     - GND
 
 
 ADC 6.6V
 ~~~~~~~~
 
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin</th>
-   <th>Signal</th>
-   <th>Volt</th>
-   </tr>
-   <tr>
-   <td>1 (red)</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2 (blk)</td>
-   <td>ADC IN</td>
-   <td>up to +6.6V</td>
-   </tr>
-   <tr>
-   <td>3 (blk)</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Pin
+     - Signal
+     - Volt
+   * - 1 (red)
+     - VCC
+     - +5V
+   * - 2 (blk)
+     - ADC IN
+     - up to +6.6V
+   * - 3 (blk)
+     - GND
+     - GND
 
 
 
@@ -279,42 +229,28 @@ ADC 3.3V
 
 
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin</th>
-   <th>Signal</th>
-   <th>Volt</th>
-   </tr>
-   <tr>
-   <td>1 (red)</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2 (blk)</td>
-   <td>ADC IN</td>
-   <td>up to +3.3V</td>
-   </tr>
-   <tr>
-   <td>3 (blk)</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   <tr>
-   <td>4 (blk)</td>
-   <td>ADC IN</td>
-   <td>up to +3.3V</td>
-   </tr>
-   <tr>
-   <td>5 (blk)</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Pin
+     - Signal
+     - Volt
+   * - 1 (red)
+     - VCC
+     - +5V
+   * - 2 (blk)
+     - ADC IN
+     - up to +3.3V
+   * - 3 (blk)
+     - GND
+     - GND
+   * - 4 (blk)
+     - ADC IN
+     - up to +3.3V
+   * - 5 (blk)
+     - GND
+     - GND
 
 
 
@@ -323,37 +259,25 @@ I2C
 
 
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin</th>
-   <th>Signal</th>
-   <th>Volt</th>
-   </tr>
-   <tr>
-   <td>1 (red)</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2 (blk)</td>
-   <td>SCL</td>
-   <td>+3.3 (pullups)</td>
-   </tr>
-   <tr>
-   <td>3 (blk)</td>
-   <td>SDA</td>
-   <td>+3.3 (pullups)</td>
-   </tr>
-   <tr>
-   <td>4 (blk)</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Pin
+     - Signal
+     - Volt
+   * - 1 (red)
+     - VCC
+     - +5V
+   * - 2 (blk)
+     - SCL
+     - +3.3 (pullups)
+   * - 3 (blk)
+     - SDA
+     - +3.3 (pullups)
+   * - 4 (blk)
+     - GND
+     - GND
 
 
 
@@ -362,162 +286,108 @@ CAN
 
 
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin</th>
-   <th>Signal</th>
-   <th>Volt</th>
-   </tr>
-   <tr>
-   <td>1 (red)</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2 (blk)</td>
-   <td>CAN_H</td>
-   <td>+12V</td>
-   </tr>
-   <tr>
-   <td>3 (blk)</td>
-   <td>CAN_L</td>
-   <td>+12V</td>
-   </tr>
-   <tr>
-   <td>4 (blk)</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Pin
+     - Signal
+     - Volt
+   * - 1 (red)
+     - VCC
+     - +5V
+   * - 2 (blk)
+     - CAN_H
+     - +12V
+   * - 3 (blk)
+     - CAN_L
+     - +12V
+   * - 4 (blk)
+     - GND
+     - GND
 
 SPI
 ~~~
 
 
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin</th>
-   <th>Signal</th>
-   <th>Volt</th>
-   </tr>
-   <tr>
-   <td>1 (red)</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2 (blk)</td>
-   <td>SPI_SCK</td>
-   <td>3.3V</td>
-   </tr>
-   <tr>
-   <td>3 (blk)</td>
-   <td>SPI_MISO</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>4 (blk)</td>
-   <td>SPI_MOSI</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>5 (blk)</td>
-   <td>!SPI_NSS</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>6 (blk)</td>
-   <td>!GPIO</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>7 (blk)</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Pin
+     - Signal
+     - Volt
+   * - 1 (red)
+     - VCC
+     - +5V
+   * - 2 (blk)
+     - SPI_SCK
+     - 3.3V
+   * - 3 (blk)
+     - SPI_MISO
+     - +3.3V
+   * - 4 (blk)
+     - SPI_MOSI
+     - +3.3V
+   * - 5 (blk)
+     - !SPI_NSS
+     - +3.3V
+   * - 6 (blk)
+     - !GPIO
+     - +3.3V
+   * - 7 (blk)
+     - GND
+     - GND
 
 POWER
 ~~~~~
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin</th>
-   <th>Signal</th>
-   <th>Volt</th>
-   </tr>
-   <tr>
-   <td>1 (red)</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2 (blk)</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>3 (blk)</td>
-   <td>CURRENT</td>
-   <td>up to +3.3V</td>
-   </tr>
-   <tr>
-   <td>4 (blk)</td>
-   <td>VOLTAGE</td>
-   <td>up to +3.3V</td>
-   </tr>
-   <td>5 (blk)</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   <td>6 (blk)</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Pin
+     - Signal
+     - Volt
+   * - 1 (red)
+     - VCC
+     - +5V
+   * - 2 (blk)
+     - VCC
+     - +5V
+   * - 3 (blk)
+     - CURRENT
+     - up to +3.3V
+   * - 4 (blk)
+     - VOLTAGE
+     - up to +3.3V
+   * - 5 (blk)
+     - GND
+     - GND
+   * - 6 (blk)
+     - GND
+     - GND
 
 SWITCH
 ~~~~~~
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin</th>
-   <th>Signal</th>
-   <th>Volt</th>
-   </tr>
-   <tr>
-   <td>1 (red)</td>
-   <td>VCC</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>2 (blk)</td>
-   <td>!IO_LED_SAFETY</td>
-   <td>GND</td>
-   </tr>
-   <tr>
-   <td>3 (blk)</td>
-   <td>SAFETY</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Pin
+     - Signal
+     - Volt
+   * - 1 (red)
+     - VCC
+     - +3.3V
+   * - 2 (blk)
+     - !IO_LED_SAFETY
+     - GND
+   * - 3 (blk)
+     - SAFETY
+     - GND
 
 Console Port
 ~~~~~~~~~~~~
@@ -527,57 +397,16 @@ pinout is standard serial pinout, to connect to a standard FTDI cable
 (3.3V, but it's 5V tolerant).
 
 
-.. raw:: html
+.. csv-table::
+   :header: "Pixhawk", "", "FTDI", ""
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pixhawk</th>
-   <th></th>
-   <th>FTDI</th>
-   <th>
-   </th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>+5V (red)</td>
-   <td>
-   </td>
-   <td>N/C</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>Tx</td>
-   <td></td>
-   <td>N/C</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>Rx</td>
-   <td>
-   </td>
-   <td>N/C</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>Tx</td>
-   <td>5</td>
-   <td>Rx (yellow)</td>
-   </tr>
-   <tr>
-   <td>5</td>
-   <td>Rx</td>
-   <td>4</td>
-   <td>Tx (orange)</td>
-   </tr>
-   <tr>
-   <td>6</td>
-   <td>GND</td>
-   <td>1</td>
-   <td>GND (black)</td>
-   </tr>
-   </tbody>
-   </table>
+   1, +5V (red), ,  N/C
+   2, Tx,        ,  N/C
+   3, Rx,        ,  N/C
+   4, Tx,        5, Rx (yellow)
+   5, Rx,        4, Tx (orange)
+   6, GND,       1, GND (black)
 
 Spektrum/DSM Port
 ~~~~~~~~~~~~~~~~~
@@ -585,39 +414,29 @@ Spektrum/DSM Port
 The Spektrum/DSM port is for connecting Spektrum DSM-2/DSMX receiver
 modules.
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin</th>
-   <th>Signal</th>
-   <th>Volt</th>
-   </tr>
-   <tr>
-   <td>1 (white)</td>
-   <td>Signal</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>2 (black)</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   <tr>
-   <td>3 (red)</td>
-   <td>VCC</td>
-   <td>+3.3V</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Pin
+     - Signal
+     - Volt
+   * - 1 (white)
+     - Signal
+     - +3.3V
+   * - 2 (black)
+     - GND
+     - GND
+   * - 3 (red)
+     - VCC
+     - +3.3V
 
 Connecting and disconnecting DF13 connectors
 ============================================
 
 ..  youtube:: Kfu8M8t2fWY
     :width: 100%
-	    
+        
 .. _common-pixhawk-overview_pixhawk_analog_input_pins:
 
 Pixhawk analog input pins
@@ -680,25 +499,21 @@ be digital GPIO outputs/inputs. These are the first 6 of the 14 three-pin
 servo connectors on the end of the board. They are marked as AUX servo
 pins 1 - 6 on the silkscreen as seen above.
 
-To set the number of these pins that are available as digital
-inputs/outputs, set the ``BRD_PWM_COUNT`` parameter. On Pixhawk this
-defaults to 4, which means the first 4 AUX connectors are for servos
-(PWM) and the last 2 are for digital inputs/outputs. If you set
-``BRD_PWM_COUNT`` to 0 then you would have 6 virtual digital pins and
-still have 8 PWM outputs on the rest of the connector.
+By default all 6 are servo (PWM) outputs. To use one as a digital
+input/output instead, set the ``SERVOx_FUNCTION`` parameter of that
+output to "-1" (AUX 1 to AUX 6 are outputs 9 to 14, so :ref:`SERVO9_FUNCTION<SERVO9_FUNCTION>`
+to :ref:`SERVO14_FUNCTION<SERVO14_FUNCTION>`), as described in the note below.
 
-.. note:: in firmware versions 4.2 and later, the method for setting a PWM/SERVO/MOTOR output to be a GPIO function is changed. Instead of ``BRD_PWM_COUNT`` being used, the individual ``SERVOx_FUNCTION`` parameter is merely set to "-1". If set to "0", it remains a PWM output, unassigned to a function, and outputs that output's trim value when board safety is not active. If the servo function is being "mirrored" to a remote device, as in the case of a DroneCAN or KDECAN ESC, then in order to change the autopilot board's corresponding output pin to be a GPIO, but allow the ``SERVOx_FUNCTION`` to still be assigned to the remote device, the :ref:`SERVO_GPIO_MASK<SERVO_GPIO_MASK>` parameter can be used to assign the board pin to be a GPIO without affecting the ``SERVOx_FUNCTION`` assignment for the remote device.
+.. note:: To set a PWM/SERVO/MOTOR output to be a GPIO, set its ``SERVOx_FUNCTION`` parameter to "-1". If set to "0", it remains a PWM output, unassigned to a function, and outputs that output's trim value when board safety is not active. If the servo function is being "mirrored" to a remote device, as in the case of a DroneCAN or KDECAN ESC, then in order to change the autopilot board's corresponding output pin to be a GPIO, but allow the ``SERVOx_FUNCTION`` to still be assigned to the remote device, the :ref:`SERVO_GPIO_MASK<SERVO_GPIO_MASK>` parameter can be used to assign the board pin to be a GPIO without affecting the ``SERVOx_FUNCTION`` assignment for the remote device.
 
 The 6 possible pins are available for PIN variables as pin numbers 50 to
 55 inclusive.
 
-In summary:
+In summary, when set up as GPIOs:
 
-If ``BRD_PWM_CNT`` = 2 then
+50 = Aux 1
 
-50 = RC9
-
-51 = RC10
+51 = Aux 2
 
 52 = Aux 3
 
@@ -708,37 +523,9 @@ If ``BRD_PWM_CNT`` = 2 then
 
 55 = Aux 6
 
-If ``BRD_PWM_CNT`` = 4 then
-
-50 = RC9
-
-51 = RC10
-
-52 = RC11
-
-53 = RC12
-
-54 = Aux 5
-
-55 = Aux 6
-
-If ``BRD_PWM_CNT`` = 6 then
-
-50 = RC9
-
-51 = RC10
-
-52 = RC11
-
-53 = RC12
-
-54 = RC13
-
-55 = RC14
-
-By default, the pins are digital outputs as outlined above. A digital
+Once set up as GPIOs, the pins are digital outputs by default. A digital
 pin will instead be a digital input if it is assigned to a parameter
-that represents a digital input. For example, setting :ref:`CAM_FEEDBACK_PIN<CAM_FEEDBACK_PIN>`
+that represents a digital input. For example, setting [site wiki="plane,copter,rover,sub"]:ref:`CAM1_FEEDBAK_PIN<CAM1_FEEDBAK_PIN>` [/site][site wiki="blimp"]:ref:`CAM1_FEEDBAK_PIN<copter:CAM1_FEEDBAK_PIN>` [/site]
 to 50 will make pin 50 the digital input that receives a signal from the
 camera when a picture has been taken.
 
@@ -747,7 +534,7 @@ camera when a picture has been taken.
 Powering
 ========
 
-The topic :ref:`Powering the Pixhawk <common-powering-the-pixhawk>`
+The topic [site wiki="plane,copter,rover,sub"]:ref:`Powering the Pixhawk <common-powering-the-pixhawk>` [/site][site wiki="blimp"]:ref:`Powering the Pixhawk <copter:common-powering-the-pixhawk>` [/site]
 explains both simple and advanced power-supply options for the Pixhawk.
 
 
@@ -771,4 +558,4 @@ See also
     Compatible RC Transmitter and Receiver Systems <common-rc-systems>
 [/site]
 
-[copywiki destination="plane,copter,rover,blimp"]
+[copywiki destination="plane,copter,rover,blimp,sub"]

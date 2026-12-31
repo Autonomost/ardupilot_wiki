@@ -4,12 +4,12 @@
 Intel RealSense T265
 ====================
 
-[copywiki destination="copter,rover,blimp"]
+[copywiki destination="copter,plane,rover,blimp"]
 
 ..  youtube:: HCyTt0xK8CQ
     :width: 100%
 
-This article explains how to setup an `Intel Realsense T265 <https://store.intelrealsense.com/buy-intel-realsense-tracking-camera-t265.html?_ga=2.225595998.511560227.1566178471-459370638.1562639781>`__ for use with ArduPilot as a substitude for a GPS allowing position control modes like Loiter, PosHold, RTL, Auto to work. This method uses a python script running on an RPI companion computer to send position information to ArduPilot without the use of `ROS <https://www.ros.org/>`__.  The `setup using ROS is here <https://ardupilot.org/dev/docs/ros-vio-tracking-camera.html>`__.
+This article explains how to setup an `Intel Realsense T265 <https://store.intelrealsense.com/buy-intel-realsense-tracking-camera-t265.html?_ga=2.225595998.511560227.1566178471-459370638.1562639781>`__ for use with ArduPilot as a substitute for a GPS allowing position control modes like Loiter, PosHold, RTL, Auto to work. This method uses a python script running on an RPI companion computer to send position information to ArduPilot without the use of `ROS <https://www.ros.org/>`__.  The `setup using ROS is here <https://ardupilot.org/dev/docs/ros-vio-tracking-camera.html>`__.
 
 What to Buy
 -----------
@@ -17,7 +17,7 @@ What to Buy
 - `Intel RealSense Tracking Camera T265 <https://www.intelrealsense.com/tracking-camera-t265/>`__
 - `Raspberry Pi 4 <https://www.raspberrypi.org/products/raspberry-pi-4-model-b/>`__ (2GB or 4GB recommended, 8GB has issues) or `Raspberry Pi 3 <https://www.raspberrypi.org/products/raspberry-pi-3-model-b/>`__
 - 16GB (or larger) SD card
-- `PiConnectLite <https://www.rpanion.com/product/pi-connect-lite/>`__ to connect the RPI to the autopilot (optional)
+- `PiConnectLite <https://www.rpanion.com/product/pi-connect-lite-v2/>`__ to connect the RPI to the autopilot (optional)
 
 .. note::
 
@@ -36,8 +36,8 @@ Hardware Setup
 - Connect the PiConnectLite's power cable to the battery (7V to 30V)
 - Connect the PiConnectLite's serial cable to one of the autopilot's telemetry ports (i.e. Telem1, Telem2). The only signals used in this cable are TX, RX and GND. The other signals are NC.
 
-.. image:: ../../../images/t265-mount.png
-    :target: ../_images/t265-mount.png
+.. image:: ../../../images/t265-mount.jpg
+    :target: ../_images/t265-mount.jpg
     :width: 500px
 
 `David Sastre's T265 mount <https://www.dropbox.com/s/e3ias30czsn2q4t/Intel_RealSense_Tracking_Camera_T265_holder.STL?dl=0>`__
@@ -49,32 +49,16 @@ Connect to the autopilot with a ground station (i.e. Mission Planner) and check 
 
 - :ref:`SERIAL2_PROTOCOL <SERIAL2_PROTOCOL>` = 2 (MAVLink2).  Note this assumes the RPI4 is connected to AutoPilot "Telem2" port.
 - :ref:`SERIAL2_BAUD <SERIAL2_BAUD>` = 921 (921600 baud)
+- Optionally set :ref:`SERIAL2_OPTIONS <SERIAL2_OPTIONS>` = 1024 (Don't forward mavlink to/from) to block the RPI4/T265 mavlink messages from reaaching the ground station
+- :ref:`VISO_TYPE <VISO_TYPE>` = 2 (IntelT265)
 
-For ArduPilot-4.0 (and earlier):
+Next setup the EKF3 to use the ExternalNav for position and velocity:
 
-- :ref:`AHRS_EKF_TYPE <AHRS_EKF_TYPE>` = 2 (the default) to use EKF2
-- :ref:`EK2_ENABLE<EK2_ENABLE>` = 1 (the default)
-- :ref:`EK3_ENABLE<EK3_ENABLE>` = 0 (the default)
-- :ref:`EK2_GPS_TYPE<EK2_GPS_TYPE>`  = 3 to disable the EKF’s use of the GPS
-- :ref:`EK2_POSNE_M_NSE<EK2_POSNE_M_NSE>`  = 0.1
-- :ref:`EK2_VELD_M_NSE<EK2_VELD_M_NSE>`  = 0.1
-- :ref:`EK2_VELNE_M_NSE<EK2_VELNE_M_NSE>`  = 0.1
-- :ref:`GPS_TYPE<GPS_TYPE>`  = 0 to disable the GPS
-- :ref:`COMPASS_USE<COMPASS_USE>` = 0,  :ref:`COMPASS_USE2<COMPASS_USE2>`  = 0, :ref:`COMPASS_USE3<COMPASS_USE3>`  = 0 to disable the EKF’s use of the compass and instead rely on the heading from external navigation data
-
-After the parameters are modified, reboot the autopilot.  Connect with the ground station and (if using Mission Planner) right-mouse-button-click on the map, select "Set Home Here", "Set EKF Origin Here" to tell ArduPilot where the vehicle is and it should instantly appear on the map.
-
-For ArduPilot-4.1 (and later):
-
-- :ref:`AHRS_EKF_TYPE <AHRS_EKF_TYPE>` = 3 (EKF3)
-- :ref:`EK2_ENABLE <EK2_ENABLE>` = 0 (disabled)
-- :ref:`EK3_ENABLE <EK3_ENABLE>` = 1 (enabled)
 - :ref:`EK3_SRC1_POSXY <EK3_SRC1_POSXY>` = 6 (ExternalNav)
 - :ref:`EK3_SRC1_VELXY <EK3_SRC1_VELXY>` = 6 (ExternalNav)
 - :ref:`EK3_SRC1_POSZ <EK3_SRC1_POSZ>` = 1 (Baro which is safer because of the camera's weakness to high vibrations)
 - :ref:`EK3_SRC1_VELZ <EK3_SRC1_VELZ>` = 6 (ExternalNav)
-- :ref:`GPS_TYPE <GPS_TYPE>`  = 0 to disable the GPS
-- :ref:`VISO_TYPE <VISO_TYPE>` = 2 (IntelT265)
+- Optionally set :ref:`GPS1_TYPE <GPS1_TYPE>`  = 0 to disable the GPS
 
 If you wish to use the camera's heading:
 
@@ -109,7 +93,7 @@ In a nutshell, the 6-DOF pose data (**position** and **orientation**) and **conf
 .. note::
 
    The choice of Python is optional, and you can use any `other wrappers supported by librealsense <https://github.com/IntelRealSense/librealsense/tree/master/wrappers#wrappers-for-intel-realsense-technology>`__.
-   ROS users can find the equivalent article :ref:`here <ros-vio-tracking-camera>`.
+   ROS users can find the equivalent article :ref:`here <dev:ros-vio-tracking-camera>`.
 
 .. note::
 
@@ -126,13 +110,13 @@ The Realsense T265 is supported via `librealsense <https://github.com/IntelRealS
 - `Windows <https://github.com/IntelRealSense/librealsense/blob/master/doc/installation_windows.md>`__
 - `Raspbian <https://github.com/IntelRealSense/librealsense/blob/master/doc/installation_raspbian.md>`__
 
-For RPi running Ubuntu, the installation process for ``librealsense`` has been detailed in :ref:`this wiki <ros-vio-tracking-camera>`. Follow the instructions to install ``librealsense`` and ``pyrealsense2``. Since we are **not** using ROS, ``realsense-ros`` is not required.
+For RPi running Ubuntu, the installation process for ``librealsense`` has been detailed in :ref:`this wiki <dev:ros-vio-tracking-camera>`. Follow the instructions to install ``librealsense`` and ``pyrealsense2``. Since we are **not** using ROS, ``realsense-ros`` is not required.
 
 
 Python Packages Installation
 ============================
 
-- Establish serial connection: :ref:`Connect RPi to ArduPilot with MAVLink <raspberry-pi-via-mavlink>`.
+- Establish serial connection: :ref:`Connect RPi to ArduPilot with MAVLink <dev:raspberry-pi-via-mavlink>`.
 
   - If the connection between RPi-ArduPilot is established via the UART serial port, also `change the setting in /boot/config.txt <https://discuss.ardupilot.org/t/communicating-with-raspberry-pi-3b/39269/8>`__.
 
@@ -158,12 +142,12 @@ Python Packages Installation
 
     # pip install may require sudo, so proceed accordingly
     pip install pyrealsense2
-    pip3 install transformations
-    pip3 install dronekit
-    pip3 install apscheduler
+    python3 -m pip install transformations
+    python3 -m pip install dronekit
+    python3 -m pip install apscheduler
 
     # Install serial packages for serial connection
-    sudo pip3 install pyserial
+    sudo python3 -m pip install pyserial
 
 - Download the script `t265_to_mavlink.py <https://github.com/thien94/vision_to_mavros/blob/master/scripts/t265_to_mavlink.py>`__. In case you have downloaded the `vision_to_mavros <https://github.com/thien94/vision_to_mavros>`__ package, it can be found in the script folder.
 
@@ -349,3 +333,8 @@ The script can be run automatically at boot time.
     systemctl start t265
 
     systemctl enable t265
+
+EKF3 Source Transitions with OpticalFlow
+========================================
+
+If switching between this and OpticalFlow is desired, see :ref:`extnav-optiflow-transitions`

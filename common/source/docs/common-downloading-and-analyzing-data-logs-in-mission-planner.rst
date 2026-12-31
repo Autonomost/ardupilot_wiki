@@ -5,37 +5,74 @@ Downloading and Analyzing Data Logs in Mission Planner
 ======================================================
 
 Dataflash logs are stored on the autopilot
-and can be download after a flight. By default, they are created after you first
+and can be downloaded after a flight. By default, they are created after you first
 arm the vehicle. This topic explains how to configure and access
 Dataflash logs.
 
 Depending on the autopilot type and configuration, the dataflash logs may be saved on a SD card, dataflash chip or streamed over MAVLink telemetry ports. The MAVLink option does require a high-speed telemetry port, typically 921600 baud.
 
-[copywiki destination="copter,plane,rover,dev,planner"]
+.. note:: In addition to using Mission Planner, many other tools are available to users for log analysis: :ref:`MAVExplorer(part of MAVProxy installation) <dev:using-mavexplorer-for-log-analysis>` and :ref:`Web-based tools <common-webtools>`.
 
-.. note::
+[copywiki destination="copter,plane,rover,dev,sub,planner"]
 
-   :ref:`Telemetry logs <common-mission-planner-telemetry-logs>` (also
-   known as "tlogs") collect similar information to dataflash logs (see
-   :ref:`Diagnosing problems using Logs <common-diagnosing-problems-using-logs>` for more information).
+.. note:: :ref:`Telemetry logs <planner:mission-planner-telemetry-logs>` (also known as "tlogs") collect similar information to dataflash logs (see :ref:`Diagnosing problems using Logs <common-diagnosing-problems-using-logs>` for more information).
 
-.. note::
+.. note:: If your vehicle is having trouble producing dataflash logs - including the infamous "No IO heartbeat" diagnostic message - try a different SD card.  You may also choose to test the card using a dedicated tool, such as ``H2testw``.  Low board voltages are also known to cause logging issues.
 
-   If your vehicle is having trouble producing dataflash logs - including the infamous "No IO heartbeat" diagnostic message - try a different SD card.  You may also choose to test the card using a dedicated tool, such as ``H2testw``.  Low board voltages are also known to cause logging issues.
-   
 Logging Parameters
 ==================
 
 Some commonly used parameters are:
 
-- :ref:`LOG_BACKEND_TYPE<LOG_BACKEND_TYPE>`: Bitmask for where to save logs to. Common values are "0" to disable logging, "1" to log to SD card file, "2" to stream over MAVLink and "4" to log to board dataflash memory, if equipped.
-- :ref:`LOG_BITMASK<LOG_BITMASK>`: Bitmask for what items are logged. Normally, use default value, or "0" to disable logging.
-- :ref:`LOG_DISARMED<LOG_DISARMED>`: Setting to one will start logging when power is applied, rather than at the first arming of the vehicle. Usefull when debugging pre-arm failures.
-- :ref:`LOG_FILE_DSRMROT<LOG_FILE_DSRMROT>`: Setting this bit will force the creation of a new log file after disarming, waiting 15 seconds, and then re-arming. Normally, a log will be one file for every power cycle of the autopilot, beginning upon first arm.
-- :ref:`LOG_FILE_MB_FREE<LOG_FILE_MB_FREE>`: This parameter sets the minimum free space on the logging media before logging begins. If this is not available, then older logs will be deleted to provide it during initialization. Default is 500MB.
-- :ref:`LOG_FILE_RATEMAX<LOG_FILE_RATEMAX>`: This sets the maximum rate that streaming log messages will be logged to the file backend to limit file sizes. A value of zero(default) means no limit is applied to normal logging, which depends on the :ref:`SCHED_LOOP_RATE<SCHED_LOOP_RATE>` value ( 50Hz: Plane, 300Hz: QuadPlane/Rover, 400Hz: Copter, normally). Note that similarly, :ref:`LOG_BLK_RATEMAX<LOG_BLK_RATEMAX>` and :ref:`LOG_MAV_RATEMAX<LOG_MAV_RATEMAX>` perform the same optional limiting for the BLOCK logging and MAVLink logging streams, respectively.
+- [site wiki="copter,plane,rover,sub"]:ref:`LOG_BACKEND_TYPE<LOG_BACKEND_TYPE>`\ [/site][site wiki="dev,planner"]:ref:`LOG_BACKEND_TYPE<copter:LOG_BACKEND_TYPE>`\ [/site]: Bitmask for where to save logs to. Common values are "0" to disable logging, "1" (bit 0 set) to log to SD card file, "2"(bit 1 set) to stream over MAVLink and "4"(bit 2 set) to log to board dataflash memory, if equipped.
+- [site wiki="copter,plane,rover,sub"]:ref:`LOG_BITMASK<LOG_BITMASK>`\ [/site][site wiki="dev,planner"]:ref:`LOG_BITMASK<copter:LOG_BITMASK>`\ [/site]: Bitmask for what items are logged. Normally, use default value, or "0" to disable logging.
+- [site wiki="copter,plane,rover,sub"]:ref:`LOG_DISARMED<LOG_DISARMED>`\ [/site][site wiki="dev,planner"]:ref:`LOG_DISARMED<copter:LOG_DISARMED>`\ [/site]: Setting to 1 will start logging when power is applied, rather than at the first arming of the vehicle. Useful when debugging pre-arm failures. Setting to 2 will only log on power application other than USB power to prevent logging while setting up on the bench. Setting to 3 will also erase any log in which the vehicle does not proceed to the armed stated. This prevents accumulating numerous logs while configuring on the bench or at the field. See [site wiki="copter,plane,rover,sub"]:ref:`LOG_DARM_RATEMAX<LOG_DARM_RATEMAX>`\ [/site][site wiki="dev,planner"]:ref:`LOG_DARM_RATEMAX<copter:LOG_DARM_RATEMAX>`\ [/site] also for managing log file sizes while logging disarmed.
+- [site wiki="copter,plane,rover,sub"]:ref:`LOG_FILE_DSRMROT<LOG_FILE_DSRMROT>`\ [/site][site wiki="dev,planner"]:ref:`LOG_FILE_DSRMROT<copter:LOG_FILE_DSRMROT>`\ [/site]: Setting this bit will force the creation of a new log file after disarming, waiting 15 seconds, and then re-arming. Normally, a log will be one file for every power cycle of the autopilot, beginning upon first arm.
+- [site wiki="copter,plane,rover,sub"]:ref:`LOG_FILE_MB_FREE<LOG_FILE_MB_FREE>`\ [/site][site wiki="dev,planner"]:ref:`LOG_FILE_MB_FREE<copter:LOG_FILE_MB_FREE>`\ [/site]: This parameter sets the minimum free space on the logging media before logging begins. If this is not available, then older logs will be deleted to provide it during initialization. Default is 500MB.
+- [site wiki="copter,plane,rover,sub"]:ref:`LOG_FILE_RATEMAX<LOG_FILE_RATEMAX>`\ [/site][site wiki="dev,planner"]:ref:`LOG_FILE_RATEMAX<copter:LOG_FILE_RATEMAX>`\ [/site]: This sets the maximum rate that streaming log messages will be logged to the file backend to limit file sizes. A value of zero(default) means no limit is applied to normal logging, which depends on the [site wiki="copter,plane,rover,sub"]:ref:`SCHED_LOOP_RATE<SCHED_LOOP_RATE>`\ [/site][site wiki="dev,planner"]:ref:`SCHED_LOOP_RATE<copter:SCHED_LOOP_RATE>`\ [/site] value ( 50Hz: Plane, 300Hz: QuadPlane/Rover, 400Hz: Copter, normally). Note that similarly, [site wiki="copter,plane,rover,sub"]:ref:`LOG_BLK_RATEMAX<LOG_BLK_RATEMAX>`\ [/site][site wiki="dev,planner"]:ref:`LOG_BLK_RATEMAX<copter:LOG_BLK_RATEMAX>`\ [/site] and [site wiki="copter,plane,rover,sub"]:ref:`LOG_MAV_RATEMAX<LOG_MAV_RATEMAX>`\ [/site][site wiki="dev,planner"]:ref:`LOG_MAV_RATEMAX<copter:LOG_MAV_RATEMAX>`\ [/site] perform the same optional limiting for the BLOCK logging and MAVLink logging streams, respectively.
+- [site wiki="copter,plane,rover,sub"]:ref:`LOG_MAX_FILES<LOG_MAX_FILES>`\ [/site][site wiki="dev,planner"]:ref:`LOG_MAX_FILES<copter:LOG_MAX_FILES>`\ [/site]: The maximum number of log file that will be written on dataflash or SD card before starting to rotate log number. Limit is a maximum of 500 logs.
 
-.. note:: If you suspect that you are missing logging entries due to excessive logging speed, you can check the DSF.Dp log message for the amount of missed entries
+.. note:: If you suspect that you are missing logging entries due to excessive logging speed, you can check the DSF.Dp log message for the amount of missed entries.
+
+.. note:: Logging of the continuously streaming log messages, such as attitude, sensors, etc. can be paused by using the ``RCx_OPTION`` auxiliary function "164" on a transmitter channel. Switching this channel high will pause these messages, but not events, mode changes, warnings, etc. This allows autopilots with limited logging capabilities (ie using Block logging to chip memory and no SD card) to log only when desired during the flight, as during tuning phases or determination of TECs parameters, etc. You can also eliminate unneeded log messages using [site wiki="copter,plane,rover,sub"]:ref:`LOG_BITMASK<LOG_BITMASK>`\ [/site][site wiki="dev,planner"]:ref:`LOG_BITMASK<copter:LOG_BITMASK>`\ [/site] to reduce log size
+
+Replay Logging
+==============
+
+ArduPilot has the ability to log in a fashion that solutions to EKF/AHRS issues can be more easily verified by actually re-playing a log against code changes to see if the solution results in the desired, corrected behavior. This requires that the logs showing the issue to be worked on be made with logging active during disarmed periods (with [site wiki="copter,plane,rover,sub"]:ref:`LOG_DISARMED<LOG_DISARMED>`\ [/site][site wiki="dev,planner"]:ref:`LOG_DISARMED<copter:LOG_DISARMED>`\ [/site] set to a non-zero value, preferably 3) and [site wiki="copter,plane,rover,sub"]:ref:`LOG_REPLAY<LOG_REPLAY>`\ [/site][site wiki="dev,planner"]:ref:`LOG_REPLAY<copter:LOG_REPLAY>`\ [/site] =1 , thereby logging more sensor data than normal.
+
+SD Card Logging Issues
+======================
+
+If you are running into problems with bad logging errors on SD cards, here are some things you can try.
+
+- Format the card to FAT32 or vFAT (newer formats can work with new versions of Ardupilot and better hardware).
+- Perform a full format to check for bad sectors.
+- Check that the card is not write protected.
+- Check card contacts.
+- Some cards are problematic, try using a different one.
+- Ensure that the card is fast enough to keep up with logging demands (Class 10 works for many, but lower speeds can work too).
+- Reduce the amount of data included with the logs in LOG_BITMASK.
+- Incrementally increase BRD_SD_SLOWDOWN up to a maximum of 32 (default is 0).
+
+On-Board DataFlash Logging
+==========================
+
+Some boards do not have SD card interfaces for logging, but rather a limited amount of dataflash, typically 16MB. This saves log files in a manner like a circular buffer. Once the flash is filled, the oldest log file is overwritten with the current logging data. If there is only one file on the flash when space runs out, logging is stopped instead.
+
+A new log file will be started after boot, upon arming, or, immediately if [site wiki="copter,plane,rover,sub"]:ref:`LOG_DISARMED<LOG_DISARMED>`\ [/site][site wiki="dev,planner"]:ref:`LOG_DISARMED<copter:LOG_DISARMED>`\ [/site] is 1.
+
+If [site wiki="copter,plane,rover,sub"]:ref:`LOG_FILE_DSRMROT<LOG_FILE_DSRMROT>`\ [/site][site wiki="dev,planner"]:ref:`LOG_FILE_DSRMROT<copter:LOG_FILE_DSRMROT>`\ [/site] is enabled, any disarm will stop logging and a new file started upon the next arm or immediately if [site wiki="copter,plane,rover,sub"]:ref:`LOG_DISARMED<LOG_DISARMED>`\ [/site][site wiki="dev,planner"]:ref:`LOG_DISARMED<copter:LOG_DISARMED>`\ [/site] is 1. Otherwise, logging to the current file will resume on a re-arm. Any reboot stops logging to the current file.
+
+In order to maximize the utility of the limited flash space several things can be done:
+
+- Reduce the things logged using [site wiki="copter,plane,rover,sub"]:ref:`LOG_BITMASK<LOG_BITMASK>`\ [/site][site wiki="dev,planner"]:ref:`LOG_BITMASK<copter:LOG_BITMASK>`\ [/site].
+- Eliminate logging the EKF3 messages which are voluminous and usually needed only for problem diagnosis using the [site wiki="copter,plane,rover,sub"]:ref:`EK3_LOG_LEVEL<EK3_LOG_LEVEL>`\ [/site][site wiki="dev,planner"]:ref:`EK3_LOG_LEVEL<copter:EK3_LOG_LEVEL>`\ [/site] parameter.
+- Only log when needed during the flight, ie tuning, gathering data for TECS tuning, etc. using an RC Aux switch set to "164" to start and stop log writes.
+- Reduce the logging rate to a slower rate (below 10Hz) by setting [site wiki="copter,plane,rover,sub"]:ref:`LOG_BLK_RATEMAX<LOG_BLK_RATEMAX>`\ [/site][site wiki="dev,planner"]:ref:`LOG_BLK_RATEMAX<copter:LOG_BLK_RATEMAX>`\ [/site] which is by default unrestricted.
+- Download and erase the logs each flight and only log one file for a flight
+
+.. note:: some dataflash chips are particularly slow, leading to gaps in the logs. Setting [site wiki="copter,plane,rover,sub"]:ref:`LOG_BLK_RATEMAX<LOG_BLK_RATEMAX>`\ [/site][site wiki="dev,planner"]:ref:`LOG_BLK_RATEMAX<copter:LOG_BLK_RATEMAX>`\ [/site] to a lower value can help eliminate these gaps.
 
 .. _common-downloading-and-analyzing-data-logs-in-mission-planner_downloading_logs_via_mavlink:
 
@@ -54,26 +91,8 @@ Then, select the log you want to download. This will save that log to
 your MissionPlanner/logs directory, in a folder named after the vehicle
 type, such as QUADCOPTER.
 
-Automatic Analysis of logs
-==========================
-
-.. figure:: ../../../images/MissionPlanner_AutomaticLogAnalysis_Buttons.png
-   :target: ../_images/MissionPlanner_AutomaticLogAnalysis_Buttons.png
-
-   Mission Planner: Start LogAnalysis
-
-The simplest analysis is to generate a basic automated report that will
-highlight common problem areas. For that, click on "Log Analysis"
-and select a log that you've already saved to the MissionPlanner/logs
-directory.  They will be in folders named after the vehicle type, such
-as QUADCOPTER or ROVER. Once you pick the log you want, it will generate
-a report that looks like this:
-
-.. image:: ../../../images/Capture3.png
-    :target: ../_images/Capture3.png
-
-Manually review a log
-=====================
+Review a log
+============
 
 For more detailed analysis, click on "Review a Log" and select a log
 that you've already saved to the MissionPlanner/logs directory.  Once
@@ -130,7 +149,7 @@ press "Cancel" to clear the filter.
 Setting what data you want recorded
 ===================================
 
-The :ref:`LOG_BITMASK <LOG_BITMASK>` parameter controls what messages are recorded in the logs. The bits differ between vehicles. The image above is for Copter.
+The [site wiki="copter,plane,rover,sub"]:ref:`LOG_BITMASK <LOG_BITMASK>`\ [/site][site wiki="dev,planner"]:ref:`LOG_BITMASK <copter:LOG_BITMASK>`\ [/site] parameter controls what messages are recorded in the logs. The bits differ between vehicles. The image above is for Copter.
 
 .. image:: ../../../images/mp_dataflash_log_bitmask.png
     :target: ../_images/mp_dataflash_log_bitmask.png
@@ -237,7 +256,7 @@ ATTITUDE logging will occur at highest rate of the selections.
 Message Details (Copter specific)
 =================================
 
-.. note:: Many messages are detailed in the :ref:`logmessages` page in each vehicle's wiki section.
+.. note:: Many messages are detailed in the [site wiki="copter,plane,rover,sub"]:ref:`logmessages`\ [/site][site wiki="dev,planner"]:ref:`copter:logmessages`\ [/site] page in each vehicle's wiki section.
 
 
 **ATT (attitude information):**
@@ -337,7 +356,8 @@ a mission):**
 +---------------------+----------------------------------------------------------------------------------------+
 | Field               | Description                                                                            |
 +---------------------+----------------------------------------------------------------------------------------+
-| MagX, MagY. MagZ    | Raw magnetic field values for x, y and z axis                                          |
+| MagX, MagY, MagZ    | Raw magnetic field values for x, y, and z axis. These are magnetometer readings with   |
+|                     | calibration applied, not raw magnetometer readings.                                    |
 +---------------------+----------------------------------------------------------------------------------------+
 | OfsX, OfsY, OfsZ    | Raw magnetic offsets (will only change if COMPASS_LEARN parameter is 1)                |
 +---------------------+----------------------------------------------------------------------------------------+
@@ -419,317 +439,102 @@ or unsigned 32bit integers):**
 **EKF (Extended Kalman Filter**):
 
 :ref:`Log information here <dev:extended-kalman-filter_interpreting_log_data>`
-(Dev Wiki). Overview :ref:`here <common-apm-navigation-extended-kalman-filter-overview>`.
+(Dev Wiki). Overview [site wiki="copter,plane,rover,sub"]:ref:`here <common-apm-navigation-extended-kalman-filter-overview>`\ [/site][site wiki="dev,planner"]:ref:`here <copter:common-apm-navigation-extended-kalman-filter-overview>`\ [/site].
 
 **ERR (an error message):**
 
 SubSystem and Error codes listed below
 
-.. raw:: html
-
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Subsys</th>
-   <th>ECode and Description</th>
-   </tr>
-   <tr>
-   <td>2 = Radio</td>
-   <td>
-
-- 0 = Errors Resolved
-- 2 = Late Frame : no updates received from receiver for two seconds
-
-.. raw:: html
-
-   </td>
-   </tr>
-   <tr>
-   <td>3 = Compass</td>
-   <td>
-
-- 0 = Errors Resolved
-- 1 = Failed to initialise (probably a hardware issue)
-- 4 = Unhealthy : failed to read from the sensor
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>5 = Radio Failsafe</td>
-   <td>
-
-- 0 = Failsafe Resolved
-- 1 = Failsafe Triggered
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>6 = Battery Failsafe</td>
-   <td>
-
-- 0 = Failsafe Resolved
-- 1 = Failsafe Triggered
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>8 = GCS Failsafe</td>
-   <td>
-
-- 0 = Failsafe Resolved
-- 1 = Failsafe Triggered
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>9 = Fence Failsafe</td>
-   <td>
-
-- 0 = Failsafe Resolved
-- 1 = Altitude fence breach, Failsafe Triggered
-- 2 = Circular fence breach, Failsafe Triggered
-- 3 = Both Alt and Circular fence breached, Failsafe Triggered
-- 4 = Polygon fence breached, Failsafe Triggered
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>10 = Flight mode Change failure</td>
-   <td>
-
-Vehicle was unable to enter the desired flight mode normally because of a bad position estimate
-
-See `flight mode numbers here <https://github.com/ArduPilot/ardupilot/blob/master/ArduCopter/defines.h#L34>`__
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>11 = GPS</td>
-   <td>
-
-- 0 = Glitch cleared
-- 2 = GPS Glitch occurred
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>12 = Crash Check</td>
-   <td>
-
-- 1 = Crash into ground detected.  Normally vehicle is disarmed soon after
-- 2 = Loss of control detected.  Normally parachute is released soon after
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>13 = Flip mode</td>
-   <td>2 = Flip abandoned (not armed, pilot input or timeout)</td>
-   </tr>
-   <tr>
-   <td>15 = Parachute</td>
-   <td>
-
-- 2 = Not Deployed, vehicle too low
-- 3 = Not Deployed, vehicle landed
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>16 = EKF Check</td>
-   <td>
-
-- 0 = Variance cleared (position estimate OK)
-- 2 = Bad Variance (position estimate bad)
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>17 = EKF Failsafe</td>
-   <td>
-
-- 0 = Failsafe Resolved
-- 1 = Failsafe Triggered
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>18 = Barometer</td>
-   <td>
-
-- 0 = Errors Resolved
-- 4 = Unhealthy : failed to read from the sensor
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>19 = CPU Load Watchdog</td>
-   <td>
-
-- 0 = Failsafe Resolved
-- 1 = Failsafe Triggered (normally vehicle disarms)
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>20 = ADSB Failsafe</td>
-   <td>
-
-- 0 = Failsafe Resolved
-- 1 = No action just report to Pilot
-- 2 = Vehicle avoids by climbing or descending
-- 3 = Vehicle avoids by moving horizontally
-- 4 = Vehicle avoids by moving perpendicular to other vehicle
-- 5 = RTL invoked
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>21 = Terrain Data</td>
-   <td>2 = missing terrain data</td>
-   </tr>
-
-   <tr>
-   <td>22 = Navigation</td>
-   <td>
-
-- 2 = Failed to set destination
-- 3 = RTL restarted
-- 4 = Circle initialisation failed
-- 5 = Destination outside fence
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>23 = Terrain Failsafe</td>
-   <td>
-
-- 0 = Failsafe Resolved
-- 1 = Failsafe Triggered (normally vehicle RTLs)
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>24 = EKF Primary changed</td>
-   <td>
-
-- 0 = 1st EKF has become primary
-- 1 = 2nd EKF has become primary
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>25 = Thrust Loss Check</td>
-   <td>
-
-- 0 = Thrust Restored
-- 1 = Thrust Loss Detected (altitude may be prioritised over yaw control)
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>26 = Sensor Failsafe (Sub)</td>
-   <td>
-
-- 0 = Sensor Failsafe Cleared
-- 1 = Sensor Failsafe Triggered
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>27 = Leak Failsafe (Sub)</td>
-   <td>
-
-- 0 = Leak Failsafe Cleared
-- 1 = Leak Detector Failsafe Triggered
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>28 = Pilot Input Timeout Failsafe (Sub only)</td>
-   <td>
-
-- 0 = Pilot Input Failsafe Cleared
-- 1 = Pilot Input Failsafe Triggered
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   <tr>
-   <td>29 = Vibration Failsafe</td>
-   <td>
-
-- 0 = Excessive Vibration Compensation De-activated
-- 1 = Excessive Vibration Compenstaion Activated
-
-.. raw:: html
-
-   </td>
-   </tr>
-
-   </tbody>
-   </table>
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Subsys
+     - ECode and Description
+   * - 2 = Radio
+     - - 0 = Errors Resolved
+       - 2 = Late Frame : no updates received from receiver for two seconds
+   * - 3 = Compass
+     - - 0 = Errors Resolved
+       - 1 = Failed to initialise (probably a hardware issue)
+       - 4 = Unhealthy : failed to read from the sensor
+   * - 5 = Radio Failsafe
+     - - 0 = Failsafe Resolved
+       - 1 = Failsafe Triggered
+   * - 6 = Battery Failsafe
+     - - 0 = Failsafe Resolved
+       - 1 = Failsafe Triggered
+   * - 8 = GCS Failsafe
+     - - 0 = Failsafe Resolved
+       - 1 = Failsafe Triggered
+   * - 9 = Fence Failsafe
+     - - 0 = Failsafe Resolved
+       - 1 = Altitude fence breach, Failsafe Triggered
+       - 2 = Circular fence breach, Failsafe Triggered
+       - 3 = Both Alt and Circular fence breached, Failsafe Triggered
+       - 4 = Polygon fence breached, Failsafe Triggered
+   * - 10 = Flight mode Change failure
+     - Vehicle was unable to enter the desired flight mode normally because of a bad position estimate
+
+       See `flight mode numbers here <https://github.com/ArduPilot/ardupilot/blob/master/ArduCopter/mode.h#L77>`__
+   * - 11 = GPS
+     - - 0 = Glitch cleared
+       - 2 = GPS Glitch occurred
+   * - 12 = Crash Check
+     - - 1 = Crash into ground detected.  Normally vehicle is disarmed soon after
+       - 2 = Loss of control detected.  Normally parachute is released soon after
+   * - 13 = Flip mode
+     - 2 = Flip abandoned (not armed, pilot input or timeout)
+   * - 15 = Parachute
+     - - 2 = Not Deployed, vehicle too low
+       - 3 = Not Deployed, vehicle landed
+   * - 16 = EKF Check
+     - - 0 = Variance cleared (position estimate OK)
+       - 2 = Bad Variance (position estimate bad)
+   * - 17 = EKF Failsafe
+     - - 0 = Failsafe Resolved
+       - 1 = Failsafe Triggered
+   * - 18 = Barometer
+     - - 0 = Errors Resolved
+       - 4 = Unhealthy : failed to read from the sensor
+   * - 19 = CPU Load Watchdog
+     - - 0 = Failsafe Resolved
+       - 1 = Failsafe Triggered (normally vehicle disarms)
+   * - 20 = ADSB Failsafe
+     - - 0 = Failsafe Resolved
+       - 1 = No action just report to Pilot
+       - 2 = Vehicle avoids by climbing or descending
+       - 3 = Vehicle avoids by moving horizontally
+       - 4 = Vehicle avoids by moving perpendicular to other vehicle
+       - 5 = RTL invoked
+   * - 21 = Terrain Data
+     - 2 = missing terrain data
+   * - 22 = Navigation
+     - - 2 = Failed to set destination
+       - 3 = RTL restarted
+       - 4 = Circle initialisation failed
+       - 5 = Destination outside fence
+   * - 23 = Terrain Failsafe
+     - - 0 = Failsafe Resolved
+       - 1 = Failsafe Triggered (normally vehicle RTLs)
+   * - 24 = EKF Primary changed
+     - - 0 = 1st EKF has become primary
+       - 1 = 2nd EKF has become primary
+   * - 25 = Thrust Loss Check
+     - - 0 = Thrust Restored
+       - 1 = Thrust Loss Detected (altitude may be prioritised over yaw control)
+   * - 26 = Sensor Failsafe (Sub)
+     - - 0 = Sensor Failsafe Cleared
+       - 1 = Sensor Failsafe Triggered
+   * - 27 = Leak Failsafe (Sub)
+     - - 0 = Leak Failsafe Cleared
+       - 1 = Leak Detector Failsafe Triggered
+   * - 28 = Pilot Input Timeout Failsafe (Sub only)
+     - - 0 = Pilot Input Failsafe Cleared
+       - 1 = Pilot Input Failsafe Triggered
+   * - 29 = Vibration Failsafe
+     - - 0 = Excessive Vibration Compensation De-activated
+       - 1 = Excessive Vibration Compenstaion Activated
 
 **EV: (an event number)**. The full list of possible events can be found
 in `AP_Logger.h <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_Logger/AP_Logger.h#L94>`__
@@ -865,8 +670,10 @@ but the most common are:
 | FIELD      | DESCRIPTION                                                                                        |
 +------------+----------------------------------------------------------------------------------------------------+
 | NLon       | Number of long running main loops (i.e. loops that take more than 20% longer                       |
-|            | than they should according to :ref:`SCHED_LOOP_RATE<SCHED_LOOP_RATE>` - ex. 3ms for 400Hz rate)    |
-+------------+----------------------------------------------------------------------------------------------------+
+[site wiki="copter,plane,rover,sub"]|            | than they should according to :ref:`SCHED_LOOP_RATE<SCHED_LOOP_RATE>` - ex. 3ms for 400Hz rate)    |
+[/site][site wiki="dev,planner"]|            | than they should according to :ref:`SCHED_LOOP_RATE<copter:SCHED_LOOP_RATE>` - ex. 3ms for         |
+|            | 400Hz rate)                                                                                        |
+[/site]+------------+----------------------------------------------------------------------------------------------------+
 | NLoop      | The total number of loops since the last PM message was displayed. This allows you to calculate    |
 |            | the percentage of slow running loops (which should never be higher than 15%). Note that the        |
 |            | value will depend on the autopilot clock speed                                                     |
@@ -892,7 +699,7 @@ When you download the dataflash log files from the autopilot it will
 automatically create a KMZ file (file with extension .kmz). This file
 can be opened with Google Earth (just double click the file) to view
 your flight in Google Earth. Please see the instructions on the
-:ref:`Telemetry Logs Page <common-mission-planner-telemetry-logs_creating_3d_images_of_the_flight_path>`
+:ref:`Telemetry Logs Page <planner:mission-planner-telemetry-logs-creating-3d-images-of-the-flight-path>`
 for additional details.
 
 Video tutorials

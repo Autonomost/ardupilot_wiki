@@ -1,8 +1,10 @@
 .. _common-electro-permanent-magnet-V3:
 
-==================================================
-Electro Permanent Magnet Gripper (OpenGrab EPM v3)
-==================================================
+=================================================================
+Electro Permanent Magnet Gripper (OpenGrab EPM v3) (discontinued)
+=================================================================
+
+**OpenGrab EPM v3 is no longer in production. Please use** `Zubax EPM <https://zubax.com/epm>`__ **as a replacement.**
 
 This article shows how to use the `Electro Permanent Magnet Gripper (OpenGrab EPM v3) <http://nicadrone.com/index.php?id_product=66&controller=product>`__ with ArduPilot.
 
@@ -23,7 +25,7 @@ A significant amount of power is only required for about 1 second when it first 
 Useful links
 ============
 
-* `Documentation <https://docs.zubax.com/opengrab_epm_v3>`__
+* `Documentation <https://wiki.zubax.com/en/public/fluxgrip/opengrab-epm-v3>`__
 * `PCB / Schematic <https://upverter.com/ctech4285/b9557d6903c36f55/OpenGrab-EPM-V3R4B/>`__  (Revision is printed on PCB).
 * `Source code <https://github.com/Zubax/opengrab_epm_v3>`__
 * `Store <http://NicaDrone.com>`__
@@ -55,7 +57,7 @@ Parameter setup
 
 #. Save the configurations and restart the boards. After about 5 seconds the RED CAN LED on the EPM will start blinking. This indicates that CAN frames are being received.
     
-#. Set CH7_OPT: Channel 7 option = 19 (EPM) (Channel 7 - 12 maybe used) 
+#. Set :ref:`RC7_OPTION<RC7_OPTION>` = 19 (Gripper) (any RCx_OPTION may be used)
 
    .. image:: ../../../images/OpenGrabEPMV3_4.jpg
        :target: ../_images/OpenGrabEPMV3_4.jpg
@@ -75,7 +77,7 @@ Connect the EPM to the Pixhawk the same as a :ref:`servo <common-servo>`.
 Parameter setup 
 ===============
 
-Set CH7_OPT: Channel 7 option = 19 (EPM) (Channel 7 - 12 maybe used).
+Set :ref:`RC7_OPTION<RC7_OPTION>` = 19 (Gripper) (any RCx_OPTION may be used).
 
 .. image:: ../../../images/OpenGrabEPMV3_6.jpg
     :target: ../_images/OpenGrabEPMV3_6.jpg

@@ -9,7 +9,7 @@
 Soaring SITL with X-Plane
 =========================
 
-As of March 2017, ArduPlane has a :ref:`soaring capability <soaring>` that allows many fixed-wing aircraft to stay in the air without motor power by exploiting rising air currents called *thermals*. These instructions are intended for people who would like to try out ArduPlane's soaring controller in a :ref:`software-in-the-loop (SITL) simulation <sitl-simulator-software-in-the-loop>` with X-Plane, a popular commercial flight simulator. 
+As of March 2017, ArduPlane has a :ref:`soaring capability <plane:soaring>` that allows many fixed-wing aircraft to stay in the air without motor power by exploiting rising air currents called *thermals*. These instructions are intended for people who would like to try out ArduPlane's soaring controller in a :ref:`software-in-the-loop (SITL) simulation <sitl-simulator-software-in-the-loop>` with X-Plane, a popular commercial flight simulator. 
 
 |br|
 
@@ -30,7 +30,7 @@ Setting up X-Plane
    X-Plane 11 also works, but the instructions below assume X-Plane 10's UI.
 
    .. warning::
-      The demo version will prevent you from controlling the plane manually after 15 minutes of flying or so, but flying in ArduPlane modes that don’t require manual input, e.g., Auto, and switching modes from a ground control station such as :ref:`Mission Planner <mission-planner-overview>` will work even after that.
+      The demo version will prevent you from controlling the plane manually after 15 minutes of flying or so, but flying in ArduPlane modes that don’t require manual input, e.g., Auto, and switching modes from a ground control station such as :ref:`Mission Planner <planner:mission-planner-overview>` will work even after that.
          
    |br|
    
@@ -41,9 +41,9 @@ Setting up X-Plane
 
    To use an FrSky Taranis as an X-Plane joystick:
 
-   a)	Switch on the Taranis, connect it to your PC with a mini USB cable, and move its On-Off switch to Off. The Taranis will stay on without using its battery -- it is now getting power from the PC. 
+   a)   Switch on the Taranis, connect it to your PC with a mini USB cable, and move its On-Off switch to Off. The Taranis will stay on without using its battery -- it is now getting power from the PC. 
 
-   b)	Calibrate it (this needs to be done only the first time you use it as your joystick). You can do so in Windows (on Windows 10: *Start menu -> Settings -> Devices -> Printers and Scanners -> Devices and Printers*) or in X-Plane (start X-Plane, hover near the top of the X-Plane window, and in the toolbar at that appears at the top of the window go to *Settings -> Joystick & Equipment*). For more info on joystick calibration in X-Plane, please refer to the `Setup of X-Plane 10 <https://ardupilot.org/dev/docs/sitl-with-xplane.html#setup-of-x-plane-10>`_. 
+   b)   Calibrate it (this needs to be done only the first time you use it as your joystick). You can do so in Windows (on Windows 10: *Start menu -> Settings -> Devices -> Printers and Scanners -> Devices and Printers*) or in X-Plane (start X-Plane, hover near the top of the X-Plane window, and in the toolbar at that appears at the top of the window go to *Settings -> Joystick & Equipment*). For more info on joystick calibration in X-Plane, please refer to the `Setup of X-Plane 10 <https://ardupilot.org/dev/docs/sitl-with-xplane.html#setup-of-x-plane-10>`_. 
    
    .. note::   
       This setup allows you to control throttle, yaw, pitch, and roll. Other commands, such as switching modes, will have to be issued via Mission Planner or some other means.
@@ -54,11 +54,11 @@ Setting up X-Plane
 
    By default, X-Plane has no models of RC sailplanes' size (~5-meter wingspan), weight (a few kilos), or flying characteristics. However, generous folks have created and published some:
 
-      -	`Vee-gull 005 <http://www.scipie.com/rc/vee-gull/vee-gull_005.zip>`_
-      -	`Houston Hawk <http://wkleinsasser.net/download/Houston_Hawk_Xplane.zip>`_ 
-      -	`Viking 74 <http://wkleinsasser.net/download/Viking_74.zip>`_
-      -	`Vivace 100 <http://wkleinsasser.net/download/Vivace_100_Xplane.zip>`_
-      -	`Vivace 126 <http://wkleinsasser.net/download/Vivace_126_Xplane.zip>`_
+      - `Vee-gull 005 <http://www.scipie.com/rc/vee-gull/vee-gull_005.zip>`_
+      - `Houston Hawk <http://wkleinsasser.net/download/Houston_Hawk_Xplane.zip>`_ 
+      - `Viking 74 <http://wkleinsasser.net/download/Viking_74.zip>`_
+      - `Vivace 100 <http://wkleinsasser.net/download/Vivace_100_Xplane.zip>`_
+      - `Vivace 126 <http://wkleinsasser.net/download/Vivace_126_Xplane.zip>`_
 
    To install them, create a folder *RC Sailplanes* under *%XPlane-install-dir%\\Aircraft* and extract the .acf files from these archives there. `Extra info on sailplane model installation is here <http://wkleinsasser.net/download/x-plane_glider_model_directions.pdf>`_.
 
@@ -107,7 +107,7 @@ Setting up ArduPlane SITL
 
    |br|
 
-#.	**Optional: Get ArduPilot and build ArduPlane for SITL.**
+#.  **Optional: Get ArduPilot and build ArduPlane for SITL.**
 
     a) Open a Cygwin terminal (or reopen it if you have one already open). 
 
@@ -117,9 +117,8 @@ Setting up ArduPlane SITL
     
        ::
 
-           git clone git://github.com/ArduPilot/ardupilot.git
+           git clone --recurse-submodules https://github.com/ArduPilot/ardupilot.git
            cd ardupilot
-           git submodule update --init --recursive
 
     c) Delete the contents of *ArduPilot\\Logs* directory and, assuming you are in the *ArduPilot* directory in Cygwin, run
      
@@ -189,7 +188,7 @@ Running soaring SITL with X-Plane
    When you load and set parameters from a file for the first time after (re-)building ArduPlane, Mission Planner may display a message such as "Parameter refresh required --- press F5", and the simulation may even crash -- you will see "ERROR: Floating point exception - aborting" in the Cygwin window where you started the simulation. This is not unusual. Just restart the simulation by running ``build/sitl/bin/arduplane --model xplane`` in Cygwin, reconnect to it by pressing *Connect* in Mission Planner, and repeat the above process for loading parameters from a file. This time everything will work smoothly.
  
    .. warning::
-      ArduPilot's parameters largely determine how an aircraft behaves, and setting them correctly is very important. This is especially true for :ref:`soaring-specific <soaring>` parameters. Failure to choose appropriate values for them can cause a sailplane to miss all thermals or repeatedly try to catch a thermal where there is none. Refer to `the instructions for calculating these parameters <https://ardupilot.org/plane/docs/soaring.html#tune-the-tecs>`_ for your sailplane model.    
+      ArduPilot's parameters largely determine how an aircraft behaves, and setting them correctly is very important. This is especially true for :ref:`soaring-specific <plane:soaring>` parameters. Failure to choose appropriate values for them can cause a sailplane to miss all thermals or repeatedly try to catch a thermal where there is none. Refer to `the instructions for calculating these parameters <https://ardupilot.org/plane/docs/soaring.html#tune-the-tecs>`_ for your sailplane model.    
   
    
    If everything has worked correctly so far, you should see the Cygwin window where you launched SITL start getting filled with notifications of the kind ``Data rate: 19.9 FPS  Frame rate:466.9 FPS``, like so: 

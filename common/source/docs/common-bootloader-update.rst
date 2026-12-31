@@ -8,7 +8,7 @@ A Bootloader is a small piece of code that runs (normally just for a few seconds
 
 Nearly all autopilots ship with a bootloader pre-installed and most users will never need to upgrade it but there are some advantages to upgrading to the latest ArduPilot specific bootloader:
 
-- Bug fixes like the "Parameter Reset" issue fix included with Copter-4.0.4, Plane-4.0.6
+- Bug fixes
 - The COM port name may be more recognisable.  For example it may include "ArduPilot"
 
 .. warning::
@@ -23,10 +23,12 @@ The ArduPilot specific bootloader is included within the ArduPilot firmware but 
   .. image:: ../../../images/bootloader-file-description.png
      :width: 450px
 
+.. note:: some autopilots with 1MB of flash do NOT have the bootloader included to save flash and the following attempts to upgrade from the firmware will result in a failure message in Mission Planner or Mavproxy. In those cases, you will need to flash the ``xxxx_bl.hex`` firmware for the autopilot using DFU as explained in :ref:`common-loading-firmware-onto-chibios-only-boards` as if it did not already have ArduPilot firmware loaded.
+
 Upgrading using Mission Planner
 -------------------------------
 
-- Install a recent version of ArduPilot to the autopilot (:ref:`with existing ArduPilot firmware <common-loading-firmware-onto-pixhawk>`, :ref:`without existing ArduPilot firmware <common-loading-firmware-onto-chibios-only-boards>`)
+- Install a recent version of ArduPilot to the autopilot (see :ref:`common-loading-firmware`)
 - Connect and check that the autopilot has at least 20k of free memory.  Open the Data screen's Quick tab, double click on any entry and the select "freemem".
 
   .. image:: ../../../images/bootloader-update-MP-memory-check.png

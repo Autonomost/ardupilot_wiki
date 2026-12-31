@@ -4,9 +4,6 @@
 QioTek Zealot H743
 ==================
 
-.. note:: This autopilot is supported in 4.2 and later firmware
-
-
 The QioTek Zealot H743 is an internally vibration dampened autopilot with a protective CNC metal case for ruggedness. It features fully redundant sensors, expanded number of outputs, temperature controlled IMUs, and is the first high performance autopilot with integrated OSD chip.
 
 .. figure:: ../../../images/Qiotek-ZealotH7.png
@@ -75,401 +72,261 @@ Unless noted otherwise all connectors are JST GH
 UART1(TELEM1), UART2(TELEM2) ports
 ----------------------------------
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin</th>
-   <th>Signal</th>
-   <th>Volt</th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>TX (OUT)</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>RX (IN)</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Pin
+     - Signal
+     - Volt
+   * - 1
+     - VCC
+     - +5V
+   * - 2
+     - TX (OUT)
+     - +3.3V
+   * - 3
+     - RX (IN)
+     - +3.3V
+   * - 4
+     - GND
+     - GND
 
 OSD
 ---
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin</th>
-   <th>Signal</th>
-   <th>Volt</th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>VIN</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>VOUT</td>
-   <td>3.3V</td>
-   </tr>
-   </tbody>
-   </table>
-   
+   * - Pin
+     - Signal
+     - Volt
+   * - 1
+     - VIN
+     - +3.3V
+   * - 2
+     - GND
+     - GND
+   * - 3
+     - GND
+     - GND
+   * - 4
+     - VOUT
+     - 3.3V
+
 USB remote port
 ---------------
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>PIN</th>
-   <th>SIGNAL</th>
-   <th>VOLT</th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>USB VDD</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>DM</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>DP</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - PIN
+     - SIGNAL
+     - VOLT
+   * - 1
+     - USB VDD
+     - +5V
+   * - 2
+     - DM
+     - +3.3V
+   * - 3
+     - DP
+     - +3.3V
+   * - 4
+     - GND
+     - GND
 
 I2C1 port
 ---------
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>PIN</th>
-   <th>SIGNAL</th>
-   <th>VOLT</th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>SCL1</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>SDA1</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - PIN
+     - SIGNAL
+     - VOLT
+   * - 1
+     - VCC
+     - +5V
+   * - 2
+     - SCL1
+     - +3.3V
+   * - 3
+     - SDA1
+     - +3.3V
+   * - 4
+     - GND
+     - GND
 
 
 DroneCAN/CAN ports
 ------------------
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>PIN</th>
-   <th>SIGNAL</th>
-   <th>VOLT</th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>CAN_H</td>
-   <td>+12V</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>CAN_L</td>
-   <td>+12V</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - PIN
+     - SIGNAL
+     - VOLT
+   * - 1
+     - VCC
+     - +5V
+   * - 2
+     - CAN_H
+     - +12V
+   * - 3
+     - CAN_L
+     - +12V
+   * - 4
+     - GND
+     - GND
 
 USART5/ADC1/SBus Out port
 -------------------------
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>PIN</th>
-   <th>SIGNAL</th>
-   <th>VOLT</th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>TX5</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>RX5</td>
-   <td>+3.3V</td>
-   </tr>8
-   <tr>
-   <td>4</td>
-   <td>SBUS Out</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>5</td>
-   <td>ADC1 </td>
-   <td>+6V</td>
-   </tr>
-   <tr>
-   <td>6</td>
-   <td>GND </td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - PIN
+     - SIGNAL
+     - VOLT
+   * - 1
+     - VCC
+     - +5V
+   * - 2
+     - TX5
+     - +3.3V
+   * - 3
+     - RX5
+     - +3.3V
+   * - 4
+     - SBUS Out
+     - +3.3V
+   * - 5
+     - ADC1
+     - +6V
+   * - 6
+     - GND
+     - GND
 
 Safety/Buzzer port
 ------------------
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-    <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>PIN</th>
-   <th>SIGNAL</th>
-   <th>VOLT</th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>VCC3.3</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>VCC5.5</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>SafKey</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>SafLED</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>5</td>
-   <td>BUZZER-</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>6</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - PIN
+     - SIGNAL
+     - VOLT
+   * - 1
+     - VCC3.3
+     - +3.3V
+   * - 2
+     - VCC5.5
+     - +5V
+   * - 3
+     - SafKey
+     - +3.3V
+   * - 4
+     - SafLED
+     - +3.3V
+   * - 5
+     - BUZZER-
+     - +5V
+   * - 6
+     - GND
+     - GND
 
 Relay/ADC2 port
 ---------------
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>PIN</th>
-   <th>SIGNAL</th>
-   <th>VOLT</th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>ADC2</td>
-   <td>+6V</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>Relay1</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>Relay2</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>Relay3</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>5</td>
-   <td>Relay4</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>6</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - PIN
+     - SIGNAL
+     - VOLT
+   * - 1
+     - ADC2
+     - +6V
+   * - 2
+     - Relay1
+     - +5V
+   * - 3
+     - Relay2
+     - +5V
+   * - 4
+     - Relay3
+     - +5V
+   * - 5
+     - Relay4
+     - +5V
+   * - 6
+     - GND
+     - GND
 
 USART3(GPS1/I2C1), UART4(GPS2/I2C2) ports
 -----------------------------------------
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>PIN</th>
-   <th>SIGNAL</th>
-   <th>VOLT</th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>TX</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>RX</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>SCL</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>5</td>
-   <td>SDA</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>6</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - PIN
+     - SIGNAL
+     - VOLT
+   * - 1
+     - VCC
+     - +5V
+   * - 2
+     - TX
+     - +3.3V
+   * - 3
+     - RX
+     - +3.3V
+   * - 4
+     - SCL
+     - +3.3V
+   * - 5
+     - SDA
+     - +3.3V
+   * - 6
+     - GND
+     - GND
 
 Power1, Power2 ports
 --------------------
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>PIN</th>
-   <th>SIGNAL</th>
-   <th>VOLT</th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>CURRENT</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>VOLTAGE</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>5</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   <tr>
-   <td>6</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - PIN
+     - SIGNAL
+     - VOLT
+   * - 1
+     - VCC
+     - +5V
+   * - 2
+     - VCC
+     - +5V
+   * - 3
+     - CURRENT
+     - +3.3V
+   * - 4
+     - VOLTAGE
+     - +3.3V
+   * - 5
+     - GND
+     - GND
+   * - 6
+     - GND
+     - GND
 
 
 .. image:: ../../../images/qiotek-zealot-power-input.jpg
@@ -506,6 +363,8 @@ Dshot capability
 
 All motor/servo outputs are Dshot and PWM capable. However, mixing Dshot and normal PWM operation for outputs is restricted into groups, ie. enabling Dshot for an output in a group requires that ALL outputs in that group be configured and used as Dshot, rather than PWM outputs. The output groups that must be the same (PWM rate or Dshot, when configured as a normal servo/motor output) are: 1/2, 3/4/13/14, 5/6/7/8, 9/10/11/12. Outputs 13 and 14 cannot support Dshot, only PWM, so if 3 and four are set to DShot, 13 and 14 cannot be used.
 
+.. note:: For BShot capability on outputs 9-14, use the firmware in the "QioTekZealotH743-bdshot" folder on the `Firmware Server <https://firmware.ardupilot.org>`__
+
 Battery Monitor Settings
 ========================
 
@@ -517,29 +376,30 @@ Enable Battery monitor with these parameter settings :
 
 Then reboot.
 
-:ref:`BATT_VOLT_PIN<BATT_VOLT_PIN>` 16
+:ref:`BATT_VOLT_PIN<BATT_VOLT_PIN__AP_BattMonitor_Analog>` 16
 
-:ref:`BATT_CURR_PIN<BATT_CURR_PIN>` 17
+:ref:`BATT_CURR_PIN<BATT_CURR_PIN__AP_BattMonitor_Analog>` 17
 
-:ref:`BATT_VOLT_MULT<BATT_VOLT_MULT>` 20
+:ref:`BATT_VOLT_MULT<BATT_VOLT_MULT__AP_BattMonitor_Analog>` 20
 
-:ref:`BATT_AMP_PERVLT<BATT_AMP_PERVLT>` 17
+:ref:`BATT_AMP_PERVLT<BATT_AMP_PERVLT__AP_BattMonitor_Analog>` 17
 
-:ref:`BATT2_VOLT_PIN<BATT2_VOLT_PIN>` 10
+:ref:`BATT2_VOLT_PIN<BATT2_VOLT_PIN__AP_BattMonitor_Analog>` 10
 
-:ref:`BATT2_CURR_PIN<BATT2_CURR_PIN>` 11
+:ref:`BATT2_CURR_PIN<BATT2_CURR_PIN__AP_BattMonitor_Analog>` 11
 
-:ref:`BATT2_VOLT_MULT<BATT2_VOLT_MULT>` 20
+:ref:`BATT2_VOLT_MULT<BATT2_VOLT_MULT__AP_BattMonitor_Analog>` 20
 
-:ref:`BATT2_AMP_PERVLT<BATT2_AMP_PERVLT>` 17
+:ref:`BATT2_AMP_PERVLT<BATT2_AMP_PERVLT__AP_BattMonitor_Analog>` 17
 
 DroneCAN capability
 ===================
-There are 2 CAN ports which allow connecting two independant CAN bus outputs. Each of these can have multiple CAN peripheral devices connected. A CAN splitter board is included with the flight controller. Please refer to :ref:`CAN Bus Setup <common-canbus-setup-advanced>` for information on how to configure CAN on the board. 
+There are 2 CAN ports which allow connecting two independent CAN bus outputs. Each of these can have multiple CAN peripheral devices connected. A CAN splitter board is included with the autopilot. Please refer to [site wiki="plane,copter,rover,sub"]:ref:`CAN Bus Setup <common-canbus-setup-advanced>`\ [/site][site wiki="blimp"]:ref:`CAN Bus Setup <copter:common-canbus-setup-advanced>`\ [/site] for information on how to configure CAN on the board. 
 
 Where to Buy
 ============
 
 `QIOTEK <http://www.Qio-Tek.com>`_
+`SmartFleet <https://smartfleet.systems/>`_
 
-[copywiki destination="plane,copter,rover,blimp"]
+[copywiki destination="plane,copter,rover,blimp,sub"]

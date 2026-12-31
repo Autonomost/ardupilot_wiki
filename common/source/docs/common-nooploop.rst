@@ -1,10 +1,10 @@
 .. _common-nooploop:
 
 =======================================
-	Nooploop for Non-GPS Navigation
+    Nooploop for Non-GPS Navigation
 =======================================
 
-[copywiki destination="copter,rover,blimp"]
+[copywiki destination="copter,plane,rover,blimp"]
 
 This article explains how a `Nooploop <https://www.nooploop.com/en/>`__ system based on UWB(Ultra Wide Band) technology can be used as a short-range substitute for a GPS allowing position control modes like Loiter, PosHold, RTL, Auto indoors.
 
@@ -53,7 +53,7 @@ It is possible to directly connect UART port of the tag to the FC. However, UART
 Configuration through the Ground Station
 ========================================
 
-Ensure that Copter-4.1 (or higher) is loaded onto the autopilot and connect with a Ground Station (i.e. Mission Planner).
+Ensure that Copter is loaded onto the autopilot and connect with a Ground Station (i.e. Mission Planner).
 
 - set :ref:`BCN_TYPE <BCN_TYPE>` to 3 (means using Nooploop system)
 - set :ref:`BCN_LATITUDE <BCN_LATITUDE>`, :ref:`BCN_LONGITUDE <BCN_LONGITUDE>` and :ref:`BCN_ALT <BCN_ALT>` to match your actual location.  Getting these values exactly correct is not particularly important although getting them close is required in order for the compass's declination to be correctly looked up from the database held within ArduPilot.
@@ -63,8 +63,9 @@ Ensure that Copter-4.1 (or higher) is loaded onto the autopilot and connect with
 - set :ref:`EK3_SRC1_POSZ <EK3_SRC1_POSZ>` to 4 ("Beacon") to use NoopLoop for altitude or leave at "1" to use the barometer
 - set :ref:`EK3_SRC1_VELXY <EK3_SRC1_VELXY>` to 0 ("None")
 - set :ref:`EK3_SRC1_VELZ <EK3_SRC1_VELZ>` to 0 ("None")
-- set :ref:`GPS_TYPE <GPS_TYPE>` to 0 to disable the GPS
-- set :ref:`ARMING_CHECK <ARMING_CHECK>` to -9 to disable the GPS arming check
+- set :ref:`EK3_SRC1_YAW<EK3_SRC1_YAW>` to 1 ("Compass") since a compass must be used in conjunction with this device.
+- set :ref:`GPS1_TYPE <GPS1_TYPE>` to 0 to disable the GPS
+- set :ref:`ARMING_SKIPCHK <ARMING_SKIPCHK>` to 8 to disable the GPS arming check
 - set :ref:`SERIAL1_BAUD <SERIAL1_BAUD>` to 921 to set SERIAL1's baud rate to 921600
 - set :ref:`SERIAL1_PROTOCOL <SERIAL1_PROTOCOL>` to 13 to enable reading the IndoorLoiter2 protocol
 - set :ref:`BRD_SER1_RTSCTS <BRD_SER1_RTSCTS>` to 0 to ensure SERIAL1 does not use flow control, assuming it has this capability.

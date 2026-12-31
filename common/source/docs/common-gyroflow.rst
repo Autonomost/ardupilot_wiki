@@ -13,7 +13,7 @@ ArduPilot Setup
 
 The following parameters are required:
 
-:ref:`LOG_BITMASK<LOG_BITMASK>` bit 21 must be set (2097152 added to present value if not already set) to enable the proper logging
+The Video Stabilization bit in :ref:`LOG_BITMASK<LOG_BITMASK>` (bit 20 for Copter/Rover, 21 for Plane) must be set (1048576 (Copter/Rover) or 2097152 (Plane) added to present value if not already set) to enable the proper logging
 
 :ref:`SCHED_LOOP_RATE<SCHED_LOOP_RATE>` should be set to 300Hz or higher. Planes and Rovers have 50Hz as a default and this should be raised. QuadPlanes and Copters have it already set by default.
 
@@ -36,4 +36,4 @@ Many tutorials exist on YouTube on how to use and adjust Gyroflow, but here is a
 
 You should be able to play a preview of stabilized video at this point and experiment with the other stabilization settings...
 
-.. tip:: if you are getting "jello" (CMOS cameras) that you cant remove in the Gyroflow processing, it might be better to hard mount your camera, and maybe get more even more jello in the raw video. The reason is that when soft mounting the camera, it experiences different G-forces than what the autopilot is recording and, therefore Gyroflow, cant compensate. Of course, in some cases the end product can be even worse, so mounting experimentation for your particular setup may be required.
+.. tip:: if you are getting "jello" (CMOS cameras) that you can't remove in the Gyroflow processing, it might be better to hard mount your camera, and maybe get more even more jello in the raw video. The reason is that when soft mounting the camera, it experiences different G-forces than what the autopilot is recording and, therefore Gyroflow, can't compensate. Of course, in some cases the end product can be even worse, so mounting experimentation for your particular setup may be required.

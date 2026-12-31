@@ -4,7 +4,7 @@
 Walking Robots
 ==============
 
-ArduPilot Rover 4.1 (and higher) includes basic support for four legged walking robots.  More details can be found in `this GSoC 2020 blog post <https://discuss.ardupilot.org/t/gsoc-2020-walking-robot-support-for-ardupilot/57080>`__
+ArduPilot Rover includes basic support for four legged walking robots.  More details can be found in `this GSoC 2020 blog post <https://discuss.ardupilot.org/t/gsoc-2020-walking-robot-support-for-ardupilot/57080>`__
 
 ..  youtube:: 07C-O9GdTkY
     :width: 100%
@@ -90,8 +90,8 @@ Configuration and Setup
     - GPS(optional)
     - Telemetry(optional)
     
-Use a ground station to load Rover-4.1 (or higher) to the autopilot
-#. :ref:`Install GCS<common-install-gcs>` (Mission Planner recommended) and :ref:`upload rover firmware<common-loading-firmware-onto-pixhawk>`, if ArduPilot firmware already is installed, or :ref:`Loading Firmware onto boards without existing ArduPilot firmware (first time only) <common-loading-firmware-onto-chibios-only-boards>`
+Use a ground station to load Rover to the autopilot
+#. :ref:`Install GCS<common-install-gcs>` (Mission Planner recommended) and :ref:`upload rover firmware<common-loading-firmware>`
 #. Perform all the :ref:`hardware calibration<rover-code-configuration>` steps for:
 
     - :ref:`Accelerometer<common-accelerometer-calibration>`
@@ -104,7 +104,7 @@ Use a ground station to load Rover-4.1 (or higher) to the autopilot
 
     - Connect with a ground station and set :ref:`SCR_ENABLE <SCR_ENABLE>` = 1 to enable Lua scripting and reboot the autopilot
     - Download `quadruped.lua <https://github.com/ArduPilot/ardupilot/tree/master/libraries/AP_Scripting/examples>`__ from the ArduPilot Github repo to your PC
-    - Load the quadruped.lua script to the autopilot using MAVFTP or by directly copying to the SD Card's APM/scripts directory (`see video     <https://youtu.be/3n80dYoJQ60?t=71>`__)
+    - Load the quadruped.lua script to the autopilot using MAVFTP or by directly copying to the SD Card's APM/scripts directory (`see video     <https://youtu.be/3n80dYoJQ60&t=71s>`__)
  
 3) Additional Parameter Configuration
 =====================================
@@ -129,7 +129,7 @@ Supported Features
 
 - Set a :ref:`transmitter switch<common-auxiliary-functions>` for arming. Ensure the channel used for the switch has been :ref:`calibrated<common-radio-control-calibration>`. To configure a channel for arming, for example channel 7, then set the parameter:
 
-    - :ref:`RC7_OPTION<RC7_OPTION>` =41 (Sets function of channel 7 as arming/disarming)
+    - :ref:`RC7_OPTION<RC7_OPTION>` =153 (Sets function of channel 7 as arming/disarming)
 
 - Connect the battery. Connect the autopilot board to GCS via USB or telemetry.
 
@@ -146,13 +146,13 @@ Simulation with SITL and pyBullet
     
 The following steps will get you running with the quadruped example.
 
-- Ensure the :ref:`ArduPilot source code is installed on your machine <where-to-get-the-code>`
-- Ensure the PC is runing Ubuntu 18.04 (other versions may work but this has not been confirmed yet)
+- Ensure the :ref:`ArduPilot source code is installed on your machine <dev:where-to-get-the-code>`
+- Ensure the PC is running Ubuntu 18.04 (other versions may work but this has not been confirmed yet)
 - Install pybullet
 
 :: 
 
-   pip3 install pybullet
+   python3 -m pip install pybullet
    
 - cd to the ardupilot/Rover directory  
 - create a "scripts" directory and copy `quadruped.lua <https://github.com/ArduPilot/ardupilot/tree/master/libraries/AP_Scripting/examples>`_ into it
@@ -175,7 +175,7 @@ The following steps will get you running with the quadruped example.
 
    param set RCx_OPTION 202
 
-- Open another termial to launch pyBullet
+- Open another terminal to launch pyBullet
 
 :: 
 

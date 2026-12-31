@@ -1,10 +1,8 @@
+.. _common-fettec-onewire:
+
 ===================
 FETtec OneWire ESCs
 ===================
-
-.. note::
-
-   This feature is available on firmware revisions 4.1.1 and higher
 
 .. image:: ../../../images/FETtec_4in1_ESC.jpg
 
@@ -22,7 +20,7 @@ FETtec OneWire ESC's telemetry information is sent back to the autopilot:
 The autopilot uses it to:
 
 - log the status of each ESC to the SDCard or internal Flash, for :ref:`post flight analysis<common-logs>`
-- send the status of each ESC to the Ground Station or companion computer for :ref:`real-time monitoring<common-mission-planner-telemetry-logs>`
+- send the status of each ESC to the Ground Station or companion computer for :ref:`real-time monitoring<planner:mission-planner-telemetry-logs>`
 - optionally dynamically change the center frequency of the notch filters used to reduce frame vibration noise in the gyros. See optional configuration information below.
 - optionally measure battery voltage and power consumption. See optional configuration information below.
 
@@ -53,8 +51,8 @@ FETtec ESC configurator software
 
 The `FETtec ESC configurator <https://github.com/FETtec/ESC-Configurator/releases>`_ can change all ESC's settings and do ESC firmware updates.
 Use it to make sure, that your ESC Firmware Version is 2.17 (September 2021) or later.
-Tipicaly a FETtec flight controller can be used as a USB<->OneWire bridge so that the *FETtec ESC configurator* can communicate with the ESCs.
-ESC's parameter changes and ESC firmware updates are also made via OneWire so a serial passthough is possible.
+Typically a FETtec autopilot can be used as a USB<->OneWire bridge so that the *FETtec ESC configurator* can communicate with the ESCs.
+ESC's parameter changes and ESC firmware updates are also made via OneWire so a serial passthrough is possible.
 Often used parameters are for example: 
 
 - **Motor direction** - If your motor spins in the wrong direction you can change it easily without rewiring
@@ -90,8 +88,8 @@ Output type
 
 This digital protocol can use the full 1000 to 2000 range. Do set these parameters as well:
 
-- :ref:`MOT_PWM_MAX<MOT_PWM_MAX>` = 2000
-- :ref:`MOT_PWM_MIN<MOT_PWM_MIN>` = 1000
+- [site wiki="copter,sub"]:ref:`MOT_PWM_MAX<MOT_PWM_MAX>`\ [/site][site wiki="plane,rover"]:ref:`MOT_PWM_MAX<copter:MOT_PWM_MAX>`\ [/site] = 2000
+- [site wiki="copter,sub"]:ref:`MOT_PWM_MIN<MOT_PWM_MIN>`\ [/site][site wiki="plane,rover"]:ref:`MOT_PWM_MIN<copter:MOT_PWM_MIN>`\ [/site] = 1000
 
 Functions to output
 ===================
@@ -177,17 +175,17 @@ Optional features
 
 Optional features can be configured using the instructions at their respective wiki page:
 
-- dynamically change the center frequency of the :ref:`notch filters used to reduce frame vibration noise in the gyros<esc-telemetry-based-dynamic-notch-filter>`
+- dynamically change the center frequency of the [site wiki="copter,plane"]:ref:`notch filters used to reduce frame vibration noise in the gyros<esc-telemetry-based-dynamic-notch-filter>` [/site][site wiki="rover,sub"]notch filters used to reduce frame vibration noise in the gyros[/site]
 - measure :ref:`battery voltage, current and power consumption<esc-telemetry-based-battery-monitor>`
 
 ---------------
 SITL simulation
 ---------------
 
-The ESCs can be simulated in SITL by adding ``--uartF=sim:fetteconewireesc`` to the SITL command line and setting the following additional parameters:
+The ESCs can be simulated in SITL by adding ``-A --serial5=sim:fetteconewireesc`` to the ``sim_vehicle.py`` command-line and setting the following additional parameters:
 
 - :ref:`SERIAL5_PROTOCOL<SERIAL5_PROTOCOL>` = 38
-- ``SIM_FTOWESC_ENA`` = 1
+- :ref:`SIM_FTOWESC_ENA<SIM_FTOWESC_ENA>` = 1
 
 This assumes you use SERIAL5 for simulation.
 If you want to use another one you need to adjust both the SITL command line argument and the `SERIAL*_PROTOCOL` parameter.

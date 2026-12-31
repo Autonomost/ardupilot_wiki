@@ -2,7 +2,7 @@
 
 .. note::
 
-  Refer to :ref:`this page <soaring-4_1>` if you're using version 4.1.
+  **ARCHIVED:** This page applies to firmware versions prior to 4.1. See :ref:`soaring-4_1` for current firmware.
 
 =======
 Soaring
@@ -103,7 +103,7 @@ Calculating the other parameters is explained under tuning.
 RC switch (Optional)
 ~~~~~~~~~~~~~~~~~~~~
 
-You can use a 2-position RC switch to control when the autopilot can use soaring. Set the parameter SOAR_ENABLE_CH to the corresponding channel number. The 2 positions have the following effect.
+You can use a 2-position RC switch to control when the autopilot can use soaring. Use any available RC Option with ``RCx_OPTION`` value 88. The 2 positions have the following effect.
 
  - Below 1700us. Soaring is disabled (equivalent to setting SOAR_ENABLE = 0). Throttle will be used as normal. Switching to this from either of the positions below, will disable Soaring and maintain the current flight mode.
  
@@ -123,7 +123,7 @@ about airspeed squared over ~10 (for 45 degrees) or ~6 (for 30 degrees), from th
 
 The tangent is for the desired bank angle. The resulting radius will be in meters. Use g  = 9.81 m/s/s, and velocity (v) is in m/s. For example, if the airspeed in loiter is 20m/s, then the :ref:`WP_LOITER_RAD<WP_LOITER_RAD>` should be 40m for a 45 degree bank.
 
-You should make sure that the limiting bank angle :ref:`LIM_ROLL_CD<LIM_ROLL_CD>` is set a bit larger than the desired bank angle to give some room for manoeuvring.
+You should make sure that the limiting bank angle :ref:`ROLL_LIMIT_DEG<ROLL_LIMIT_DEG>` is set a bit larger than the desired bank angle to give some room for manoeuvring.
 
 
 Set limits
@@ -141,7 +141,7 @@ Altitude limits
 Spatial limits
 ~~~~~~~~~~~~~~
 
-:ref:`Geofence <geofencing>` can be used to constrain the physical flight area used. Set it up in the usual way.
+:ref:`Geofence <common-geofencing-landing-page>` can be used to constrain the physical flight area used. Set it up in the usual way.
 
 
 Tuning

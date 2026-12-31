@@ -25,7 +25,7 @@ While many autopilots have an internal compass or compasses, many applications w
 than an internal compass because of the separation from other
 electronics. See :ref:`common-autopilots` for details about the specific autopilot to determine how many built-in compasses the autopilot may have, if any.
 
-Most users will only need to  perform the normal :ref:`Compass Calibration<common-compass-calibration-in-mission-planner>` but details are also given on the less-used  :ref:`CompassMot <common-compass-setup-advanced_compassmot_compensation_for_interference_from_the_power_wires_escs_and_motors>` 
+Most users will only need to  perform the normal :ref:`Compass Calibration<common-compass-calibration-in-mission-planner>` [site wiki="copter"]but details are also given on the less-used  :ref:`CompassMot <common-compass-setup-advanced_compassmot_compensation_for_interference_from_the_power_wires_escs_and_motors>` [/site]
 
 
 Compass Settings
@@ -65,12 +65,21 @@ Any one of the first three compasses can be disabled. This would leave only the 
 
       Compasses should always be enabled for Copter/Rover, but may be disabled (not recommended, if one is available) for Plane.
 
+Disabling a Compass Driver Type
+-------------------------------
+
+The above "Compass Enables" setting turns off an already-detected compass. In contrast, the :ref:`COMPASS_DISBLMSK<COMPASS_DISBLMSK>` parameter prevents ArduPilot from even probing for a particular compass *chip driver* at startup. This is a bitmask, with one bit per driver type (HMC5883, LSM303D, AK8963, BMM150, QMC5883, etc); setting a driver's bit stops that driver from being probed at all.
+
+This is mainly useful when two different compass chips would otherwise be detected at the same I2C address, causing a conflict, or a board's built-in driver for a peripheral (e.g. a DroneCAN or MSP connection) is being confused for a physical compass chip. Several individual hardware setup pages in this wiki recommend a specific :ref:`COMPASS_DISBLMSK<COMPASS_DISBLMSK>` value to resolve exactly this kind of conflict for that hardware.
+
 Orientation
 -----------
 
 The :ref:`AHRS_ORIENTATION<AHRS_ORIENTATION>` must be set correctly for the compass calibration to be successful. In addition,the :ref:`common-accelerometer-calibration` should be completed before the Compass Calibration.
 
 The setting of the orientation of external compasses is no longer required. It's determined automatically during :ref:`common-compass-calibration-in-mission-planner` now. This can be disabled, or only report the orientation determined during Compass Calibration, using the :ref:`COMPASS_AUTO_ROT<COMPASS_AUTO_ROT>` parameter. The orientation determination CAN fail if the magnetic fields are compromised by nearby metal or other interference, especially on 45 deg offset orientations. If the compass is known to be mounted on a 45 degree bias to the accelerometers, and fails to determine orientation during the Compass Calibration, then setting :ref:`COMPASS_AUTO_ROT<COMPASS_AUTO_ROT>` to "3" and repeating the calibration, may yield a successful completion.
+
+.. note:: automatic determination of compass orientation ONLY occurs using normal Compass Calibration. :ref:`In-flight Calibration<automatic-compass-offset-calibration>` and :ref:`Large Vehicle Mag Calibration <large-vehicle-mag-cal>` require that the orientation be properly set BEFORE attempting these types of calibration.
 
 However, if the need to double-check the orientation of a compass should arise:
 
@@ -145,7 +154,9 @@ Please follow these instructions:
 Automatic Offset Calibration
 ============================
 
-In the 4.0 releases of ArduPilot, an automatic offset learning feature is available. The :ref:`COMPASS_LEARN<COMPASS_LEARN>` parameter determines how this feature works. This is for advanced users and not recommended.
+.. warning:: DO NOT USE THIS WITH GPS-DERIVED YAW! ie :ref:`common-gps-for-yaw` in  firmware versions before 4.5.2!
+
+An automatic offset learning feature is available. The :ref:`COMPASS_LEARN<COMPASS_LEARN>` parameter determines how this feature works. This is for advanced users and not recommended.
 
 - If set to 3, the offsets will be learned automatically during flight, be saved, and this parameter reset to 0. Position control modes (Loiter, Auto, etc.) should not be used while the offsets are being learned.
 
@@ -187,4 +198,4 @@ The compass offsets, scales, diagonals, and even motor compensation can be deter
 .. toctree::
     :maxdepth: 1
 
-    Magfit Python Utility <common-magfit>
+    Magfit WebTools Utility<common-magfit>

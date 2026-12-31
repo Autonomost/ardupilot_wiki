@@ -12,11 +12,7 @@ Omnibus F4 Pro (on-board current sensor) and Omnibus F4 AIO (no sensor onboard)
 
 .. note::
 
-   Support for this board is available with Copter-3.6.0 and Plane-3.9.0 (and higher)
-
-.. note::
-
-	Due to flash memory limitations, this board does not include all ArduPilot features.
+    Due to flash memory limitations, this board does not include all ArduPilot features.
         See :ref:`Firmware Limitations <common-limited_firmware>` for details.
 
 Specifications
@@ -198,25 +194,22 @@ BATT_MONITOR=4
 
 Then reboot.
 
-:ref:`BATT_VOLT_PIN<BATT_VOLT_PIN>` 12
+:ref:`BATT_VOLT_PIN<BATT_VOLT_PIN__AP_BattMonitor_Analog>` 12
 
-:ref:`BATT_CURR_PIN<BATT_CURR_PIN>` 11
+:ref:`BATT_CURR_PIN<BATT_CURR_PIN__AP_BattMonitor_Analog>` 11
 
-:ref:`BATT_VOLT_MULT<BATT_VOLT_MULT>` 11.0
+:ref:`BATT_VOLT_MULT<BATT_VOLT_MULT__AP_BattMonitor_Analog>` 11.0
 
-:ref:`BATT_AMP_PERVLT<BATT_AMP_PERVLT>` 38.0 (note, this value may vary from 18 to 38, depending on specific board manufacturer...will need to be calibrated to match actual current)
+:ref:`BATT_AMP_PERVLT<BATT_AMP_PERVLT__AP_BattMonitor_Analog>` 38.0 (note, this value may vary from 18 to 38, depending on specific board manufacturer...will need to be calibrated to match actual current)
 
 
 How to trigger a camera with relay pin
 ======================================
 
-Any PWM output can be used as a relay pin. See :ref:`common-gpios`
+Any PWM output can be used as a relay pin. See [site wiki="plane,copter,rover,sub"]:ref:`common-gpios` [/site][site wiki="blimp"]:ref:`copter:common-gpios` [/site]
 
-:ref:`RELAY_PIN<RELAY_PIN>` = 54 # for output PWM 5
-
-if we want to set PWM 6 as relay pin :
-:ref:`RELAY_PIN<RELAY_PIN>` = 55 # for output PWM 6
+[site wiki="plane,copter,rover,sub"]:ref:`RELAY2_PIN<RELAY2_PIN>`\ [/site][site wiki="blimp"]:ref:`RELAY2_PIN<copter:RELAY2_PIN>`\ [/site] = 54 for output PWM 5 to be assigned to RELAY2
 
 Hardware definition is available `here <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_HAL_ChibiOS/hwdef/omnibusf4pro/hwdef.dat>`__.
 
-[copywiki destination="plane,copter,rover,blimp"]
+[copywiki destination="plane,copter,rover,blimp,sub"]

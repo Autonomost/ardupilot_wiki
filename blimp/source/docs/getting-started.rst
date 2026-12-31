@@ -13,7 +13,7 @@ This is the first release of dedicated firmware for an ArduPilot based Blimp. Wh
 
 The first release is a simple flapping fin Blimp that can be easily constructed and is suitable for indoor use. It is capable of only lifting a few grams besides its own envelope but serves as a good testing and development platform. Follow these instructions to :ref:`build your own <building-a-blimp>`.
 
-It is expected that future development will be done to include the heavier commercially available LTA vehicles or large do-it-ourself version that could lift and utilize electric motors and/or control surfaces and heavier peripherals. Contributors and Partners to this development would be welcomed!
+It is expected that future development will be done to include the heavier commercially available LTA vehicles or large do-it-yourself version that could lift and utilize electric motors and/or control surfaces and heavier peripherals. Contributors and Partners to this development would be welcomed!
 
 5 or 6 channel (minimum) RC transmitter and receiver
 ====================================================
@@ -34,9 +34,9 @@ Autopilot
 Blimp requires an autopilot for control and autonomous flight.
 
 Building an indoor blimp such as this, weight will usually be the primary consideration,
-thus the "single board" type of flight controllers are likely to be most suitable, especially the "mini" (20x20mm or 16x16mm) versions.
+thus the "single board" type of autopilots are likely to be most suitable, especially the "mini" (20x20mm or 16x16mm) versions.
 
-For more options, see the topic :ref:`common-choosing-a-flight-controller` and :ref:`common-autopilots`.
+For more options, see the topic :ref:`Choosing an autopilot <common-autopilots>`.
 
 Four outputs are required for the actuators. Autopilot inputs for RC, telemetry, GPS or Position Sensor, and Compass are also required. Main battery voltage, and perhaps current sensing, are very useful also.
 
@@ -53,6 +53,8 @@ For indoor use, please see :ref:`the non-GPS options. <common-non-gps-navigation
 
 .. image:: ../../../images/GPS_TopAndSide.jpg
     :target: ../_images/GPS_TopAndSide.jpg
+
+:ref:`common-ekf-sources` may be of interest also
 
 
 LiPo Batteries and Charger
@@ -110,15 +112,15 @@ MHz (Europe).
 Actuators
 =========
 
-For control and propulsion, the Flapping Fin Blimp uses micro servos, such as`these <https://usa.banggood.com/search/1.7g-servo.html>`__ . Larger versions could scale their size, accordingly.
+For control and propulsion, the Flapping Fin Blimp uses micro servos, such as `these <https://usa.banggood.com/search/1.7g-servo.html>`__ . Larger versions could scale their size, accordingly.
 
 .. toctree::
     :hidden:
 
-    common-choosing-a-flight-controller
     common-autopilots
     common-choosing-a-ground-station
     common-installing-3dr-ublox-gps-compass-module
     common-non-gps-navigation-landing-page
     common-rc-systems
     common-telemetry-landingpage
+    common-ekf-sources

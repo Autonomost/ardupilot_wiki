@@ -3,7 +3,7 @@
 IMU Temperature Calibration
 ===========================
 
-ArduPilot supports IMU temperature calibration in versions 4.1 and later. Calibrating the IMU for temperature changes can greatly reduce the amount of variation in the IMU and helps with flying in conditions where the temperature varies a lot between bootup and flight.
+ArduPilot supports IMU temperature calibration. Calibrating the IMU for temperature changes can greatly reduce the amount of variation in the IMU and helps with flying in conditions where the temperature varies a lot between boot-up and flight.
 
 .. note:: this feature is only available currently on 2MB autopilots.
 
@@ -17,28 +17,28 @@ The temperature calibration is stored in ArduPilot parameters, just
 like other types of calibration parameters. There is also the option
 to store the parameters in a way that persists across a full parameter
 reset, which allows support for factory calibration for vendors
-selling ArduPilot compatible flight controllers.
+selling ArduPilot compatible autopilots.
 
 Temperature Calibration Procedure
 ---------------------------------
 
 The key factors to a good temperature calibration are:
 
- - letting the flight controller cool to a temperature below the
+ - letting the autopilot cool to a temperature below the
    minimum operating temperature before starting the calibration
 
  - ensuring the IMU temperature that is reached during the calibration
    run is high enough to cover all flight conditions
 
  - ensuring that there is no movement during the calibration. Note
-   that the flight controller does not need to be level, but it must
+   that the autopilot does not need to be level, but it must
    not move.
 
 Before you start the calibration process you need to setup some key
 parameters:
 
- - make sure the :ref:`INS_ACCn_CALTEMP <INS_ACC1_CALTEMP>` and
-   :ref:`INS_GYRn_CALTEMP <INS_GYR1_CALTEMP>` parameters are already set
+ - make sure the ``INS_ACCn_CALTEMP`` and
+   ``INS_GYRn_CALTEMP`` parameters are already set
    (there is one parameter per IMU, make sure you set all of them). These
    are set automatically when you calibrate the accelerometers and
    gyroscopes. They record the temperature of the IMU at the time the
@@ -47,13 +47,13 @@ parameters:
    an invalid value) then you need to perform a 6-axis accel
    calibration.
 
- - set :ref:`INS_TCALn_ENABLE <INS_TCAL1_ENABLE>` to 2 for each IMU to
+ - set ``INS_TCALn_ENABLE`` to 2 for each IMU to
    enable IMU temperature calibration learning on the each IMU you
    want to calibrate. A value of 2 enables temperature calibration
    learning. The ENABLE parameter value of 2 takes effect on the next
    boot.
 
- - set :ref:`INS_TCALn_TMAX <INS_TCAL1_TMAX>` to the temperature in
+ - set ``INS_TCALn_TMAX`` to the temperature in
    degrees centigrade that you want to stop the calibration. This
    should be the high temperature that you expect to reach in your
    calibration run.
@@ -71,7 +71,7 @@ temperature. A value of 70 can be good for calibration. Make sure you
 change it back to a normal flight value (normally 45) when the
 calibration process is complete. A value is 70 is likely to be above
 what can be reached, so for boards with heaters a reasonable value for
-TMAX is 65 degrees C. Note that on some boards (notably the Hex
+TMAX is 65 degrees C. Note that on some boards (notably the CubePilot
 CubeBlack and CubeOrange) the 3rd IMU is not close to the heater, so
 it's maximum temperature needs to be about 10 degrees below the first
 two IMUs.
@@ -89,13 +89,13 @@ The parameters are also saved for intermediate temperatures throughout
 the calibration process. So if you run out of time (or patience)
 waiting for the calibration then you can stop it at any time by
 powering off the board. If you do this then you will need to manually
-change the :ref:`INS_TCALn_ENABLE <INS_TCAL1_ENABLE>` parameters from
+change the ``INS_TCALn_ENABLE`` parameters from
 2 to 1 to enable the new calibration data to be used. Otherwise it will
 start the calibration again on each boot. If you do interrupt the
 calibration process then you should power off the vehicle with a
 minimum of movement or you could invalidate the calibration. Stopping
 the calibration process by using a telemetry link to change the
-:ref:`INS_TCALn_ENABLE <INS_TCAL1_ENABLE>` parameters to 1 before
+``INS_TCALn_ENABLE`` parameters to 1 before
 powering off can also be done and is a good idea.
 
 Note that the calibration process requires a minimum of 10 degrees C
@@ -112,7 +112,7 @@ link to the vehicle then you can also monitor the progress via that
 link, graphing the IMU temperatures (which are in the RAW_IMU,
 SCALED_IMU2 and SCALED_IMU3 messages if you have mavlink2 enabled).
 
-On completion the :ref:`INS_TCALn_ENABLE <INS_TCAL1_ENABLE>`
+On completion the ``INS_TCALn_ENABLE``
 parameters will change to 1 for "enable" for each IMU. Once all your
 IMUs have completed calibration you can reboot the vehicle. You should
 also:
@@ -146,11 +146,11 @@ graphs. One set is for the gyroscopes the other is for the accelerometers.
 
 The image below shows the results of a run on a log file for 3 IMU board:
 
-.. image:: ../../../images/tempcal_gyro.jpg
-    :target: ../_images/tempcal_gyro.jpg
+.. image:: ../../../images/tempcal_gyro.png
+    :target: ../_images/tempcal_gyro.png
 
-.. image:: ../../../images/tempcal_accel.jpg
-    :target: ../_images/tempcal_accel.jpg
+.. image:: ../../../images/tempcal_accel.png
+    :target: ../_images/tempcal_accel.png
 
 The key features of the graphs are:
 
@@ -174,7 +174,7 @@ The key features of the graphs are:
 The calibration script will also save a copy of the new calibration
 parameters to the file tcal.parm, or a filename chosen with
 the --outfile command line option. You should load these parameters to
-enable the new calibration on the flight controller.
+enable the new calibration on the autopilot.
 
 Other command line options are:
 
@@ -198,17 +198,18 @@ Other command line options are:
 Factory Temperature Calibration
 -------------------------------
 
-On flight controllers based on the STM32F7 and STM32H7
+On autopilots based on the STM32F7 and STM32H7
 microcontrollers we support storing temperature calibration parameters
 in persistent storage in the boards bootloader sector. This allows the
 calibration parameters to persist even with a complete parameter
 reset, including changing firmware type. This allows a vendor to ship
-flight controllers pre-calibrated from the factory which is a great
+autopilots pre-calibrated from the factory which is a great
 convenience for users.
 
-To save parameters persistently you should perform a temperature
-calibration as described above then as a final step send a "flash
-bootloader" mavlink command to the flight controller. This will
+To save parameters persistently, you should set the desired bits in
+:ref:`INS_TCAL_OPTIONS <INS_TCAL_OPTIONS>` to indicate persistence of
+Temperature Calibration and Accel Calibrations. As a final step send a
+"flash bootloader" mavlink command to the autopilot. This will
 re-flash the bootloader with calibration parameters embedded in the
 final part of the bootloader sector in flash. You can inspect these
 parameters using the @SYS/persistent.parm sysfs file using a mavftp

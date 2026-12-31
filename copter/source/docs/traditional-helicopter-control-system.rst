@@ -14,7 +14,7 @@ It has two controllers (attitude and rate) that work together to ensure the actu
 is following the demanded pitch and roll rates and attitudes.
  
 The pilot’s commands are limited by the amount of acceleration that can be
-commanded through the :ref:`ATC_ACCEL_P_MAX<ATC_ACCEL_P_MAX>` for pitch and :ref:`ATC_ACCEL_R_MAX<ATC_ACCEL_R_MAX>` for roll.
+commanded through the :ref:`ATC_ACC_P_MAX<ATC_ACC_P_MAX>` for pitch and :ref:`ATC_ACC_R_MAX<ATC_ACC_R_MAX>` for roll.
 
 The initial responsiveness (crispness/sluggishness) of the aircraft to the pilot
 input can be adjusted through the :ref:`ATC_INPUT_TC<ATC_INPUT_TC>` parameter. The pilot input and these parameters are used to determine the rate required to achieve the demanded response
@@ -48,7 +48,7 @@ Error between demanded and measured rates is multiplied by the P term. The D ter
 Since there may be systemic offsets (like CG errors or mechanical trim imperfections) resulting in some long term errors to achieving the demanded rates, an integrator accumulates all errors over time, and provides an additional correction via the I gain. I gain is multiplied by the integrator and summed with the other outputs of the rate controller to form the input to the swashplate. 
 
 .. image:: ../../../images/heli-pid-loop.png
-   :target: ../../_images?heli-pid-loop.png
+   :target: ../_images?heli-pid-loop.png
 
 The integrator maximum I path contribution is limited by the :ref:`ATC_RAT_RLL_IMAX<ATC_RAT_RLL_IMAX__AC_AttitudeControl_Heli>` in roll and
 :ref:`ATC_RAT_PIT_IMAX<ATC_RAT_PIT_IMAX__AC_AttitudeControl_Heli>` in pitch. 

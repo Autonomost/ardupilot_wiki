@@ -21,10 +21,6 @@ V6.x hardware revision
 
 Above images and some content courtesy of `myairbot.com <https://store.myairbot.com/flight-controller/omnibus-f3-f4/omnibusf4nanov6.html>`__
 
-.. note::
-
-   Support for this board is available with Copter-3.6.0 (and higher)
-
 Specifications
 ==============
 
@@ -66,7 +62,7 @@ Default UART order
 - SERIAL1 = Telemetry1 = USART1 (only available on original V6 version)
 - SERIAL2 = Telemetry2 = USART4 (RX only for ESC telemetry)
 - SERIAL3 = GPS1 = USART6
-- SERIAL4 = USART3 available in :ref:`BRD_ALT_CONFIG <BRD_ALT_CONFIG>` = 1 (firmware 4.1 or later)
+- SERIAL4 = USART3 available in :ref:`BRD_ALT_CONFIG <BRD_ALT_CONFIG>` = 1
 - SERIAL5 = not assigned
 - SERIAL6 = not assigned
 
@@ -133,11 +129,11 @@ Set :ref:`BATT_MONITOR <BATT_MONITOR>` to 3 (= analog voltage only) and reboot.
 
 Default pin values:
 
-:ref:`BATT_VOLT_PIN <BATT_VOLT_PIN>` = 12
+:ref:`BATT_VOLT_PIN<BATT_VOLT_PIN__AP_BattMonitor_Analog>` = 12
 
-:ref:`BATT_VOLT_MULT <BATT_VOLT_MULT>` = 11
+:ref:`BATT_VOLT_MULT<BATT_VOLT_MULT__AP_BattMonitor_Analog>` = 11
 
-Optionally add voltage and / or current monitoring using ESC telemetry capable ESCs. See instructions :ref:`here <blheli32-esc-telemetry>`.
+Optionally add voltage and / or current monitoring using ESC telemetry capable ESCs. See instructions [site wiki="plane,copter,rover,sub"]:ref:`here <blheli32-esc-telemetry>`\ [/site][site wiki="blimp"]:ref:`here <copter:blheli32-esc-telemetry>`\ [/site].
 
 
 V6.x revision
@@ -145,15 +141,15 @@ V6.x revision
 
 V6.x revision has an additional ADC available for external current sensor hardware / PDB connection in 4in1 socket / respective pads.
 
-:ref:`BATT_CURR_PIN <BATT_CURR_PIN>` = 11
+:ref:`BATT_CURR_PIN<BATT_CURR_PIN__AP_BattMonitor_Analog>` = 11
 
-:ref:`BATT_AMP_PERVLT <BATT_AMP_PERVLT>` = 18.2
+:ref:`BATT_AMP_PERVLT<BATT_AMP_PERVLT__AP_BattMonitor_Analog>` = 18.2
 
 Set :ref:`BATT_MONITOR <BATT_MONITOR>` to 4 (= analog voltage and current) and reboot for full battery monitoring support.
 
 .. note::
    
-   Current pin defaults to pin 11 in ardupilot runtime. Alternatively, it can be used for analog RSSI input or connecting an analog airspeed sensor. Adjust :ref:`BATT_AMP_PERVLT <BATT_AMP_PERVLT>` default of 18.2 as required by the individual current sensor hardware used.
+   Current pin defaults to pin 11 in ardupilot runtime. Alternatively, it can be used for analog RSSI input or connecting an analog airspeed sensor. Adjust :ref:`BATT_AMP_PERVLT<BATT_AMP_PERVLT__AP_BattMonitor_Analog>` default of 18.2 as required by the individual current sensor hardware used.
 
 
 Flashing Firmware
@@ -185,4 +181,4 @@ Compile ArduPilot
 To build your own firmware, see the instructions on setting up a build environment and compiling the source code:
 `Building the Code <https://ardupilot.org/dev/docs/building-the-code.html>`__
 
-[copywiki destination="plane,copter,rover,blimp"]
+[copywiki destination="plane,copter,rover,blimp,sub"]

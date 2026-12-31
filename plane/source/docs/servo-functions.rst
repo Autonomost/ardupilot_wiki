@@ -4,8 +4,6 @@
 Choosing Servo Functions
 ========================
 
-.. note:: this page only applies for plane firmware version 3.8.0 and later. 
-
 The most fundamental setup for any plane is the servo output
 functions. Each type of plane frame type will require different servo output functions 
 to controls its motor(s) and control surfaces. Flight boards vary in the number of outputs 
@@ -28,19 +26,25 @@ Overview
 Each of the servo output functions is settable with the
 corresponding SERVOn_FUNCTION parameter. The defaults are:
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tr><th>Parameter</th><th>Value</th><th>Meaning</th></tr>
-   <tr><td>SERVO1_FUNCTION</td><td>4</td><td>aileron</td></tr>
-   <tr><td>SERVO2_FUNCTION</td><td>19</td><td>elevator</td></tr>
-   <tr><td>SERVO3_FUNCTION</td><td>70</td><td>throttle</td></tr>
-   <tr><td>SERVO4_FUNCTION</td><td>21</td><td>rudder</td></tr>
-   </table>
-   
-Note that this is very different from firmware versions prior to 3.8,
-where the function of the first 4 outputs was fixed, and outputs above
-4 could be set using the RCn_FUNCTION parameters.
+   * - Parameter
+     - Value
+     - Meaning
+   * - SERVO1_FUNCTION
+     - 4
+     - aileron
+   * - SERVO2_FUNCTION
+     - 19
+     - elevator
+   * - SERVO3_FUNCTION
+     - 70
+     - throttle
+   * - SERVO4_FUNCTION
+     - 21
+     - rudder
 
 Available Output Functions
 ==========================
@@ -48,7 +52,7 @@ Available Output Functions
 Each of your servo outputs can be configured to a wide range of
 possible functions. See the Plane Functions section of :ref:`common-rcoutput-mapping` section.
 
-In addition, there are servo functions for control of internal combustion engines, pass-thru of
+In addition, there are servo functions for control of internal combustion engines, pass-through of
 controls from RC inputs, camera controls, control of motor tilt
 functions for tilt-rotors and many others. Those functions are
 also discussed in the :ref:`common-rcoutput-mapping` section.
@@ -74,25 +78,25 @@ The parameters are:
 
 For example, if you have:
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tr><th>Parameter</th><th>Value</th></tr>
-   <tr><td>SERVO5_FUNCTION</td><td>77</td></tr>
-   <tr><td>SERVO5_MIN</td><td>1000</td></tr>
-   <tr><td>SERVO5_MAX</td><td>2000</td></tr>
-   <tr><td>SERVO5_TRIM</td><td>1504</td></tr>
-   <tr><td>SERVO5_REVERSED</td><td>1</td></tr>
-   </table>
+   * - Parameter
+     - Value
+   * - SERVO5_FUNCTION
+     - 77
+   * - SERVO5_MIN
+     - 1000
+   * - SERVO5_MAX
+     - 2000
+   * - SERVO5_TRIM
+     - 1504
+   * - SERVO5_REVERSED
+     - 1
 
 then that would setup servo output 5 as a reversed left elevon, with a
 throw from 1000 to 2000, and a trim of 1504.
-
-.. note:: The reversed parameter is different from the REV parameters
-          in firmware versions 3.7 and earlier. In 3.7 the RC2_REV
-          value was 1 for not reversed and -1 for reversed, which
-          means it was a multiplier. In 3.8 the REVERSED parameter is a
-          boolean, where 1 means reversed, and 0 means not reversed.
 
 Multiple Outputs for One Type
 =============================
@@ -110,7 +114,7 @@ Setup of Specific Aircraft Types
 Now that you understand the basics of the servo output functions you
 should read the guide for your particular type of aircraft.
 
-Before you do that however, you should make sure you have correctly
+Before you do that, however, you should make sure you have correctly
 setup your :ref:`RC inputs <rc-throw-trim>`.
 
 .. toctree::
@@ -127,7 +131,7 @@ For QuadPlanes, including Tailsitters and Tilt-Rotors, see these sections: :ref:
 
 
 Auxiliary Flying Surfaces
--------------------------
+=========================
 
 In addition, auxiliary control surfaces, such as flaps, spoilers and airbrakes can be configured:
 

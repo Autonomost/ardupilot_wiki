@@ -76,7 +76,7 @@ types)
    polarization.
 -  A Helical antenna (looks like a coil of wire wound in a screw
    fashion) wound clockwise when viewed from behind will radiate
-   clockwise circular polarization, and vise versa.
+   clockwise circular polarization, and vice versa.
 
 For reception of maximum energy, the transmitting and receiving antennae
 must be identically polarized.
@@ -151,7 +151,7 @@ Resonance and matching issues
 
    -  ( this does not apply to the class of broadband antenna, such as
       helical antenna, etc.
-   -  The helical will easily cover an ocatve with good performance).
+   -  The helical will easily cover an octave with good performance).
 
 -  At resonance the antenna will exhibit its characteristic feedpoint
    impedance.
@@ -250,7 +250,7 @@ Resonance and matching issues
    dipole have to be fed 90deg apart ( phase quadrature).
 -  This can be done as in the coax balun version above ( inserting an
    extra 1/4wave length of coax in the leg to one dipole gives an extra
-   electrical wavelegnth of 90 degerees).
+   electrical wavelength of 90 degrees).
 -  Or, this can be achieved by slightly lengthening the one element (
    becomes more inductive) and shortening the other( becomes more
    capacitive) - this also introduces the required phase difference
@@ -375,4 +375,4 @@ Much of this antenna information has been provided by Joe Noci as an
 extension of this discussion: `433 UHF LRS Antenna "Turn Stile" <https://diydrones.com/forum/topics/433-uhf-lrs-antenna-turn-stile>`__.
 
 
-
+[copywiki destination="plane,copter,rover,antennatracker"]

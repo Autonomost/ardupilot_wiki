@@ -5,7 +5,7 @@ Building ArduPilot for BeagleBone Black on Linux
 ================================================
 .. warning::
 
-    This project is old and unmaintained, prefer `BBBMini project <http://bbbmini.com/>`__
+    This project is old and unmaintained, prefer `BBBMini project <https://github.com/mirkix/BBBMINI>`__
 
 Get your BeagleBone running Debian
 ==================================
@@ -228,7 +228,7 @@ with the DTB blob appended to the kernel for ease of use.
 
 ::
 
-    git clone git://github.com/beagleboard/kernel.git
+    git clone https://github.com/beagleboard/kernel.git
     cd kernel
     git checkout 3.8-rt
     ./patch.sh
@@ -458,9 +458,8 @@ install git, make, gawk, g++, arduino-core on your BBB
 ::
 
     apt-get install git make gawk g++ arduino-core
-    git clone git://github.com/ArduPilot/ardupilot.git
+    git clone --recurse-submodules https://github.com/ArduPilot/ardupilot.git
     cd ardupilot
-    git submodule update --init --recursive
 
 then open
 
@@ -506,7 +505,7 @@ To be added……………
 Status
 ======
 
-The following table sumarizes the \ *driver development status*:
+The following table summarizes the \ *driver development status*:
 
 +--------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------+
 | Milestone                                              | Status                                                                                                          |

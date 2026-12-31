@@ -4,10 +4,17 @@
 Autopilot Output Functions
 ==========================
 
-
 All autopilot servo/motor outputs may be mapped to any output function supported by
 ArduPilot. This page describes how to configure these output channels and what each
-of the available functions is.
+of the available functions that can be assigned to an output are.
+
+ArduPilot supports up to 32 outputs. These may be via DroneCAN ESCs or directly from autopilot outputs, or a mixture of both.
+
+.. note:: See the left sidebar menu for major output categories to navigate to desired functions on this page quickly.
+
+[site wiki="sub"]
+.. note:: See :ref:`sub-hardware` for the default output assignments.
+[/site]
 
 The SERVOn_FUNCTION parameters
 ------------------------------
@@ -31,7 +38,7 @@ Configuration can be done using the SERVO tab of Mission Planner or by directly 
 .. image:: ../../../images/rcoutput-mapping.png
     :target: ../_images/rcoutput-mapping.png
 
-For example, if you wished to re-order a Copter quad-x frame's motors from the :ref:`kitty-corner default <connect-escs-and-motors>` to a more logical clockwise method, make these changes:
+For example, if you wished to re-order a Copter quad-x frame's motors from the [site wiki="copter"]:ref:`kitty-corner default <connect-escs-and-motors>`\ [/site][site wiki="plane,rover,sub"]:ref:`kitty-corner default <copter:connect-escs-and-motors>`\ [/site] to a more logical clockwise method, make these changes:
 
 - :ref:`SERVO1_FUNCTION <SERVO1_FUNCTION>` leave as 33 (aka "motor1", front-right)
 - :ref:`SERVO2_FUNCTION <SERVO2_FUNCTION>` change from 34 (aka "motor2", back-left) to 36 (motor #4, back-right)
@@ -45,42 +52,76 @@ GENERIC FUNCTIONS
 +--------------------------------+----+---------------------------------------+
 |       Function                 | ID |        Available in:                  |
 +--------------------------------+----+---------------------------------------+
-|      Disabled                  | 0  |    Plane, Copter, Rover               |
+|      GPIO                      | -1 |    Plane, Copter, Rover, Sub          |
 +--------------------------------+----+---------------------------------------+
-|      RCPassThru                | 1  |    Plane, Copter, Rover               |
+|      Disabled                  | 0  |    Plane, Copter, Rover, Sub          |
 +--------------------------------+----+---------------------------------------+
-|      RCPassThru1               | 51 |    Plane, Copter, Rover               |
+|      RCPassThru                | 1  |    Plane, Copter, Rover, Sub          |
 +--------------------------------+----+---------------------------------------+
-|      RCPassThru2               | 52 |    Plane, Copter, Rover               |
+|      RCPassThru1               | 51 |    Plane, Copter, Rover, Sub          |
 +--------------------------------+----+---------------------------------------+
-|      RCPassThru3               | 53 |    Plane, Copter, Rover               |
+|      RCPassThru2               | 52 |    Plane, Copter, Rover, Sub          |
 +--------------------------------+----+---------------------------------------+
-|      RCPassThru4               | 54 |    Plane, Copter, Rover               |
+|      RCPassThru3               | 53 |    Plane, Copter, Rover, Sub          |
 +--------------------------------+----+---------------------------------------+
-|      RCPassThru5               | 55 |    Plane, Copter, Rover               |
+|      RCPassThru4               | 54 |    Plane, Copter, Rover, Sub          |
 +--------------------------------+----+---------------------------------------+
-|      RCPassThru6               | 56 |    Plane, Copter, Rover               |
+|      RCPassThru5               | 55 |    Plane, Copter, Rover, Sub          |
 +--------------------------------+----+---------------------------------------+
-|      RCPassThru7               | 57 |    Plane, Copter, Rover               |
+|      RCPassThru6               | 56 |    Plane, Copter, Rover, Sub          |
 +--------------------------------+----+---------------------------------------+
-|      RCPassThru8               | 58 |    Plane, Copter, Rover               |
+|      RCPassThru7               | 57 |    Plane, Copter, Rover, Sub          |
 +--------------------------------+----+---------------------------------------+
-|      RCPassThru9               | 59 |    Plane, Copter, Rover               |
+|      RCPassThru8               | 58 |    Plane, Copter, Rover, Sub          |
 +--------------------------------+----+---------------------------------------+
-|      RCPassThru10              | 60 |    Plane, Copter, Rover               |
+|      RCPassThru9               | 59 |    Plane, Copter, Rover, Sub          |
 +--------------------------------+----+---------------------------------------+
-|      RCPassThru11              | 61 |    Plane, Copter, Rover               |
+|      RCPassThru10              | 60 |    Plane, Copter, Rover, Sub          |
 +--------------------------------+----+---------------------------------------+
-|      RCPassThru12              | 62 |    Plane, Copter, Rover               |
+|      RCPassThru11              | 61 |    Plane, Copter, Rover, Sub          |
 +--------------------------------+----+---------------------------------------+
-|      RCPassThru13              | 63 |    Plane, Copter, Rover               |
+|      RCPassThru12              | 62 |    Plane, Copter, Rover, Sub          |
 +--------------------------------+----+---------------------------------------+
-|      RCPassThru14              | 64 |    Plane, Copter, Rover               |
+|      RCPassThru13              | 63 |    Plane, Copter, Rover, Sub          |
 +--------------------------------+----+---------------------------------------+
-|      RCPassThru15              | 65 |    Plane, Copter, Rover               |
+|      RCPassThru14              | 64 |    Plane, Copter, Rover, Sub          |
 +--------------------------------+----+---------------------------------------+
-|      RCPassThru16              | 66 |    Plane, Copter, Rover               |
+|      RCPassThru15              | 65 |    Plane, Copter, Rover, Sub          |
 +--------------------------------+----+---------------------------------------+
+|      RCPassThru16              | 66 |    Plane, Copter, Rover, Sub          |
++--------------------------------+----+---------------------------------------+
+[site wiki="plane, copter, rover"]|      RCIN1Scaled               |140 |        Plane, Copter, Rover           |
++--------------------------------+----+---------------------------------------+
+|      RCIN2Scaled               |141 |        Plane, Copter, Rover           |
++--------------------------------+----+---------------------------------------+
+|      RCIN3Scaled               |142 |        Plane, Copter, Rover           |
++--------------------------------+----+---------------------------------------+
+|      RCIN4Scaled               |143 |        Plane, Copter, Rover           |
++--------------------------------+----+---------------------------------------+
+|      RCIN5Scaled               |144 |        Plane, Copter, Rover           |
++--------------------------------+----+---------------------------------------+
+|      RCIN6Scaled               |145 |        Plane, Copter, Rover           |
++--------------------------------+----+---------------------------------------+
+|      RCIN7Scaled               |146 |        Plane, Copter, Rover           |
++--------------------------------+----+---------------------------------------+
+|      RCIN8Scaled               |147 |        Plane, Copter, Rover           |
++--------------------------------+----+---------------------------------------+
+|      RCIN9Scaled               |148 |        Plane, Copter, Rover           |
++--------------------------------+----+---------------------------------------+
+|      RCIN10Scaled              |149 |        Plane, Copter, Rover           |
++--------------------------------+----+---------------------------------------+
+|      RCIN11Scaled              |150 |        Plane, Copter, Rover           |
++--------------------------------+----+---------------------------------------+
+|      RCIN12Scaled              |151 |        Plane, Copter, Rover           |
++--------------------------------+----+---------------------------------------+
+|      RCIN13Scaled              |152 |        Plane, Copter, Rover           |
++--------------------------------+----+---------------------------------------+
+|      RCIN14Scaled              |153 |        Plane, Copter, Rover           |
++--------------------------------+----+---------------------------------------+
+|      RCIN15Scaled              |154 |        Plane, Copter, Rover           |
++--------------------------------+----+---------------------------------------+
+|      RCIN16Scaled              |155 |        Plane, Copter, Rover           |
++--------------------------------+----+---------------------------------------+[/site]
 
 Disabled
 ++++++++
@@ -111,6 +152,25 @@ RCPassThru1 to RCPassThru16
 
 This operates the same as RCPassThru explained above. However, instead of the ``SERVOx`` output being controlled by the ``RCx`` input, any RC input can be assigned to control this output. For example RCPassThru 1 (51) would assign RC Channel 1 input to control the output. So, for output 1, assigning 51 to the :ref:`SERVO1_FUNCTION<SERVO1_FUNCTION>` is identical to assigning  the value of 1 passing RC Channel 1 to the output.
 
+.. note:: normally passthru outputs will hold their last valid value during an RC failsafe. By setting the :ref:`SERVO_RC_FS_MSK<SERVO_RC_FS_MSK>`, selected passthru outputs can be set as if their input channel went to neutral. This is helpful for outputs controlling servo gimbals, or other manually controlled functions.
+
+[site wiki="plane, copter, rover"]
+RCIN1Scaled to RCIN16Scaled
++++++++++++++++++++++++++++
+
+This operates similar to RCPassThru1 to RCPassThru16 above. However, instead of exactly passing the received PWM to the output, its is scaled.The RC input's dead-zone(DZ) is also obeyed.
+
+The upper PWM range from the input trim value to its maximum input is translated to its corresponding output's trim to maximum parameter values range, and similarly for the ranges below the input's trim value as shown below:
+
+.. image:: ../../../images/rcscaled-io.jpg
+   :target: ../_images/rcscaled-io.jpg
+   
+.. note:: the SERVOx_MIN/MAX values can be larger than what Mission Planner allows in some presentations. Use the CONFIG/Full Parameter Tree view to set parameters beyond their normal "safe" ranges.
+
+.. note:: normally scaled passthru outputs will hold their last valid value during an RC failsafe. By setting the :ref:`SERVO_RC_FS_MSK<SERVO_RC_FS_MSK>`, selected passthru outputs can be set as if their input channel went to neutral. This is helpful for outputs controlling servo gimbals, or other manually controlled functions.
+[/site]
+
+[site wiki="plane, copter, rover"]
 PLANE FUNCTIONS (Also applies to QuadPlanes)
 --------------------------------------------
 
@@ -163,7 +223,9 @@ PLANE FUNCTIONS (Also applies to QuadPlanes)
 +--------------------------------+----+---------------------------------------+
 |      AirBrakes                 |110 |    Plane                              |
 +--------------------------------+----+---------------------------------------+
+[/site]
 
+[site wiki="plane"]
 Aileron
 +++++++
 
@@ -181,7 +243,9 @@ separate per-channel trim and range. This is useful when you want to
 trim each elevator separately, or if your main pitch control is setup as
 :ref:`ELEVONS<guide-elevon-plane>`, and you also want some
 normal elevator.
+[/site]
 
+[site wiki="plane, copter, rover"]
 Throttle
 ++++++++
 
@@ -190,9 +254,11 @@ Typical servo output for motor power control for vehicles. Multiple outputs can 
 Throttle Left/ Right
 ++++++++++++++++++++
 
-In Plane, these outputs are for differential thrust in twin engine aircraft and the amount of yaw affecting the base throttle value is determined by :ref:`RUDD_DT_GAIN<RUDD_DT_GAIN>`. Also, in Plane's vectored Tailsitters, these are the motor outputs. In Rover, these outputs are for control of the steering motors in :ref:`Skid-Steering Rovers <rover-motor-and-servo-configuration-skid>`. In Copter, theses outputs are used for the Bicopter motors.
+[/site]
 
+[site wiki="plane"]In Plane, these outputs are for differential thrust in twin engine aircraft and the amount of yaw affecting the base throttle value is determined by :ref:`RUDD_DT_GAIN<RUDD_DT_GAIN>`. Also, in Plane's vectored Tailsitters, these are the motor outputs. [/site][site wiki="rover"]In Rover, these outputs are for control of the steering motors in :ref:`Skid-Steering Rovers <rover-motor-and-servo-configuration-skid>`.[/site][site wiki="copter"]In Copter, these outputs are used for the Bicopter motors.[/site]
 
+[site wiki="plane"]
 Rudder
 ++++++
 
@@ -205,7 +271,7 @@ planes.
 Flap
 ++++
 
-When a channel is set as a flap its value comes from the flap rc input channel selected by assigning ``RCx_FUNCTION`` = 208 to it and/or from the :ref:`Automatic Flaps<automatic-flaps>` feature. The reason you may want to use this instead of a RCPassThru is that you can setup
+When a channel is set as a flap its value comes from the flap rc input channel selected by assigning ``RCx_OPTION`` = 208 to it and/or from the :ref:`Automatic Flaps<automatic-flaps>` feature. The reason you may want to use this instead of a RCPassThru is that you can setup
 multiple flap channels with different trims and ranges, and you may want
 to take advantage of the :ref:`FLAP_SLEWRATE<FLAP_SLEWRATE>` to limit the speed of flap
 movement.
@@ -247,21 +313,25 @@ Differential Spoilers Left/Right
 ++++++++++++++++++++++++++++++++
 
 See :ref:`Differential Spoilers <differential-spoilers>` section.
+[/site]
 
+[site wiki="plane, rover"]
 Ground Steering
 +++++++++++++++
 
 The GroundSteering output function acts much like the rudder output
 function except that it only acts when the aircraft is below
-:ref:`GROUND_STEER_ALT<GROUND_STEER_ALT>` altitude. At altitudes above :ref:`GROUND_STEER_ALT<GROUND_STEER_ALT>` the
+[/site][site wiki="plane"]:ref:`GROUND_STEER_ALT<GROUND_STEER_ALT>`\ [/site][site wiki="rover"]:ref:`GROUND_STEER_ALT<plane:GROUND_STEER_ALT>`\ [/site][site wiki="plane,rover"] altitude. At altitudes above [/site][site wiki="plane"]:ref:`GROUND_STEER_ALT<GROUND_STEER_ALT>`\ [/site][site wiki="rover"]:ref:`GROUND_STEER_ALT<plane:GROUND_STEER_ALT>`\ [/site][site wiki="plane,rover"] the
 output will be the trim value for the channel.
 
-See the separate page on :ref:`setting up ground steering <tuning-ground-steering-for-a-plane>`
+[/site][site wiki="plane"]See the separate page on :ref:`setting up ground steering <tuning-ground-steering-for-a-plane>`
+[/site]
 
+[site wiki="plane, copter"]
 Boost Engine Throttle
 +++++++++++++++++++++
 
-This output is for throttle control of an auxiliary :ref:`booster-motor` to add an additional vertical thrust source in Multi-Copter and QuadPlane applications.
+This output is for throttle control of an auxiliary [/site][site wiki="copter"]:ref:`booster-motor`\ [/site][site wiki="plane"]:ref:`copter:booster-motor`\ [/site][site wiki="plane, copter"] to add an additional vertical thrust source in Multi-Copter and QuadPlane applications.
 
 
 Motor Enable Switch
@@ -272,12 +342,15 @@ This provides an output that reflects the ARM/DISARM state of the vehicle to con
 Landing Gear
 ++++++++++++
 
-This output controls the landing gear servo(s) in Copter and Plane. See :ref:`landing-gear` for more information.
+This output controls the landing gear servo(s) in Copter and Plane. See :ref:`common-landing-gear` for more information.
+[/site]
 
+[site wiki="plane"]
 Airbrakes
 +++++++++
 
-This output is for air brake control. Manual input control is via ``RCx_OPTIONS`` = 210. For more information see :ref:`airbrakes-on-plane`.
+This output is for air brake control. Manual input control is via ``RCx_OPTION`` = 210. For more information see :ref:`airbrakes-on-plane`.
+[/site]
 
 COPTER / QUADPLANE FUNCTIONS
 ----------------------------
@@ -285,29 +358,29 @@ COPTER / QUADPLANE FUNCTIONS
 +--------------------------------+----+-----------------------------------------------------------------+
 |       Function                 | ID |                  Available in:                                  |
 +--------------------------------+----+-----------------------------------------------------------------+
-|      Motor 1                   | 33 |    Copter, QuadPlane, HeliQuad, Traditional & Dual helicopters  |
+|      Motor 1                   | 33 |    Copter, Sub,  QuadPlane, HeliQuad, Traditional & Dual Heli   |
 +--------------------------------+----+-----------------------------------------------------------------+
-|      Motor 2                   | 34 |    Copter, QuadPlane, HeliQuad, Traditional & Dual helicopters  |
+|      Motor 2                   | 34 |    Copter, Sub,  QuadPlane, HeliQuad, Traditional & Dual Heli   |
 +--------------------------------+----+-----------------------------------------------------------------+
-|      Motor 3                   | 35 |    Copter, QuadPlane, HeliQuad, Traditional & Dual helicopters  |
+|      Motor 3                   | 35 |    Copter, Sub,  QuadPlane, HeliQuad, Traditional & Dual Heli   |
 +--------------------------------+----+-----------------------------------------------------------------+
-|      Motor 4                   | 36 |    Copter, QuadPlane, HeliQuad, Traditional & Dual helicopters  |
+|      Motor 4                   | 36 |    Copter, Sub,  QuadPlane, HeliQuad, Traditional & Dual Heli   |
 +--------------------------------+----+-----------------------------------------------------------------+
-|      Motor 5                   | 37 |    Copter, QuadPlane, Dual Helicopter                           |
+|      Motor 5                   | 37 |    Copter, Sub, QuadPlane, Dual Helicopter                      |
 +--------------------------------+----+-----------------------------------------------------------------+
-|      Motor 6                   | 38 |    Copter, QuadPlane, Dual Helicopter                           |
+|      Motor 6                   | 38 |    Copter, Sub, QuadPlane, Dual Helicopter                      |
 +--------------------------------+----+-----------------------------------------------------------------+
-|      Motor 7                   | 39 |    Copter, QuadPlane                                            |
+|      Motor 7                   | 39 |    Copter, Sub, QuadPlane                                       |
 +--------------------------------+----+-----------------------------------------------------------------+
-|      Motor 8                   | 40 |    Copter, QuadPlane                                            |
+|      Motor 8                   | 40 |    Copter, Sub, QuadPlane                                       |
 +--------------------------------+----+-----------------------------------------------------------------+
-|      Motor 9                   | 82 |    Copter                                                       |
+|      Motor 9                   | 82 |    Copter, Sub                                                  |
 +--------------------------------+----+-----------------------------------------------------------------+
-|      Motor 10                  | 83 |    Copter                                                       |
+|      Motor 10                  | 83 |    Copter, Sub                                                  |
 +--------------------------------+----+-----------------------------------------------------------------+
-|      Motor 11                  | 84 |    Copter                                                       |
+|      Motor 11                  | 84 |    Copter, Sub                                                  |
 +--------------------------------+----+-----------------------------------------------------------------+
-|      Motor 12                  | 85 |    Copter                                                       |
+|      Motor 12                  | 85 |    Copter, Sub                                                  |
 +--------------------------------+----+-----------------------------------------------------------------+
 |      Motor Tilt                | 41 |    QuadPlane                                                    |
 +--------------------------------+----+-----------------------------------------------------------------+
@@ -333,7 +406,7 @@ COPTER / QUADPLANE FUNCTIONS
 +--------------------------------+----+-----------------------------------------------------------------+
 |      Landing Gear              | 29 |    Copter, Plane                                                |
 +--------------------------------+----+-----------------------------------------------------------------+
-|      Winch                     | 88 |    Copter                                                       |
+|      Winch                     | 88 |    Copter, Sub                                                  |
 +--------------------------------+----+-----------------------------------------------------------------+
 |      Rotor Head Speed          | 31 |    Traditional & Dual Helicopter, HeliQuad                      |
 +--------------------------------+----+-----------------------------------------------------------------+
@@ -345,53 +418,63 @@ Motors 1 - 12
 
 
 
-These are the Copter and QuadPlane VTOL motor outputs. For Multi-Copters, see :ref:`Motor Order Diagrams<connect-escs-and-motors>`. Or see :ref:`Traditional Helicopter <traditional-helicopter-connecting-apm>`, or :ref:`singlecopter-and-coaxcopter`, or :ref:`heliquads`.
+These are the Copter and QuadPlane VTOL motor outputs. For Multi-Copters, see [site wiki="copter"]:ref:`Motor Order Diagrams<connect-escs-and-motors>`\ [/site][site wiki="plane,rover,sub"]:ref:`Motor Order Diagrams<copter:connect-escs-and-motors>`\ [/site]. Or see [site wiki="copter"]:ref:`Traditional Helicopter <traditional-helicopter-connecting-apm>`\ [/site][site wiki="plane,rover,sub"]:ref:`Traditional Helicopter <copter:traditional-helicopter-connecting-apm>`\ [/site], or [site wiki="copter"]:ref:`singlecopter-and-coaxcopter`\ [/site][site wiki="plane,rover,sub"]:ref:`copter:singlecopter-and-coaxcopter`\ [/site], or [site wiki="copter"]:ref:`heliquads`\ [/site][site wiki="plane,rover,sub"]:ref:`copter:heliquads`\ [/site].
 
 [site wiki="copter"]
 .. note::
 
    It is only possible to modify the output channel used, it is not possible to redefine the direction the motor spins with these parameters.
-   Copter-3.5 (and earlier) do not support assigning the same function to multiple output channels but this feature will be present in Copter-3.6 (and higher).
+[/site]
+[site wiki="plane"]
+For QuadPlanes, see :ref:`quadplane-frame-setup` for motor output configuration.
 [/site]
 
-For QuadPlanes, see :ref:`quadplane-frame-setup` for motor output configuration.
-
+[site wiki="plane, copter, rover"]
 Throttle Left/ Right
 ++++++++++++++++++++
+[/site]
 
-In Plane, these outputs are for differential thrust in twin engine aircraft and the amount of yaw affecting the base throttle value is determined by :ref:`RUDD_DT_GAIN<RUDD_DT_GAIN>`. Also, in Plane's vectored Tailsitters, these are the motor outputs. In Rover, these outputs are for control of the steering motors in :ref:`Skid-Steering Rovers <rover-motor-and-servo-configuration-skid>`. In Copter, theses outputs are used for the Bicopter motors.
+[site wiki="plane"]In Plane, these outputs are for differential thrust in twin engine aircraft and the amount of yaw affecting the base throttle value is determined by :ref:`RUDD_DT_GAIN<RUDD_DT_GAIN>`. Also, in Plane's vectored Tailsitters, these are the motor outputs. [/site][site wiki="rover"]In Rover, these outputs are for control of the steering motors in :ref:`Skid-Steering Rovers <rover-motor-and-servo-configuration-skid>`.[/site][site wiki="copter"]In Copter, these outputs are used for the Bicopter motors.[/site]
 
-
+[site wiki="plane, copter"]
 Tilt Motor/ Tilt Motor Left/ Tilt Motor Right/ Tilt Motor Rear/ Tilt Motor Rear Left/ Tilt Motor Rear Right
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-These outputs control the tilt servos for :ref:`guide-tilt-rotor` in Plane and Bicopters in Copter.
+[/site][site wiki="plane"]These outputs control the tilt servos for :ref:`guide-tilt-rotor` in Plane.[/site][site wiki="copter"]These outputs control the tilt servos for Bicopters in Copter.[/site][site wiki="plane, copter"]
 
 Boost Engine Throttle
 +++++++++++++++++++++
 
-This output is for throttle control of an auxiliary :ref:`booster-motor` to add an additional vertical thrust source in Multi-Copter and QuadPlane applications.
+This output is for throttle control of an auxiliary [/site][site wiki="copter"]:ref:`booster-motor`\ [/site][site wiki="plane"]:ref:`copter:booster-motor`\ [/site][site wiki="plane, copter"] to add an additional vertical thrust source in Multi-Copter and QuadPlane applications.
 
 Motor Enable Switch
 +++++++++++++++++++
 
 This provides an output that reflects the ARM/DISARM state of the vehicle to control a motor enable/kill switch. When ARMED, it is at SERVOx_MAX pwm, and at SERVOx_MIN pwm when disarmed.
+[/site]
 
+[site wiki="copter"]
 Parachute Release
 +++++++++++++++++
 
 See :ref:`Parachute<common-parachute>` section.
+[/site]
 
+[site wiki="plane, copter"]
 Landing Gear
 ++++++++++++
 
-This output controls the landing gear servo(s) in Copter and Plane. See :ref:`landing-gear` for more information.
+This output controls the landing gear servo(s) in Copter and Plane. See :ref:`common-landing-gear` for more information.
+[/site]
 
+[site wiki="copter, sub"]
 Winch
 +++++
 
 This output controls a winch for object delivery in Copter.
+[/site]
 
+[site wiki="copter"]
 Rotor Head Speed
 ++++++++++++++++
 
@@ -401,7 +484,9 @@ Tail Rotor Speed
 ++++++++++++++++
 
 Output to :ref:`Traditional Helicopter<traditional-helicopters>` tail rotor ESC/Governor (future enhancement).
+[/site]
 
+[site wiki="plane, copter, rover"]
 ROVER FUNCTIONS
 ---------------
 
@@ -427,12 +512,16 @@ Typical servo output for motor power control for vehicles. Multiple outputs can 
 Throttle Left/ Right
 ++++++++++++++++++++
 
-In Plane, these outputs are for differential thrust in twin engine aircraft and the amount of yaw affecting the base throttle value is determined by :ref:`RUDD_DT_GAIN<RUDD_DT_GAIN>`. Also, in Plane's vectored Tailsitters, these are the motor outputs. In Rover, these outputs are for control of the steering motors in :ref:`Skid-Steering Rovers <rover-motor-and-servo-configuration-skid>`. In Copter, theses outputs are used for the Bicopter motors.
+[/site]
 
+[site wiki="plane"]In Plane, these outputs are for differential thrust in twin engine aircraft and the amount of yaw affecting the base throttle value is determined by :ref:`RUDD_DT_GAIN<RUDD_DT_GAIN>`. Also, in Plane's vectored Tailsitters, these are the motor outputs. [/site][site wiki="rover"]In Rover, these outputs are for control of the steering motors in :ref:`Skid-Steering Rovers <rover-motor-and-servo-configuration-skid>`.[/site][site wiki="copter"]In Copter, these outputs are used for the Bicopter motors.[/site]
+
+[site wiki="rover"]
 Main Sail Sheet
 ++++++++++++++++++++++
 
 This output is used to control the Main Sail in Rover based Sailboats. See :ref:`Sailing Vehicle Setup<sailboat-hardware>` setup for more information.
+[/site]
 
 ANTENNA TRACKER FUNCTIONS
 -------------------------
@@ -456,35 +545,35 @@ CAMERA/GIMBAL FUNCTIONS
 +--------------------------------+----+---------------------------------------+
 |       Function                 | ID |        Available in:                  |
 +--------------------------------+----+---------------------------------------+
-|      Mount Pan                 | 6  |    Plane, Copter, Rover               |
+|      Mount Yaw                 | 6  |    Plane, Copter, Rover, Sub          |
 +--------------------------------+----+---------------------------------------+
-|      Mount Tilt                | 7  |    Plane, Copter, Rover               |
+|      Mount Pitch               | 7  |    Plane, Copter, Rover, Sub          |
 +--------------------------------+----+---------------------------------------+
-|      Mount Roll                | 8  |    Plane, Copter, Rover               |
+|      Mount Roll                | 8  |    Plane, Copter, Rover, Sub          |
 +--------------------------------+----+---------------------------------------+
-|      Mount Deploy/Retract      | 9  |    Plane, Copter, Rover               |
+|      Mount Deploy/Retract      | 9  |    Plane, Copter, Rover, Sub          |
 +--------------------------------+----+---------------------------------------+
 |      Camera Trigger            | 10 |    Plane, Copter, Rover               |
 +--------------------------------+----+---------------------------------------+
-|      Mount2 Pan                | 12 |    Plane, Copter, Rover               |
+|      Mount2 Yaw                | 12 |    Plane, Copter, Rover               |
 +--------------------------------+----+---------------------------------------+
-|      Mount2 Tilt               | 13 |    Plane, Copter, Rover               |
+|      Mount2 Pitch              | 13 |    Plane, Copter, Rover               |
 +--------------------------------+----+---------------------------------------+
 |      Mount2 Roll               | 14 |    Plane, Copter, Rover               |
 +--------------------------------+----+---------------------------------------+
 |      Mount2 Deploy/Retract     | 15 |    Plane, Copter, Rover               |
 +--------------------------------+----+---------------------------------------+
-|      Camera ISO                | 90 |    Plane, Copter, Rover               |
+|      Camera ISO                | 90 |    Plane, Copter, Rover, Sub          |
 +--------------------------------+----+---------------------------------------+
-|      Camera Aperture           | 91 |    Plane, Copter, Rover               |
+|      Camera Aperture           | 91 |    Plane, Copter, Rover, Sub          |
 +--------------------------------+----+---------------------------------------+
-|      Camera Focus              | 92 |    Plane, Copter, Rover               |
+|      Camera Focus              | 92 |    Plane, Copter, Rover, Sub          |
 +--------------------------------+----+---------------------------------------+
-|      Camera Shutter Speed      | 93 |    Plane, Copter, Rover               |
+|      Camera Shutter Speed      | 93 |    Plane, Copter, Rover, Sub          |
 +--------------------------------+----+---------------------------------------+
 
-Mount Pan/Tilt/Roll/Deploy
-++++++++++++++++++++++++++
+Mount Yaw/Pitch/Roll/Deploy
++++++++++++++++++++++++++++
 
 These control the output channels for controlling a servo gimbal. Please
 see the :ref:`camera gimbal configuration documentation <common-camera-gimbal>` for details.
@@ -502,6 +591,7 @@ Camera ISO/Aperture/Focus/Shutter Speed
 
 These outputs are used to remotely control the above values for BMMC (Blackmagic Micro Cinema Camera) compatible devices.
 
+[site wiki="plane, copter, rover"]
 INTERNAL COMBUSTION ENGINE FUNCTIONS
 ------------------------------------
 
@@ -518,19 +608,22 @@ INTERNAL COMBUSTION ENGINE FUNCTIONS
 Ignition/Starter/Choke
 ++++++++++++++++++++++
 
-For control of an internal combustion engine's spark plug/igniter, starter motor, and choke. See :ref:`common-ice`.
+For control of an internal combustion engine's spark plug/igniter, starter motor, and choke.[/site][site wiki="plane"] See :ref:`common-ice`.[/site][site wiki="plane,copter,rover"]
+[/site]
 
 NEOPIXEL LED STRINGS
 --------------------
 
-:ref:`Neopixel LEDs/Strings<common-serial-led-neopixel>` can be controlled using ``Function IDs 120-123``, thereby supporting up to four strings independently controlled. These may be used for ArduPilot notifications and warnings (See :ref:`common-ntf-devices` ) or controlled via LUA scripting (See :ref:`common-lua-scripts`.
+:ref:`Neopixel LEDs/Strings<common-serial-led-neopixel>` can be controlled using ``Function IDs 120-123``, thereby supporting up to four strings independently controlled. These may be used for ArduPilot notifications and warnings (See :ref:`common-ntf-devices`) or controlled via LUA scripting (See :ref:`common-lua-scripts`).
+
 This is available in all vehicles.
 
 ProfiLEDs
 ---------
 
-:ref:`ProfiLEDs<common-serial-led-ProfiLED>` can be controlled using ``Function IDs 129-132``, thereby supporting up to three strings independently controlled with a common clock. These may be used for ArduPilot notifications and warnings (See :ref:`common-ntf-devices` ) or controlled via LUA scripting (See :ref:`common-lua-scripts`. This is available in all vehicles. See :ref:
+:ref:`ProfiLEDs<common-serial-led-ProfiLED>` can be controlled using ``Function IDs 129-132``, thereby supporting up to three strings independently controlled with a common clock. These may be used for ArduPilot notifications and warnings (See :ref:`common-ntf-devices`) or controlled via LUA scripting (See :ref:`common-lua-scripts`).
 
+This is available in all vehicles.
 
 MISCELLANEOUS FUNCTIONS
 -----------------------
@@ -538,7 +631,7 @@ MISCELLANEOUS FUNCTIONS
 +--------------------------------+----+---------------------------------------+
 |       Function                 | ID |        Available in:                  |
 +--------------------------------+----+---------------------------------------+
-|      Gripper                   | 28 |     Plane, Copter, Rover              |
+|      Gripper                   | 28 |    Plane, Copter, Rover, Sub          |
 +--------------------------------+----+---------------------------------------+
 |      EggDrop                   | 11 |     Deprecated                        |
 +--------------------------------+----+---------------------------------------+
@@ -546,33 +639,69 @@ MISCELLANEOUS FUNCTIONS
 +--------------------------------+----+---------------------------------------+
 |      Sprayer Mixer             | 23 |     Copter                            |
 +--------------------------------+----+---------------------------------------+
-| Output SERVOn_MIN PWM value    |134 |    Plane, Copter, Rover               |
+| Output SERVOn_MIN PWM value    |134 |    Plane, Copter, Rover, Sub          |
 +--------------------------------+----+---------------------------------------+
-| Output SERVOn_TRIM PWM value   |135 |    Plane, Copter, Rover               |
+| Output SERVOn_TRIM PWM value   |135 |    Plane, Copter, Rover, Sub          |
 +--------------------------------+----+---------------------------------------+
-| Output SERVOn_MAX PWM value    |136 |    Plane, Copter, Rover               |
+| Output SERVOn_MAX PWM value    |136 |    Plane, Copter, Rover, Sub          |
 +--------------------------------+----+---------------------------------------+
+| Lights1                        |181 |     Sub                               |
++--------------------------------+----+---------------------------------------+
+| Lights2                        |182 |     Sub                               |
++--------------------------------+----+---------------------------------------+
+| Video Switch                   |183 |     Sub                               |
++--------------------------------+----+---------------------------------------+
+
 
 Gripper
 +++++++
 
 This is an output for controlling a servo or electromagnetic gripper for holding items for delivery applications. See :ref:`common-gripper-landingpage` for more information.
 
+[site wiki="copter"]
 Sprayer Pump/Mixer
 ++++++++++++++++++
 
 These outputs are controlling a :ref:`sprayer`.
+[/site]
 
 Output SERVOn MAX/MIN/TRIM
 ++++++++++++++++++++++++++
 
-Continuously outputs the parameter value set for that output. Used in button detection. See  :ref:`common-buttons`
+Continuously outputs the parameter value set for that output. Used in button detection.[site wiki="copter,plane,rover"] See  :ref:`common-buttons` [/site]
+
+[site wiki="sub"]
+Lights1/2
++++++++++
+
+PWM controlled lights for Sub
+
+Video Switch
+++++++++++++
+
+PWM Video switch for Sub
+[/site]
 
 GENERAL PURPOSE LUA SCRIPTING OUTPUTS
 -------------------------------------
 
 :ref:`Lua Scripts <common-lua-scripts>` can also directly control autopilot outputs. Using ``Function IDs 94-109`` provides the ability to configure up to 16 of these outputs, if the autopilot is capable. This is available in all vehicles.
 
+[site wiki="sub"]
+Actuators
+---------
+
+PWM based actuators which can be incrementally controlled by Sub buttons or GCS commands
+
++--------------------------------+-----+---------------------------------------+
+|       Function                 | ID  |        Available in:                  |
++--------------------------------+-----+---------------------------------------+
+|      Actuator 1 thru           |184- |     Sub                               |
+|         Actuator 6             |189  |                                       |
++--------------------------------+-----+---------------------------------------+
+[/site]
+
+[site wiki="copter"]
 INTERNAL CONTROLLER ACCESS
 --------------------------
 
@@ -588,8 +717,10 @@ INTERNAL CONTROLLER ACCESS
 |      RateYaw                   | 127 |     Copter                            |
 +--------------------------------+-----+---------------------------------------+
 
-These outputs provide the FeedForward terms from the attitude control loops, scaled by the ATC_RAT_x_FF PID parameter values for roll/pitch/yaw for use with external vehicle controllers.
+These outputs provide the FeedForward terms fr   om the attitude control loops, scaled by the ATC_RAT_x_FF PID parameter values for roll/pitch/yaw for use with external vehicle controllers.
+[/site]
 
+[site wiki="plane, copter, rover"]
 DEFAULT VALUES
 --------------
 
@@ -618,6 +749,9 @@ Either upon loading the firmware or selecting the frame type, certain default va
 +------------------------------------+---+---+---+---+---+---+---+---+---+----+----+----+
 | Rover                              |26 |0  |70 |0  |0  |0  |0  |0  |0  |0   |0   |0   |
 +------------------------------------+---+---+---+---+---+---+---+---+---+----+----+----+
+[/site]
 
- .. note:: Rover Skid Steered vehicles will need to manually change SERVO1 and SERVO3 to Throttle Left and Throttle Right to enable skid steering.
- 
+[site wiki="rover"]
+ .. note:: Rover Skid Steered vehicles will need to manually change SERVO1 and SERVO3 to Throttle Left and Throttle Right to enable skid steering. 
+[/site]
+

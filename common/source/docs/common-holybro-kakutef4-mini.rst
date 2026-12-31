@@ -20,7 +20,7 @@ Specifications
 -  **Sensors**
 
    -  MPU6000 IMU (accel, gyro)
-   -  BMP280 barometer
+   -  SPL06 barometer
 
 -  **Power**
 
@@ -84,7 +84,7 @@ Any UART can be used for RC system connections in ArduPilot also, and is compati
 ESC Telemetry
 =============
 
-The SERIAL5 port (UART5) is for ESC telemetry. It is connected through the motor connector and works out of the box with the `Tekko32 F3 Mini <https://shop.holybro.com/tekko32-f3-4in1-45a-mini-esc_p1132.html>`__ which is commonly paired with this flight controller.
+The SERIAL5 port (UART5) is for ESC telemetry. It is connected through the motor connector and works out of the box with the `Tekko32 F3 Mini <https://shop.holybro.com/tekko32-f3-4in1-45a-mini-esc_p1132.html>`__ which is commonly paired with this autopilot.
  
 FrSky Telemetry
 ===============
@@ -100,14 +100,14 @@ pin with no special adapters.
 OSD Support
 ===========
 
-The KakuteF4 supports OSD using :ref:`OSD_TYPE<OSD_TYPE>` 1 (MAX7456 driver).
+The KakuteF4 supports OSD using [site wiki="plane,copter,rover,sub"]:ref:`OSD_TYPE<OSD_TYPE>`\ [/site][site wiki="blimp"]:ref:`OSD_TYPE<copter:OSD_TYPE>`\ [/site] 1 (MAX7456 driver).
 
 PWM Output
 ==========
 
 The KakuteF4 supports up to 5 PWM outputs. The pads for motor output
 M1 to M6 on the above diagram are for the 5 outputs. M1-4 outputs
-support DShot and :ref:`Bi-Directional DShot<bidir-dshot>`, as well as all PWM types. The M5 is defaulted to support serial LEDs instead of PWM but can be changed by changing its default function using :ref:`SERVO5_FUNCTION<SERVO5_FUNCTION>` and supports Dshot.
+support DShot and [site wiki="plane,copter,rover,sub"]:ref:`Bi-Directional DShot<bidir-dshot>`\ [/site][site wiki="blimp"]:ref:`Bi-Directional DShot<copter:bidir-dshot>`\ [/site], as well as all PWM types. The M5 is defaulted to support serial LEDs instead of PWM but can be changed by changing its default function using :ref:`SERVO5_FUNCTION<SERVO5_FUNCTION>` and supports Dshot.
 
 The PWM is in 2 groups:
 
@@ -128,10 +128,10 @@ sensor can handle up to 6S LiPo batteries.
 The correct battery setting parameters are:
 
  - :ref:`BATT_MONITOR<BATT_MONITOR>` 4
- - :ref:`BATT_VOLT_PIN<BATT_VOLT_PIN>` 13
- - :ref:`BATT_CURR_PIN<BATT_CURR_PIN>` 12
- - :ref:`BATT_VOLT_MULT<BATT_VOLT_MULT>` 10.9
- - :ref:`BATT_AMP_PERVLT<BATT_AMP_PERVLT>` 28.5
+ - :ref:`BATT_VOLT_PIN<BATT_VOLT_PIN__AP_BattMonitor_Analog>` 13
+ - :ref:`BATT_CURR_PIN<BATT_CURR_PIN__AP_BattMonitor_Analog>` 12
+ - :ref:`BATT_VOLT_MULT<BATT_VOLT_MULT__AP_BattMonitor_Analog>` 10.9
+ - :ref:`BATT_AMP_PERVLT<BATT_AMP_PERVLT__AP_BattMonitor_Analog>` 28.5
 
 Compass
 =======
@@ -159,4 +159,4 @@ firmware, using your favourite DFU loading tool. See :ref:`common-loading-firmwa
 Once the initial firmware is loaded you can update the firmware using
 any ArduPilot ground station software. Updates should be done with the KakuteF4Mini firmware files. See :ref:`common-loading-firmware-onto-pixhawk`.
 
-[copywiki destination="plane,copter,rover,blimp"]
+[copywiki destination="plane,copter,rover,blimp,sub"]

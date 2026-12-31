@@ -7,26 +7,48 @@ if [ "$UID" -eq 0 ]; then
      exit 1
 fi
 
-DISTRIBUTION_ID=$(lsb_release -i -s)
-if [ ${DISTRIBUTION_ID} = 'Ubuntu' ]; then
-  DISTRIBUTION_CODENAME=$(lsb_release -c -s)
-  if [ ${DISTRIBUTION_CODENAME} = 'focal' ] || [ ${DISTRIBUTION_CODENAME} = 'bionic' ]; then
+# Check for lsb_release and set distribution variables safely
+if command -v lsb_release &> /dev/null; then
+    DISTRIBUTION_ID=$(lsb_release -i -s)
+    DISTRIBUTION_CODENAME=$(lsb_release -c -s)
+else
+    DISTRIBUTION_ID=""
+    DISTRIBUTION_CODENAME=""
+fi
+
+if [ "${DISTRIBUTION_ID}" = 'Ubuntu' ]; then
+  if [ "${DISTRIBUTION_CODENAME}" = 'focal' ] || [ "${DISTRIBUTION_CODENAME}" = 'bionic' ] || [ "${DISTRIBUTION_CODENAME}" = 'noble' ]; then
     sudo add-apt-repository universe
   fi
+fi
+
+# Check for macOS
+if [[ "$(uname)" == "Darwin" ]]; then
+    echo "Detected macOS. Installing dependencies using Homebrew."
+    # Check for Homebrew and install if missing
+    if ! command -v brew &> /dev/null; then
+        echo "Homebrew not found. Installing Homebrew."
+        /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+        export PATH="/usr/local/bin:/opt/homebrew/bin:$PATH"
+    fi
+    brew update
+    brew install git imagemagick curl wget make python3 unzip
+    # Ensure pip is available
+    if ! command -v pip3 &> /dev/null; then
+        python3 -m ensurepip --upgrade || true
+    fi
+    SCRIPT_DIR=$(dirname $(realpath ${BASH_SOURCE[0]}))
+    python3 -m pip install --user --upgrade -r "$SCRIPT_DIR"/requirements.txt
+    echo "Setup completed successfully for macOS!"
+    exit 0
 fi
 
 sudo apt-get -y update
 sudo apt-get install -y unzip git imagemagick curl wget make python3
 
 # Install packages release specific
-if [ ${DISTRIBUTION_CODENAME} = 'bionic' ]; then
+if [ "${DISTRIBUTION_CODENAME}" = 'bionic' ]; then
   sudo apt-get install -y python3-distutils
-elif [ ${DISTRIBUTION_CODENAME} = 'focal' ]; then
-  sudo apt-get install -y python-is-python3
-else
-    if [ ${DISTRIBUTION_ID} = 'Ubuntu' ]; then
-        sudo apt-get install -y python-is-python3
-    fi
 fi
 
 # For WSL (esp. version 2) make DISPLAY empty to allow pip to run
@@ -36,35 +58,15 @@ if grep -qi -E '(Microsoft|WSL)' /proc/version; then
   export DISPLAY=
 fi
 
-# Get pip through the official website to get the latest release
-GET_PIP_URL="https://bootstrap.pypa.io/get-pip.py"
+sudo apt-get install -y python3-pip
 
-# accomodate default Python on bionic:
-if [ "$(python --version)" == "Python 3.6.9" ]; then
-    GET_PIP_URL="https://bootstrap.pypa.io/pip/3.6/get-pip.py"
+# Install required python packages
+SCRIPT_DIR=$(dirname $(realpath ${BASH_SOURCE[0]}))
+if [ "${DISTRIBUTION_CODENAME}" = "noble" ]; then
+    python3 -m pip install --upgrade -r "$SCRIPT_DIR"/requirements.txt
+else
+    python3 -m pip install --user --upgrade -r "$SCRIPT_DIR"/requirements.txt
 fi
-
-curl "$GET_PIP_URL" -o get-pip.py
-python3 get-pip.py
-rm -f get-pip.py
-
-# Install sphinx
-python3 -m pip install --user --upgrade sphinx
-
-# lxml for parameter parsing:
-python3 -m pip install --user --upgrade lxml
-
-# Install sphinx theme from ArduPilot repository
-python3 -m pip install --user --upgrade git+https://github.com/ArduPilot/sphinx_rtd_theme.git
-
-# and a youtube plugin:
-python3 -m pip install --user --upgrade git+https://github.com/sphinx-contrib/youtube.git
-
-# and a parser to use getting posts from Discourse (forum) and insert in FrontEnd
-python3 -m pip install --user --upgrade beautifulsoup4
-
-# Install flake8
-python3 -m pip install --user --upgrade flake8==3.7.9
 
 # Reset the value of DISPLAY
 if grep -qi -E '(Microsoft|WSL)' /proc/version; then

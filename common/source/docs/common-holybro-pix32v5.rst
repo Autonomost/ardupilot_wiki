@@ -14,10 +14,10 @@ Pix32 v5
 System Features
 ===============
 
-HolyBro Pix32 v5 is a new flight controller developed on the base of FMUv5
+HolyBro Pix32 v5 is a new autopilot developed on the base of FMUv5
 scheme, which can be regarded as a variant version of 'Pixhawk4'.
 
-The Pix32 v5 is comprised of a separate flight controller and carrier board which are
+The Pix32 v5 is comprised of a separate autopilot and carrier board which are
 connected by a 100pin connector. It is designed for those pilots who need a high power,
 flexible and customizable flight control system.
 
@@ -68,6 +68,8 @@ Specifications
 -  **Mechanical Data**
      - Dimensions: 45mm x 45mm x 13.5mm
      - Weight: 33.0g
+
+.. note:: DShot on the 8 IO co-processor outputs requires :ref:`BRD_IO_DSHOT<BRD_IO_DSHOT>` to be set to 1, followed by a reboot, which loads the DShot firmware onto the IO controller. Doing so disables PPM, iBus, SUMD, SRXL and ST24 input on the IO controller's RC input pin. SBUS and FPort on that pin, and DSM receivers on the DSM port, continue to work.
 
 UART Mapping
 ============
@@ -139,5 +141,5 @@ Where to Buy
 
 
 
-[copywiki destination="plane,copter,rover,blimp"]
+[copywiki destination="plane,copter,rover,blimp,sub"]
 

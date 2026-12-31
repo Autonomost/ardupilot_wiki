@@ -96,8 +96,8 @@ Example of specifics for ``Loiter`` and ``AltHold`` mode:
 
 - :ref:`AVOID_MARGIN <AVOID_MARGIN>` = 1.5: How many meters from the barrier the vehicle will attempt to stop or try to slide along it
 - :ref:`AVOID_BEHAVE <AVOID_BEHAVE>` = 1: Whether the vehicle should simply Stop (1) in front of the barrier or Slide (0) around it
-- :ref:`AVOID_DIST_MAX <AVOID_DIST_MAX>` = 1.5: How far from a barrier the vehicle starts leaning away from the barrier in AltHold
-- :ref:`AVOID_ANGLE_MAX <AVOID_DIST_MAX>` = 3000: How far the vehicle will try to lean away from the barrier
+- [site wiki="copter"]:ref:`AVOID_DIST_MAX <AVOID_DIST_MAX>`\ [/site][site wiki="rover"]:ref:`AVOID_DIST_MAX <copter:AVOID_DIST_MAX>`\ [/site] = 1.5: How far from a barrier the vehicle starts leaning away from the barrier in AltHold
+- [site wiki="copter"]:ref:`AVOID_ANG_MAX <AVOID_ANG_MAX>`\ [/site][site wiki="rover"]:ref:`AVOID_ANG_MAX <copter:AVOID_ANG_MAX>`\ [/site] = 30: How far the vehicle will try to lean away from the barrier in 
 
 **Optional**: You can assign an RC switch to enable Avoidance instead of always on by default. Example of setting RC7 to switch Avoidance on in Mission Planner:
 
@@ -138,7 +138,7 @@ For your first flight:
 
 - Only push the vehicle gently and observe the reactions.
 
-- Expected behavior: The vehicle should stop/slide (set by ``AVOID_BEHAVE``) at a certain distance away from the obstacle (set by ``AVOID_MARGIN/AVOID_DIST_MAX`` depending on the flight mode).
+- Expected behavior: The vehicle should stop/slide (set by :ref:`AVOID_BEHAVE<AVOID_BEHAVE>`) at a certain distance away from the obstacle (set by ``AVOID_MARGIN/AVOID_DIST_MAX`` depending on the flight mode).
 
 
 If everything works as expected, the next step is to test out the safety margins for your specific sensor/vehicle/environment:
@@ -180,7 +180,7 @@ In a nutshell, the script will convert the depth image provided by the Realsense
     :target: ../_images/example-depth-camera-filtered-image.png
     :width: 500px
 
-- Next, from the input/processed depth image, the distances need to be on the same **horizontal** line (depicted in the right image) since the message contains no field to distinguish different pitch angles. We devide the horizontal field of view of the camera into 72 evenly spaced rays. Along each ray, we select the pixel corresponding to the end of the ray and pick out the depth value.
+- Next, from the input/processed depth image, the distances need to be on the same **horizontal** line (depicted in the right image) since the message contains no field to distinguish different pitch angles. We divide the horizontal field of view of the camera into 72 evenly spaced rays. Along each ray, we select the pixel corresponding to the end of the ray and pick out the depth value.
 
 - Subsequently, the obstacle line will be kept "fixed" when the vehicle pitches up and down by compensating for the current pitch of the vehicle which is provided by the `ATTITUDE <https://mavlink.io/en/messages/common.html#ATTITUDE>`__  MAVLink message.
 
@@ -227,12 +227,12 @@ Install pip for Python3 `(pip3) <https://linuxize.com/post/how-to-install-pip-on
 .. code-block:: bash
 
     sudo apt-get install python3-pip
-    pip3 install pyrealsense2
-    pip3 install transformations
-    pip3 install dronekit
-    pip3 install apscheduler
-    pip3 install pyserial # For serial connection
-    pip3 install opencv-python
+    python3 -m pip install pyrealsense2
+    python3 -m pip install transformations
+    python3 -m pip install dronekit
+    python3 -m pip install apscheduler
+    python3 -m pip install pyserial # For serial connection
+    python3 -m pip install opencv-python
     sudo apt -y install python3-gst-1.0 gir1.2-gst-rtsp-server-1.0 gstreamer1.0-plugins-base gstreamer1.0-plugins-ugly libx264-dev
 
     # Only necessary if you installed the minimal version of Ubuntu

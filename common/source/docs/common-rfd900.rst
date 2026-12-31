@@ -1,5 +1,5 @@
 .. _common-rfd900:
-[copywiki destination="plane,copter,rover,blimp"]
+[copywiki destination="plane,copter,rover,blimp,sub"]
 ==================
 RFD900 Radio Modem
 ==================
@@ -9,11 +9,12 @@ designed for long range serial communication.  Ranges of `15km and much higher h
 
 .. warning::
 
-   Many common flight controllers have telemetry port current limits that prevent directly powering RFD900 radios at their full transmit power. You should power high power radios externally or limit their maximum transmit power to an acceptable level.All commonly used flight controllers should be able to handle transmit powers of 20dBm.  See the manual of your specific flight controller for the detailed power specifications of each telemetry port. To set the transmit (TX) power see :ref:`Configuring a Telemetry Radio using Mission Planner <common-configuring-a-telemetry-radio-using-mission-planner>`.
+   Many common autopilots have telemetry port current limits that prevent directly powering RFD900 radios at their full transmit power. You should power high power radios externally or limit their maximum transmit power to an acceptable level.All commonly used autopilots should be able to handle transmit powers of 20dBm.  See the manual of your specific autopilot for the detailed power specifications of each telemetry port. To set the transmit (TX) power see :ref:`Configuring a Telemetry Radio using Mission Planner <common-configuring-a-telemetry-radio-using-mission-planner>`.
 
 
 .. image:: ../../../images/RFD900_telemetry_radio.jpg
     :target: ../_images/RFD900_telemetry_radio.jpg
+    :width: 450px
 
 Overview
 ========
@@ -34,9 +35,8 @@ cables separately or by getting ready made telemetry set (as seen below).
 
 The radio and antennas as separate units are available:
 
--  `RFDesign Store, 900Mhz <http://store.rfdesign.com.au/rfd-900x-modem/>`__
--  `RFDesign Store, 868Mhz <http://store.rfdesign.com.au/rfd-868x-modem/>`__
--  `ProfiCNC Store <http://www.proficnc.com/52-online-sales>`_
+-  `RFDesign Store, 900Mhz <https://store.rfdesign.com.au/search.php?search_query=rfd900x+modem&x=0&y=0>`__
+-  `RFDesign Store, 868Mhz <https://store.rfdesign.com.au/search.php?search_query=rfd868x+modem&x=0&y=0>`__
 
 Ready made Sets
 ---------------
@@ -46,18 +46,22 @@ Bask Aerospace
 Bask Aerospace offer the AeroLink range of products that are built to work with all RFDesign modems.
 They offer two different variants that meet the needs of the ground and airside radios.
 
--  `AeroLink Base <https://baskaerospace.com.au/store/telemetry/aerolink-base/>`__
--  `AeroLink RFD Adapter Board <https://baskaerospace.com.au/store/telemetry/aerolink-rfd-adapter-board/>`__
+-  `AeroLink Base <https://baskaerospace.com.au/shop/telemetry/aerolink-base/>`__
+
+.. image:: ../../../images/bask-aero/AeroLinkBase.jpg
+    :target: ../_images/bask-aero/AeroLinkBase.jpg
+    :width: 450px
+
+-  `AeroLink RFD Adapter Board <https://baskaerospace.com.au/shop/telemetry/aerolink-rfd-adapter-board/>`__
+
+.. image:: ../../../images/bask-aero/AeroLinkRFDAdapter.jpg
+    :target: ../_images/bask-aero/AeroLinkRFDAdapter.jpg
+    :width: 450px
 
 The AeroLink RFD Adapter Board makes it easy to power your RFD modem from a separate 5V BEC as recommended above.
 
-ProfiCNC
-++++++++
-
-- `ProfiCNC Store <http://www.proficnc.com/52-online-sales>`_
-
-Key Features
-============
+RFD900 Key Features
+===================
 
 -  Long range >40km depending on antennas and GCS setup
 -  2 x RP-SMA RF connectors, diversity switched.
@@ -93,6 +97,7 @@ Interfaces
 
 .. image:: ../../../images/RFD900_Physical_pins.jpg
     :target: ../_images/RFD900_Physical_pins.jpg
+    :width: 450px
 
 Configuring using the Mission Planner
 =====================================

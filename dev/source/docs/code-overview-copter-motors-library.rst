@@ -64,7 +64,7 @@ All motors libraries must do two things:
 
   - Roll input of +1.0 should cause motor and servo outputs that provide maximum roll rotation to the right
   - Pitch input of +1.0 should result in maximum pitch back
-  - Yaw input of +1.0 should result in maximu yaw in the clockwise direction
+  - Yaw input of +1.0 should result in maximum yaw in the clockwise direction
   - Throttle input of +1.0 should result in maximum acceleration upwards (in the vehicle's body frame).  Throttle of zero should result in minimum acceleration upwards (or maximum acceleration downwards in the case of helicopters)
 
 2. Set the limit flags to avoid "I-term build-up" in the attitude and throttle controllers.  Although a vehicle will be flyable without setting these flags, they are important for protecting against overshoot in lean angle control and also for automatic landing detection.  The limits are held in the `AP_Motors_Class::limit <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_Motors/AP_Motors_Class.h#L118>`__ variable.
@@ -93,6 +93,8 @@ To add support for a new Multicopter Matrix frame type (i.e. a frame with downwa
   - set success = true at the bottom of the case to alert the AP_Motors initialisation code that the frame has been setup
 
 Detailed instructions are not yet available for adding more complex frame types (sorry!)
+
+Once the motor layout has been determined, the factor of each motor can be determined at the site `Motor mixing calculator <https://www.iforce2d.net/mixercalc>`__ used in the video.
 
 ..  youtube:: c6aCwSHr_is
     :width: 100%

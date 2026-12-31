@@ -29,6 +29,8 @@ This family consists of:
 
 the above images and some content courtesy of `mateksys.com <http://www.mateksys.com/>`__
 
+.. note: some members of this family have SD cards, some only flash for log storage. On SD equipped boards, be sure to set :ref:`LOG_BACKEND_TYPE<LOG_BACKEND_TYPE>` = 1.
+
 Specifications
 ==============
 
@@ -113,7 +115,7 @@ Then select an RC channel for control (Chx) and set its ``RCx_OPTION`` to the ap
 
 For example, use Channel 10 to control the camera switch using Relay 2:
 
-- :ref:`RELAY_PIN2<RELAY_PIN2>` = "82"
+- [site wiki="plane,copter,rover,sub"]:ref:`RELAY2_PIN<RELAY2_PIN>`\ [/site][site wiki="blimp"]:ref:`RELAY2_PIN<copter:RELAY2_PIN>`\ [/site] = "82"
 - :ref:`RC10_OPTION<RC10_OPTION>` = "34" (Relay2 Control)
 
 .. note:: setting Relay on/high assigned for Vsw will turn off that supply. Likewise, setting on/high for the Relay assigned for camera, will switch from Camera 1 to Camera 2.
@@ -174,15 +176,15 @@ Enable Battery monitor with these parameter settings :
 
 Then reboot.
 
-:ref:`BATT_VOLT_PIN<BATT_VOLT_PIN>` 14
+:ref:`BATT_VOLT_PIN<BATT_VOLT_PIN__AP_BattMonitor_Analog>` 14
 
-:ref:`BATT_CURR_PIN<BATT_CURR_PIN>` 15
+:ref:`BATT_CURR_PIN<BATT_CURR_PIN__AP_BattMonitor_Analog>` 15
 
-:ref:`BATT_VOLT_MULT<BATT_VOLT_MULT>` 21.0
+:ref:`BATT_VOLT_MULT<BATT_VOLT_MULT__AP_BattMonitor_Analog>` 21.0
 
-:ref:`BATT_AMP_PERVLT<BATT_AMP_PERVLT>` 66.7
+:ref:`BATT_AMP_PERVLT<BATT_AMP_PERVLT__AP_BattMonitor_Analog>` 66.7
 
-.. note:: The -WMN uses a different current sensor and the default value for :ref:`BATT_AMP_PERVLT<BATT_AMP_PERVLT>` should be changed to 40.
+.. note:: The -WMN uses a different current sensor and the default value for :ref:`BATT_AMP_PERVLT<BATT_AMP_PERVLT__AP_BattMonitor_Analog>` should be changed to 40.
 
 .. note:: this autopilot uses a high precision current sensor which is sensitive to ESC switching noise. Be sure to use the bypass capacitor provided. In some cases, the ESCs themselves will need additional 200-330uF low ESR capacitors on their power inputs, if they do not incorporate them already. See `Matek FAQs <http://www.mateksys.com/?p=5712#tab-id-12>`__ for more information.
 
@@ -191,4 +193,4 @@ Firmware
 
 Firmware for these boards can be found `here <https://firmware.ardupilot.org>`_ in  sub-folders labeled
 "MatekF405-TE".
-[copywiki destination="plane,copter,rover,blimp"]
+[copywiki destination="plane,copter,rover,blimp,sub"]

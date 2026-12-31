@@ -113,16 +113,6 @@ Clone the `Robot Pose Publisher <http://wiki.ros.org/robot_pose_publisher>`__ pa
     cd $HOME/catkin_ws/src
     git clone https://github.com/GT-RAIL/robot_pose_publisher.git
 
-Modify the robot_pose_publisher.cpp file
-
-::
-
-    cd $HOME/catkin_ws/src/robot_pose_publisher/src
-    gedit robot_pose_publisher.cpp
-
-    # modify line 40 to look like below ("false" has been changed to "true")
-    nh_priv.param<bool>("is_stamped", is_stamped, true);
-
 Create the cartographer_ros launch file using your favourite editor (like "gedit")
 
 ::
@@ -134,7 +124,6 @@ Copy-paste the contents below into the file
 
 ::
 
-    <?xml version="1.0"?>
        <launch>
           <param name="/use_sim_time" value="false" />
           <node name="cartographer_node"
@@ -142,8 +131,8 @@ Copy-paste the contents below into the file
                 type="cartographer_node"
                 args="-configuration_directory $(find cartographer_ros)/configuration_files -configuration_basename cartographer.lua"
                 output="screen">
-                <remap from="odom" to "/mavros/local_position/odom" />
-                <remap from="imu" to "/mavros/imu/data" />
+                <remap from="odom" to="/mavros/local_position/odom" />
+                <remap from="imu" to="/mavros/imu/data" />
           </node>
           <node name="cartographer_occupancy_grid_node"
                 pkg="cartographer_ros"
@@ -152,7 +141,10 @@ Copy-paste the contents below into the file
                 pkg="robot_pose_publisher"
                 type="robot_pose_publisher"
                 respawn="false"
-                output="screen" />
+                output="screen" >
+                <param name="is_stamped" type="bool" value="true"/>
+                <remap from="robot_pose" to="/mavros/vision_pose/pose" />
+          </node>
           <node pkg="tf" type="static_transform_publisher" name="base_to_laser_broadcaster" args="0 0 0 0 0 0 base_link laser 100" />
        </launch>
 
@@ -222,20 +214,10 @@ Copy-paste the contents below into the file
     POSE_GRAPH.optimize_every_n_nodes = 30
 
     return options
+    
+.. note::
 
-Modify mavros's node.launch file with your favourite editor (like gedit shown below)
-
-::
-
-    roscd mavros
-    cd launch
-    sudo gedit node.launch
-
-After <rosparam command="load" file="$(arg config_yaml)" /> add a line like below.   This causes the `mavros vision_pose_estimate plugin <https://github.com/mavlink/mavros/blob/master/mavros_extras/src/plugins/vision_pose_estimate.cpp>`__ (which uses the "/mavros/vision_pose/pose" topic) to pull data from the "/robot_pose" topic output by cartographer
-
-::
-
-    <remap from="/mavros/vision_pose/pose" to="/robot_pose" />
+    Instead of manually modifying the above packages, clone `this <https://github.com/ArduPilot/ardupilot_ros>`__ repository and install the dependencies.
 
 
 Build the Packages
@@ -297,10 +279,9 @@ Connect to the flight controller with a ground station (i.e. Mission Planner) an
 -  :ref:`EK3_SRC1_VELXY <copter:EK3_SRC1_VELXY>` = 6 to set velocity horizontal source to ExternalNAV
 -  :ref:`EK3_SRC1_VELZ <copter:EK3_SRC1_VELZ>` = 6 to set vertical velocity source to ExternalNAV
 -  :ref:`EK3_SRC1_YAW <copter:EK3_SRC1_YAW>` = 6 to set yaw source to ExternalNAV
--  :ref:`GPS_TYPE <copter:GPS_TYPE>` = 0 to disable the GPS
+-  :ref:`GPS1_TYPE <GPS1_TYPE>` = 0 to disable the GPS
 -  :ref:`VISO_TYPE <copter:VISO_TYPE>` = 1 to enable visual odometry
--  :ref:`ARMING_CHECK <copter:ARMING_CHECK>` = 388598 (optional, to disable GPS checks)
-
+-  :ref:`ARMING_SKIPCHK <copter:ARMING_SKIPCHK>` = 8 (optional, to disable GPS checks)
 
 After changing any of the values above, reboot the flight controller.
 

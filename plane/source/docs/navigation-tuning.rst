@@ -25,7 +25,7 @@ Steps to tuning the L1 controller
 -  Make sure you have already tuned the roll and pitch controller,
    correctly trimmed your plane, and have ensured the plane does not
    gain or lose altitude in turns
--  Make sure you have setup :ref:`LIM_ROLL_CD<LIM_ROLL_CD>` to an appropriate value for
+-  Make sure you have setup :ref:`ROLL_LIMIT_DEG<ROLL_LIMIT_DEG>` to an appropriate value for
    the bank angle you are comfortable with your plane flying without
    stalling. For slow flying electric gliders a value of around 5000 (50
    degrees) is a good start. For fast flying aerobatic planes you may
@@ -34,7 +34,7 @@ Steps to tuning the L1 controller
    repeats the mission continuously. Ensure that the size of the mission
    is small enough that you will have a good view of the aircraft at all
    times
--  Set :ref:`NAVL1_PERIOD<NAVL1_PERIOD>` to the default value of 20, and :ref:`NAVL1_DAMPING<NAVL1_DAMPING>` to
+-  Set :ref:`NAVL1_PERIOD<NAVL1_PERIOD>` to the default value of 17, and :ref:`NAVL1_DAMPING<NAVL1_DAMPING>` to
    the default value of 0.75. Set :ref:`WP_RADIUS<WP_RADIUS>` to the distance your plane
    would fly in 2 seconds at cruise speed.
 -  Takeoff and put the plane in AUTO using your transmitter switch
@@ -59,6 +59,17 @@ turn before the waypoint so that it lines up with the next leg of the
 mission then set :ref:`WP_RADIUS<WP_RADIUS>` to a larger number. A good starting value is
 to set it equal to the turn radius your aircraft can easily achieve.
 This will normally be the same as your loiter radius :ref:`WP_LOITER_RAD<WP_LOITER_RAD>`.
+
+:ref:`WP_RADIUS<WP_RADIUS>` applies to mission waypoints whose param2
+(acceptance radius) and param3 (leg extension) are both zero. A waypoint with either of them
+set completes somewhere else: see
+:ref:`MAV_CMD_NAV_WAYPOINT<mav_cmd_nav_waypoint>`.
+
+Plane scales :ref:`WP_RADIUS<WP_RADIUS>` by the square of the ratio of true
+to equivalent airspeed (EAS2TAS), so above sea level the turn starts a
+little further from the waypoint than :ref:`WP_RADIUS<WP_RADIUS>`, about
+6% further at 600 meters. The turn starts closer for turns of less than
+90 degrees, and never further out than the L1 distance.
 
 L1 Controller Background & Description
 ======================================
@@ -102,7 +113,7 @@ following changes:
 -  The distance from the next waypoint to start the turn onto the next
    track segment was modified to use the L1 length dynamically
    calculated by the algorithm, but constrained to be no greater than
-   :ref:`WP_RADIUS<WP_RADIUS>`. This enabled the user to select whether they would rather
+   :ref:`WP_RADIUS<WP_RADIUS>` scaled by the square of EAS2TAS. This enabled the user to select whether they would rather
    fly through the waypoint and then turn, or turn early and smoothly
    intercept the next track.
 

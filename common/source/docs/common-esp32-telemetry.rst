@@ -1,235 +1,187 @@
 .. _common-esp32-telemetry:
-[copywiki destination="plane,copter,rover,blimp"]
-======================
-ESP32 WiFi telemetry
-======================
-
-The ESP32 are readily available Wi-Fi modules with full TCP/IP stack and
-microcontroller capability. They offer dedicated UART, SPI and I2C
-interfaces. They can be used with any ArduPilot autopilot controller.
-
+[copywiki destination="plane,copter,rover,blimp,sub"]
+=====================
 DroneBridge for ESP32
----------------------
-
-| **DroneBridge for ESP32 offers a transparent and bi-directional serial
-  to WiFi bridge.**
-| Using WiFi protocol does not offer the same range as the other
-  DroneBridge implementations. Typical WiFi range is ~50m-200m depending
-  on the antennas. High gain directional antennas would offer even more
-  range.
-
-.. image:: https://raw.githubusercontent.com/DroneBridge/ESP32/master/wiki/db_ESP32_setup.png
-   :alt: DroneBridge for ESP32 connection concept
-
-Recommended Hardware
---------------------
-
-Almost every ESP32 development board is capable to run DroneBridge for
-ESP32. Boards and modules with an external antenna connector are
-recommended, since those will offer more range.
-
-.. warning:: Most modules support 3.3V input (only), while some autopilots serial ports provide only 5V . You will need to check compatibility and step down the voltage if needed. It is not generally recommended to use the autopilot's 3.3V supply unless you are certain it can provide enough current for the ESP32 board you are using.
-
-Some examples for modules and DevKits that accept 3.3V supply:
-
--  AZDelivery DevKit C
--  `TinyPICO - ESP32 Development Board - V2 <https://www.adafruit.com/product/4335>`_
--  `Adafruit HUZZAH32 – ESP32 Feather Board <https://www.adafruit.com/product/3405>`_
--  `Adafruit AirLift – ESP32 WiFi Co-Processor Breakout Board <https://www.adafruit.com/product/4201>`_ (requires FTDI adapter for flashing firmware)
--  `Adafruit HUZZAH32 <https://www.adafruit.com/product/4172>`_ (requires FTDI adapter for flashing firmware)
--  ESP32-WROOM-32UE (module only - requires custom PCB)
--  ESP32-WROOM-32E  (module only - requires custom PCB)
-
-.. note::
-  NodeMCU style DevKit Boards with an IPEX port for an external antenna
-  often also offer an onboard antenna that is activated by default. You
-  may need to re-solder a resistor to activate the external antenna port.
-
-Downloading and Flashing the Firmware
--------------------------------------
-
-`Download the firmware from the GitHub repository`_ and `follow the
-flashing instructions there`_. They are always up to date.
-
-.. note::
-
-  `Follow the flashing instructions inside the GitHub Repository.`_ The
-  exact parameters may differ from release to release of DroneBridge for
-  ESP32.
-
-For convenience reasons some short instructions are given here:
-
--  `Download the pre-compiled firmware binaries`_
--  Connect your DEVKit to your computer via USB/Serial bridge (most
-   DevKits already offer a USB port for flashing and debugging)
--  Erase the flash and flash the DroneBridge for ESP32 firmware onto
-   your ESP32
-
-   -  Using `Espressif Flash Download Tool`_ (Windows only)
-   -  Using esp-idf/esptool (all platforms)
-
--  Power Cycle the ESP32
--  Connect to the "DroneBridge for ESP32" WiFi network and configure
-   the firmware for your application
-
-Configuring DroneBridge for ESP32
----------------------------------
-
-You can change the default configuration via the Webinterface.
-Connect to the ESP32 via WiFi and enter ``dronebridge.local``, ``http://dronebridge.local`` or ``192.168.2.1`` in the address
-bar of your browser.
-
-Default Configuration
-~~~~~~~~~~~~~~~~~~~~~
-
--  SSID: ``DroneBridge for ESP32``
--  Password: ``dronebridge``
--  Transparent/MAVLink
--  UART baud rate ``115200``
--  UART TX pin ``17``
--  UART RX pin ``16``
--  Gateway IP: ``192.168.2.1``
-
-Custom Settings & Webinterface
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-| You can change the default configuration via the Webinterface.
-| Connect to the ESP32 via WiFi and enter ``dronebridge.local``,
-  ``http://dronebridge.local`` or ``192.168.2.1`` in the address bar of
-  your browser.
-
-.. image:: https://raw.githubusercontent.com/DroneBridge/ESP32/master/wiki/dbesp32_webinterface.png
-   :alt: DroneBridge for ESP32 Webinterface
-
-.. note::
-
-  Some settings require you to reboot the ESP32 to take effect.
-
-Wiring
-======
-
-Wiring is very simple and mostly the same for all devices connected to
-any serial port (eg TELEM1 or TELEM2) of the autopilot. This guide does not go into
-detail here, but provides an outline for wiring below.
-
--  Connect UART of ESP32 to a UART of your flight controller (e.g. TELEM
-   1 or TELEM 2 port). Make sure the voltage levels match! Most ESP32
-   DevKits can only take 3.3V!
-
-   -  TX to RX
-   -  RX to TX
-   -  GND to GND
-   -  Stable 3.3V or 5V power supply to the ESP32 (depending on the
-      available inputs of your DevKit and capabilities of the autopilot)
-
--  Set the flight controller port to MAVLINK 1 or 2 protocol.
-
-Some manufacturers of ESP32 DevKits have wrong labels for the
-pins on their products. Make sure that the PINs on your board are
-labeled correctly if you encounter issues.
-
-Make sure to always follow the instructions of the ESP32 board manufacturer when it comes to wiring. Especially the power supply.
-
-.. image:: https://raw.githubusercontent.com/DroneBridge/ESP32/master/wiki/Pixhawk_wiring.png
-   :alt: Example wiring of flight controller to ESP32
-
-
-ArduPilot configuration
-=======================
-
-Configure the UART of the flight controller that is wired to the ESP32. The default configuration of DroneBridge is:
-
--  Protocol: MAVLink (v1 or v2)
--  Baudrate: 115200 baud
-
-If connected to Serial2 these parameters should be set on the autopilot (if using another serial port, replace the "2" in the parameter name with the serial port's number):
-
-- :ref:`SERIAL2_PROTOCOL <SERIAL2_PROTOCOL>` = 2 (MAVLink2) or 1 (MAVLink1)
-- :ref:`SERIAL2_BAUD <SERIAL2_BAUD>` = 115 (115200 baud)
-
-If you have problems connecting, it may help to set :ref:`BRD_SER2_RTSCTS <BRD_SER2_RTSCTS>` = 0 to disable flow control although this is not normally necessary
-
-
-Connecting to the GCS
 =====================
 
-The following connection options are available:
+**DroneBridge for ESP32** allows an ESP32 to be used as a bi-directional telemetry radio using Wifi or Bluetooth LE at ranges up to 1km.
+
+.. image:: ../../../images/dronebridge-title-image1.png
+    :target: ../_images/dronebridge-title-image1.png
+    :alt: DroneBridge for ESP32 and WiFi connections
+
+DroneBridge for ESP32 supports standard WiFi connections to an access point but can also operate as a standalone access point.
+
+.. image:: ../../../images/dronebridge-title-image2.png
+    :target: ../_images/dronebridge-title-image2.png
+    :alt: DroneBridge for ESP32 using ESP-NOW for drone swarms
+
+Three operating modes are available:
+
+- Standard Wifi has a range of 150m+
+- ESP-NOW mode offers a connectionless and encrypted alternative to traditional WiFi. While the data rate is reduced to ~250 kbit/s the range is increased up to 1 km. This mode has no limit on how many clients are connected on the autopilot side. Only channel capacity and processing capacity limit the number of clients. This mode requires ESP32 devices on the GCS side as well as on the autopilot side.
+- `Drone Light Show Edition <https://dronebridge.gitbook.io/docs/dronebridge-for-esp32-drone-light-show-edition/overview-drone-light-show-edition>`__ is a specialised build optimised for Skybrush drone shows
+
+More information available on the official `DroneBridge <https://drone-bridge.com>`__ website.
+
+Features
+========
+
+-  Bidirectional: serial-to-WiFi, serial-to-WiFi Long-Range (LR), serial-to-ESP-NOW link
+-  150m+ range using standard WiFi depending on the access point
+-  Up to 1km of range using ESP-NOW or Wi-Fi LR Mode
+-  Fully encrypted in WiFi & ESP-NOW (AES-GCM 256 bit)
+-  High data rates (250kbit ESP-NOW & 11Mbit WiFi mode)
+-  Bluetooth LE connections for short range configuration of your UAV
+-  Support for MAVLink, MSP & LTM telemetry
+-  Support for any payload using transparent option
+-  Supported by QGroundControl, Mission Planner, mwptools, impload etc.
+-  Easy to set up: Power connection + UART connection to flight controller
+-  Fully configurable through an easy-to-use web interface
+-  Parsing modes for reduced packet loss
+-  Ideal for central drone swarm control
+-  Reliable, Low latency, Affordable
+-  Weight: <8g
+
+Where to Buy
+============
+
+- Official DroneBridge ESP32 hardware is available directly from `DroneBridge <https://drone-bridge.com/shop/>`__
+- (Optionally) `2.4GHz Rod Antenna <https://www.seeedstudio.com/2-4GHz-2-81dBi-Antenna-for-XIAO-ESP32C3-p-5475.html>`__ (ESP32-C3 or ESP32-C6)
+- (Optionally) `2.4GHz FPC Antenna A-01 <https://www.seeedstudio.com/FPC-Antenna-A-01-for-XIAO-ESP32C3-C5-p-6439.html>`__ (ESP32-C3 only)
+
+While not recommended, `unofficial hardware can also be used <https://dronebridge.gitbook.io/docs/dronebridge-for-esp32/hardware-and-wiring#other-boards>`__.
+
+Flash the DroneBridge Firmware
+==============================
+
+.. image:: ../../../images/dronebridge-flash-firmware.png
+    :target: ../_images/dronebridge-flash-firmware.png
+    :width: 450px
+
+To flash the latest firmware to the ESP32:
+
+- Connect your PC to the ESP32's USB port
+- Open a web browser and connect to the `online flashing tool at drone-bridge.com/flasher <https://drone-bridge.com/flasher/>`__
+- Press the "Connect to ESP32" button
+- From the "Select DroneBridge for ESP32 Version" drop-down:
+
+  - For Wifi, Bluetooth LE or ESP-NOW, select the latest "Stable" version
+  - For Drone Light Show Edition, select the latest "Drone Light Show Edition" version
+
+- From the "Select Firmware flavor" drop-down:
+
+  - If using official hardware:
+
+    - For the vehicle telemetry unit, select, "ESP32-xx Official HW"
+    - For the ground station telemetry unit, select, "ESP32-xx Official HW (USBSerial)"
+
+  - If using unofficial hardware:
+
+    - For the vehicle telemetry unit, select, "ESP32-xx"
+    - For the ground station telemetry unit, select, "ESP32-xx (USBSerial)"
+
+- Push the "Flash Firmware to ESP32!" button
+
+For more details see the `DroneBridge Docs Installation Guide <https://dronebridge.gitbook.io/docs/dronebridge-for-esp32/installation>`__.
+
+Configuring DroneBridge for ESP32
+=================================
+
+After powering on the ESP32, connect your PC's wifi to the WifiAP, "DroneBridge for ESP32" with password "dronebridge".  If "ESP-NOW" is installed, it may be necessary to short-press the "RSettings" button to make the WifiAP appear.
+
+Open a web browser and connect to one of the following URLs:
+
+- `http://dronebridge.local <http://dronebridge.local>`__
+- `192.168.2.1 <http://192.168.2.1>`__
+
+.. image:: ../../../images/dronebridge-configuration.png
+    :target: ../_images/dronebridge-configuration.png
+    :width: 450px
+
+For outdoor use ESP-NOW is recommended:
+
+- Set "ESP32 Mode" to "ESP-NOW LR Mode GND" for the ground station unit
+- Set "ESP32 Mode" to "ESP-NOW LR Mode AIR" for the vehicle unit
+
+To avoid interference with other DroneBridge users, the Channel and Password fields may be changed to unique values but they must be the same on both the Ground and Air units
+
+If an external antenna is used move the "Use external Antenna" slider to the right
+
+For the AIR unit, if the autopilot's serial port does NOT support flow control (aka RTS/CTS) the "UART RTS GPIO" and "UART_CTS GPIO" fields should be set to 0
+
+"UART serial protocol" should be left at "MAVLink" and "UART baud" should be left at "115200"
+
+Press "Save Settings & Reboot"
+
+Once configured to use ESP-NOW, the WifiAP will not appear after startup unless the "RSettings" button is short pressed.  Alternatively long-press the "RSettings" button to reset all settings back to the defaults.
+
+Once the Air and Ground units are communicating, most settings can be modified using a ground station (e.g. Mission Planner or QGC).
+If using Mission Planner, from the top-right drop-down select one of the two "TELEMETRY RADIO" entries.  The numbers shown are the system IDs of the radios which match the vehicle (normally 1) or GCS (normally 250 ~ 255) they are connected to.
+`Parameter descriptions are here <https://dronebridge.gitbook.io/docs/dronebridge-for-esp32/configuration#configuration-parameters>`__.
+
+.. image:: ../../../images/dronebridge-configuration-from-mp.png
+    :target: ../_images/dronebridge-configuration-from-mp.png
+    :width: 450px
+
+For more details see `DroneBridge Docs Configuration Guide <https://dronebridge.gitbook.io/docs/dronebridge-for-esp32/configuration>`__.
+
+Connecting to the Autopilot
+===========================
+
+If using the official hardware, use a JST-GH 6-pin cable to connect the ESP32 to one of the autopilot's serial ports (e.g.. TELEM1 or TELEM2)
+
+.. image:: ../../../images/dronebridge-autopilot.jpg
+    :target: ../_images/dronebridge-autopilot.jpg
+    :width: 450px
+
+For unofficial hardware see the `DroneBridge Docs Hardware & Wiring Guide <https://dronebridge.gitbook.io/docs/dronebridge-for-esp32/hardware-and-wiring#seeed-studio-xiao-esp32c3-and-esp32c6>`__
+
+Set the autopilot's serial protocol and baud rate to match the DroneBridge settings.  If connected to Serial2 (aka Telem2) these parameters should be:
+
+- :ref:`SERIAL2_PROTOCOL <SERIAL2_PROTOCOL>` = 2 (MAVLink2)
+- :ref:`SERIAL2_BAUD <SERIAL2_BAUD>` = 115 (115200 baud)
+- (Optionally) :ref:`BRD_SER2_RTSCTS <BRD_SER2_RTSCTS>` = 0 to disable flow control
+
+Connection to the GCS
+=====================
+
+To connect using a USB cable:
+
+- Connect the ESP32 to the PC using a USB cable
+- Start the GCS (e.g. Mission Planner, QGC) and connect to the COM port
+
+For use with Mission Planner it may be necessary to check the Config, Planner, "Disable RTS reset on ESP32 SerialUSB" checkbox as shown below
+
+.. image:: ../../../images/esp32-dronebridge-mp-option.png
+    :target: ../_images/esp32-dronebridge-mp-option.png
+    :width: 450px
+
+Alternatively if the vehicle unit is configured to use Wifi, connect the PC to the WifiAP and enter the password (e.g. "dronebridge")
+
+QGroundControl or Mission Planner should auto-detect the connection and no further action should be required but if necessary connect manually using UDP or TCP:
 
 -  UDP unicast on port ``14550`` to all connected devices.
 -  TCP on port ``5760``
 
-DroneBridge for ESP32 will automatically forward all data to all
-connected WiFi devices via UDP to port 14550. QGroundControl or Mission Planner should
-auto-detect the connection and no further actions should be necessary.
+Multiple Vehicle / Multiple GCS Support
+=======================================
 
+If multiple vehicles are each equipped with an air unit (e.g. ESP-NOW LR Mode AIR) and/or multiple GCSs are each equipped with a ground unit (e.g. ESP-NOW LR Mode GND) all GCSs will receive telemetry from all vehicles allowing the user to monitor and control all vehicles.
+Note that this type of setup requires each vehicle and GCS to have a unique mavlink system id.  See [site wiki="plane,copter,rover,sub"]:ref:`Multi-Vehicle Flying <common-multi-vehicle-flying>`\ [/site][site wiki="blimp"]:ref:`Multi-Vehicle Flying <copter:common-multi-vehicle-flying>`\ [/site] for more details.
 
-Toubleshooting
-==============
+By default, Air units do not receive telemetry from other air units (nor do ground units receive telemetry from other ground units) meaning that vehicles do not "see" each other. This means that one vehicle following another using :ref:`Follow mode <copter:follow-mode>` will not work.  To enable vehicles to receive telemetry from other vehicles:
 
--  Always erase the flash of the ESP32 before flashing a new
-   release/firmware
--  Check if the pins on your ESP board are labeled correctly.
--  Enter the IP address in your browsers address bar
-   ``http://192.168.2.1``. No https supported! You may need to
-   disconnect from the cellular network when using a phone to be able to
-   access the webinterface.
--  If your network is operating in the same IP range as DB for ESP32 you
-   need to change the Gateway IP address in the Webinterface to
-   something like ``192.168.5.1``.
+- Ensure the units are running DroneBridge 2.4.1 (or higher)
+- Connect to each AirUnit's configuration web page (see above) and enable "Forward MAVLink from other AIR units"
+- Alternatively connect to each AirUnit with a GCS, open the full parameter list and set the "ESPNOW_AIR2AIR" parameter to "1"
 
-API
-===
+Check vehicles can see other vehicles by momentarily connecting the GCS directly to each autopilot's USB port and ensure other vehicles appear on the map.
 
-DroneBridge for ESP32 offers a REST:API that allows you to read and
-write configuration options. You are not limited to the options
-presented by the Webinterface (e.g. baud rates). You can use the API to
-set custom baud rates or to integrate the system into your own setup.
+APIs,Troubleshooting & Support
+==============================
 
-**To request the settings**
+`For more detailed information please visit the official Wiki!`_
 
-::
-
-   http://dronebridge.local/api/settings/request
-
-**To request stats**
-
-::
-
-   http://dronebridge.local/api/system/stats
-
-**Trigger a reboot**
-
-::
-
-   http://dronebridge.local/api/system/reboot
-
-**Trigger a settings change:** Send a valid JSON
-
-.. code:: json
-
-   {
-     "wifi_ssid": "DroneBridge ESP32",
-     "wifi_pass": "dronebridge",
-     "ap_channel": 6,
-     "tx_pin": 17,
-     "rx_pin": 16,
-     "telem_proto": 4,
-     "baud": 115200,
-     "msp_ltm_port": 0,
-     "ltm_pp": 2,
-     "trans_pack_size": 64,
-     "ap_ip": "192.168.2.1"
-   }
-
-to
-
-::
-
-   http://dronebridge.local/api/settings/change
-
-
-.. _Download the firmware from the GitHub repository: https://github.com/DroneBridge/ESP32/releases
-.. _follow the flashing instructions there: https://github.com/DroneBridge/ESP32#installationflashing-using-precompiled-binaries
-.. _Follow the flashing instructions inside the GitHub Repository.: https://github.com/DroneBridge/ESP32#installationflashing-using-precompiled-binaries
-.. _Download the pre-compiled firmware binaries: https://github.com/DroneBridge/ESP32/releases
-.. _Espressif Flash Download Tool: https://www.espressif.com/en/support/download/other-tools
+.. _You can find all the latest information on the official boards on the website.: https://dronebridge.github.io/ESP32/
+.. _For more detailed information please visit the official Wiki!: https://dronebridge.gitbook.io/docs/dronebridge-for-esp32/untitled

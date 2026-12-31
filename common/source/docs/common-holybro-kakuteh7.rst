@@ -1,8 +1,8 @@
 .. _common-holybro-kakuteh7:
 
-=================
-Holybro Kakute H7
-=================
+====================
+Holybro Kakute H7 V1
+====================
 
 .. image:: ../../../images/holybro-kakuteh7-top.jpg
     :target: ../_images/holybro-kakuteh7-top.jpg
@@ -14,6 +14,11 @@ Holybro Kakute H7
 
 *above image and some content courtesy of* `Holybro <http://www.holybro.com>`__
 
+Where to Buy
+============
+
+- Available from many retailers including `Holybro <https://holybro.com/products/kakute-h7>`__
+
 Specifications
 ==============
 
@@ -23,7 +28,7 @@ Specifications
 
 -  **Sensors**
 
-   -  InvenSense ICM20689 IMU (accel and gyro only, no compass)
+   -  MPU6000, ICM42688, BMI270 or LSM6DSV IMU (accel and gyro only, no compass). LSM6DSV requires firmware 4.7.2 or later
    -  BMP280 barometer
 
 -  **Power**
@@ -69,20 +74,6 @@ The SERIAL7 port (UART7) is normally for ESC telemetry, and has an R7 pin on
 both of the ESC connectors.
 
 
-Servo Output Mapping
-====================
-
-The PWM outputs are marked M1-M8 in the above pinouts. The corresponding servo outputs are:
-
-    - M1 -> Servo Output 4
-    - M2 -> Servo Output 1
-    - M3 -> Servo Output 2
-    - M4 -> Servo Output 3
-    - M5 -> Servo Output 5
-    - M6 -> Servo Output 6
-    - M7 -> Servo Output 7
-    - M8 -> Servo Output 8
-
 RC Input
 ========
 
@@ -115,7 +106,7 @@ FrSky Telemetry is supported using the Tx pin of any UART including SERIAL6/UART
 OSD Support
 ===========
 
-The KakuteH7  supports OSD using :ref:`OSD_TYPE<OSD_TYPE>` 1 (MAX7456 driver).
+The KakuteH7  supports OSD using [site wiki="plane,copter,rover,sub"]:ref:`OSD_TYPE<OSD_TYPE>`\ [/site][site wiki="blimp"]:ref:`OSD_TYPE<copter:OSD_TYPE>`\ [/site] 1 (MAX7456 driver).
 
 PWM Output
 ==========
@@ -133,10 +124,15 @@ Channels within the same group need to use the same output rate, whether PWM or 
 any channel in a group uses DShot then all channels in the group need
 to use DShot.
 
+.. note:: for users migrating from BetaflightX quads, the first four outputs M1-M4 have been configured for use with existing motor wiring using these default parameters:
+
+- [site wiki="copter,rover,blimp"]:ref:`FRAME_CLASS<FRAME_CLASS>`\ [/site][site wiki="plane,sub"]:ref:`FRAME_CLASS<copter:FRAME_CLASS>`\ [/site] = 1 (Quad)
+- [site wiki="copter,rover"]:ref:`FRAME_TYPE<FRAME_TYPE>`\ [/site][site wiki="blimp"]:ref:`FRAME_TYPE<copter:FRAME_TYPE>`\ [/site][site wiki="plane,sub"]:ref:`FRAME_TYPE<copter:FRAME_TYPE>`\ [/site] = 12 (BetaFlightX) 
+
 LED Output
 ==========
 
-The LED output is configured by default to support :ref:`NeoPixel LED strings<common-serial-led-neopixel>`.
+The LED output is configured by default to support [site wiki="plane,copter,rover,sub"]:ref:`NeoPixel LED strings<common-serial-led-neopixel>`\ [/site][site wiki="blimp"]:ref:`NeoPixel LED strings<copter:common-serial-led-neopixel>`\ [/site].
 
 Battery Monitoring
 ==================
@@ -146,10 +142,10 @@ The board has a built-in voltage sensor via the B+ pin, but no internal current 
 The correct battery setting parameters are:
 
  - :ref:`BATT_MONITOR<BATT_MONITOR>` 4
- - :ref:`BATT_VOLT_PIN<BATT_VOLT_PIN>` 10
- - :ref:`BATT_CURR_PIN<BATT_CURR_PIN>` 11
- - :ref:`BATT_VOLT_MULT<BATT_VOLT_MULT>` 11
- - :ref:`BATT_AMP_PERVLT<BATT_AMP_PERVLT>` 59.5
+ - :ref:`BATT_VOLT_PIN<BATT_VOLT_PIN__AP_BattMonitor_Analog>` 10
+ - :ref:`BATT_CURR_PIN<BATT_CURR_PIN__AP_BattMonitor_Analog>` 11
+ - :ref:`BATT_VOLT_MULT<BATT_VOLT_MULT__AP_BattMonitor_Analog>` 11
+ - :ref:`BATT_AMP_PERVLT<BATT_AMP_PERVLT__AP_BattMonitor_Analog>` 59.5
 
 Compass
 =======
@@ -172,4 +168,4 @@ Once the initial firmware is loaded you can update the firmware using
 any ArduPilot ground station software. Later updates should be done with the
 \*.apj firmware files.
 
-[copywiki destination="plane,copter,rover,blimp"]
+[copywiki destination="plane,copter,rover,blimp,sub"]

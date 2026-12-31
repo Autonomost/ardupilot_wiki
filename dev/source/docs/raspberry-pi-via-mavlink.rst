@@ -24,7 +24,7 @@ functions can be found
 
 The RPi can be powered by connecting +5V source to the +5V pin  **or** from USB in.
 
-Addon boards such as the `Pi-Connect <https://www.rpanion.com/product/pi-connect-lite/>`__
+Addon boards such as the `Pi-Connect <https://www.rpanion.com/product/pi-connect-lite-v2/>`__
 can simplify the connection of the RPi by providing a power supply and telemetry port. 
 
 .. tip::
@@ -116,7 +116,7 @@ MAVProxy
 MAVProxy can be used to send commands to the flight controller from the Pi. 
 It can also be used to route telemetry to other network endpoints.
 
-This assumes you have a SSH connection to the Pi. If not, see see the 
+This assumes you have a SSH connection to the Pi. If not, see 
 the `RPi Documentation <https://www.raspberrypi.org/documentation/remote-access/ssh/>`__.
 
 See the :ref:`MAVProxy Documentation<mavproxy:mavproxy-downloadinstalllinux>` for install instructions
@@ -130,17 +130,11 @@ RPi type:
     python3 mavproxy.py --master=/dev/serial0 --baudrate 921600 --aircraft MyCopter
     
 
-Once MAVProxy has started you should be able to type in the following
-command to display the ``ARMING_CHECK`` parameters value
+Once MAVProxy has started you should be able to use the following command to arm (ensure propellers are removed!):
 
 ::
 
-    param show ARMING_CHECK
-    param set ARMING_CHECK 0
-    arm throttle
-
-.. figure:: ../images/RaspberryPi_ArmTestThroughPutty.png
-    :target: ../_images/RaspberryPi_ArmTestThroughPutty.png
+    arm throttle force
 
 .. note::
 
@@ -148,6 +142,17 @@ command to display the ``ARMING_CHECK`` parameters value
    this example otherwise doesn't run properly, make sure that you haven't
    accidentally assigned these files to another username, such as
    Root.
+
+To run MAVProxy as a telemetry router on the Pi, set it up to run as a service and use the --daemon and --non-interactive parameters. For example:
+
+::
+
+   mavproxy.py --daemon --non-interactive --default-modules='' --continue --master=/dev/serial0 --baudrate 1500000 --out=udp:pro:14550
+
+.. note::
+
+    If the Raspberry PI is heavily loaded, mavproxy.py might not provide a reliable connection for telemetry routing. This is more likely on older/slower
+    devices like the Raspberry PI Zero. If this happens, consider using mavlink-routerd. See this post on the ArduPilot forum for a detailed discussion: `MavLink Routing with Router software <https://discuss.ardupilot.org/t/mavlink-routing-with-a-router-software/82138#solution-1-3>`__.
 
 Mavlink-router
 --------------
@@ -176,6 +181,11 @@ to include:
     Address = 0.0.0.0
     Port = 14550
     PortLock = 0
+
+mavp2p
+------
+
+mavp2p is a flexible and efficient Mavlink proxy / bridge / router, implemented in the form of a command-line utility. Functioning like MAVProxy's router, mavp2p can replace MAVProxy in companion computers with limited resources. mavp2p has pre-built binaries for most common Raspberry PI architectures. `MAVp2p <https://github.com/aler9/mavp2p>`__.
 
 DroneKit
 --------

@@ -1,5 +1,5 @@
 .. _common-3dr-radio-advanced-configuration-and-technical-information:
-[copywiki destination="plane,copter,rover,blimp"]
+[copywiki destination="plane,copter,rover,blimp,sub"]
 ==================================
 SiK Radio — Advanced Configuration
 ==================================
@@ -225,10 +225,10 @@ that if a packet is lost you don't end up with half a MAVLink packet
 being seen by the receiver. That partial packet would appear as line
 noise on your ground stations console.
 
-If you set MAVLINK to 2, then in addition to doing MAVLink framing the
-radio will look for ``RC_OVERRIDE`` packets (used for joysticks) and
-ensure that those packets get sent as quickly as possible. This option
-is useful if you are using a tablet based joystick for control.
+Older SiK firmware also had a "low latency" setting (MAVLINK set to 2)
+that gave ``RC_OVERRIDE`` packets priority. Current SiK firmware no
+longer does this and treats a value of 2 the same as 1. To reduce latency,
+use ``MAX_WINDOW`` instead (see :ref:`common-3dr-radio-advanced-configuration-and-technical-information_low_latency_mode`).
 
 The radio firmware will try to fit multiple MAVLink packets into one
 radio packet where possible for maximum efficiency. The highest radio
@@ -240,10 +240,10 @@ transmission formats.
 MAVLink reporting
 =================
 
-If you have MAVLINK set to 1, then the radio firmware will also look for
+If you have MAVLINK set to 1 (or 2), then the radio firmware will also look for
 MAVLink HEARTBEAT messages coming from the serial connection. If it sees
 a HEARTBEAT message then it knows that the MAVLink protocol is in use,
-and it will start injecting MAVLink 'RADIO' status packets into the the
+and it will start injecting MAVLink 'RADIO' status packets into the
 serial stream.
 
 The RADIO packets contain information about the RSSI (Received Signal
@@ -269,48 +269,28 @@ gain of less than 10dBi you should be within the ISM rules.
 The radio cannot support arbitrary power levels. It can only support the
 power levels given in the following table
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table>
-   <tbody>
-   <tr>
-   <th>Power (dBm)</th>
-   <th>Power (milliWatts)</th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>1.3</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>1.6</td>
-   </tr>
-   <tr>
-   <td>5</td>
-   <td>3.2</td>
-   </tr>
-   <tr>
-   <td>8</td>
-   <td>6.3</td>
-   </tr>
-   <tr>
-   <td>11</td>
-   <td>12.5</td>
-   </tr>
-   <tr>
-   <td>14</td>
-   <td>25</td>
-   </tr>
-   <tr>
-   <td>17</td>
-   <td>50</td>
-   </tr>
-   <tr>
-   <td>20</td>
-   <td>100</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Power (dBm)
+     - Power (milliWatts)
+   * - 1
+     - 1.3
+   * - 2
+     - 1.6
+   * - 5
+     - 3.2
+   * - 8
+     - 6.3
+   * - 11
+     - 12.5
+   * - 14
+     - 25
+   * - 17
+     - 50
+   * - 20
+     - 100
 
 If you choose an unsupported power level the radio will choose the next
 highest power level from the above table.
@@ -322,11 +302,16 @@ your responsibility to ensure any use of it is compliant with local
 rules.
 
 For example, if your local rules allow for a maximum of 30dBm (1W) EIRP,
-then if you use a amplifier with a 12dB transmit gain, and an antenna
+then if you use an amplifier with a 12dB transmit gain, and an antenna
 with 3dBi gain, then you will need to set TXPOWER to at most 14.
 
+[site wiki="plane,copter,rover"]
 If you don't know how to calculate it, we've made a tutorial for you
 here: :ref:`Understanding dB, Watts and dBm <common-antenna-design_understanding_db_watts_and_dbm>`.
+[/site][site wiki="blimp"]
+If you don't know how to calculate it, we've made a tutorial for you
+here: :ref:`Understanding dB, Watts and dBm <copter:common-antenna-design_understanding_db_watts_and_dbm>`.
+[/site]
 
 Using the AT command set
 ========================
@@ -412,7 +397,8 @@ The meaning of the parameter is as follows:
 -  ``TXPOWER`` - this is the transmit power in dBm. The maximum is 20dBm
 -  ``ECC`` - this enables/disables the golay error correcting code
 -  ``MAVLINK`` - this controls MAVLink framing and reporting. 0=no
-   MAVLink framing, 1=frame mavlink, 2=low latency mavlink
+   MAVLink framing, 1=frame mavlink (2 is accepted, but current firmware
+   treats it the same as 1)
 -  ``MIN_FREQ`` - minimum frequency in kHz
 -  ``MAX_FREQ`` - maximum frequency in kHz
 -  ``NUM_CHANNELS`` - number of frequency hopping channels
@@ -443,27 +429,19 @@ Available frequency ranges
 The following table may be helpful matching your local radio regulations
 to the two radio models available
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table>
-   <tbody>
-   <tr>
-   <th>Radio</th>
-   <th>Minimum Frequency (MHz)</th>
-   <th>Maximum Frequency (MHz)</th>
-   </tr>
-   <tr>
-   <td>433</td>
-   <td>414.0</td>
-   <td>454.0</td>
-   </tr>
-   <tr>
-   <td>900</td>
-   <td>895.0</td>
-   <td>935.0</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Radio
+     - Minimum Frequency (MHz)
+     - Maximum Frequency (MHz)
+   * - 433
+     - 414.0
+     - 454.0
+   * - 900
+     - 895.0
+     - 935.0
 
 DUTY_CYCLE setting
 ==================
@@ -496,14 +474,9 @@ as otherwise the clock synchronisation will be poor.
 Low latency mode
 ================
 
-The radio can be configured to use 'low latency mode' to improve
-performance for things like tablet based joysticks etc... The two
-parameters you should set to enable this mode are as follows:
+The radio can be configured for lower latency to improve
+performance for things like tablet based joysticks etc... To do this:
 
--  Set ``MAVLINK`` to 2. This turns on special checking for the
-   ``RC_OVERRIDE`` packets used in joystick control, to allow those
-   packets to always be sent first. If you are using MAVLink (you
-   probably are) there are no downsides for choosing this setting.
 -  Change ``MAX_WINDOW`` from the default of 131 to 33. This will ensure
    that the GCS can send a packet to the vehicle at least once every 33
    msecs. It is worth noting that this will lower the available

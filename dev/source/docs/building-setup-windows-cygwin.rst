@@ -129,7 +129,7 @@ Set up directories/paths and extra packages in Cygwin
 
     ln -s /usr/bin/python3.7 /usr/bin/python
     ln -s /usr/bin/pip3.7 /usr/bin/pip
-    pip install empy pyserial pymavlink
+    pip install pyserial pymavlink empy<4.0
 
 Download ArduPilot Source
 =========================
@@ -137,15 +137,6 @@ Download ArduPilot Source
 .. include:: git-clone.rst
     :start-after: inclusion-marker-do-not-remove
     :end-before: Cloning with the GitHub GUI (Windows or MAC)
-
-
-.. note:: in case some firewalls do not allow ssh access which can cause the above submodule updates to fail, in this instance you can tell git to unilaterally use https through the following command:
-
-    ::
-
-         git config --global url."https://" 
-
-    to use https protocols instead of the default git:// prefix.
 
 
 Build with Waf
@@ -176,4 +167,4 @@ You can build 32-bit binaries to be run outside of Cygwin with a small set of co
 
 ::
 
-      ./waf configure --board=sitl --toolchain i686-pc-cygwin
+      ./waf configure --board=sitl --toolchain x86_64-pc-cygwin

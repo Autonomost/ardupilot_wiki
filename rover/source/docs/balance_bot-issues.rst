@@ -20,7 +20,7 @@ This is bad:
 .. youtube:: 4Lkcze44W3E
     :width: 100%
 
-The only fix is to change motors. Make sure the backlash is as less as possible.
+The only fix is to change motors. Make sure the backlash is as low as possible.
 
 **2) Weight Distribution** : 
 If the center of gravity is near the wheels, the vehicle can topple quickly and if the motors are not fast enough to compensate, then the vehicle can become wobbly. The higher the center of gravity, the slower the vehicle falls. But more torque would be required from the motors to keep it balanced.
@@ -59,7 +59,7 @@ The vehicle drives well, but randomly topples
 ---------------------------------------------
 This happens when GPS lock occurs while the vehicle is indoors. The best solution is to disable GPS while the vehicle is used indoors. Set parameter:
 
-- :ref:`GPS_TYPE<GPS_TYPE>` = 0 (Set this to 1 when outdoors)
+- :ref:`GPS1_TYPE<GPS1_TYPE>` = 0 (Set this to 1 when outdoors)
 
 The vehicle topples at higher speeds
 ------------------------------------

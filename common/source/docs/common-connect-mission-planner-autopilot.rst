@@ -9,7 +9,7 @@ in order to receive telemetry and control the vehicle.
 
 .. note::
 
-   There are separate instructions for connecting in order to :ref:`Load Firmware <common-loading-firmware-onto-pixhawk>` for existing ArduPilot firmware installations, or for boards :ref:`without existing ArduPilot firmware <common-loading-firmware-onto-chibios-only-boards>`.
+   There are separate instructions for connecting in order to :ref:`Load Firmware <common-loading-firmware>`.
 
 
 Setting up the connection
@@ -19,7 +19,7 @@ To establish a connection you must first choose the communication
 method/channel you want to use, and then set up the physical hardware
 and Windows device drivers. You can connect the PC and autopilot using
 USB cables, :ref:`Telemetry Radios <copter:common-telemetry-landingpage>`,
-:ref:`Bluetooth <common-mission-planner-bluetooth-connectivity_detailed_connecting_with_mission_planner>`,
+[site wiki="plane,copter,rover,sub,blimp"]:ref:`Bluetooth <common-mission-planner-bluetooth-connectivity_detailed_connecting_with_mission_planner>`\ [/site][site wiki="planner"]:ref:`Bluetooth <copter:common-mission-planner-bluetooth-connectivity_detailed_connecting_with_mission_planner>`\ [/site],
 IP connections etc.
 
 .. note::
@@ -52,10 +52,10 @@ show in the drop-down menu (the actual number does not matter). The
 appropriate data rate for the connection is also set (typically the USB
 connection data rate is 115200 and the radio connection rate is 57600).
 
-Select the desired port and data rate and then press the **Connect**
+Select the desired port and data rate and then press the **CONNECT**
 button to connect to the autopilot. After connecting **Mission Planner**
 will download parameters from the autopilot and the button will change
-to **Disconnect** as shown:
+to **DISCONNECT** as shown:
 
 .. image:: ../../../images/MisionPlanner_DisconnectButton.png
     :target: ../_images/MisionPlanner_DisconnectButton.png
@@ -70,6 +70,21 @@ The "Stats..." hotlink beneath the port selection box, if clicked, will give inf
 .. image:: ../../../images/MP-stats.png
    :target: ../_images/MP-stats.png
 
+Connecting to multiple vehicles
+-------------------------------
+Additional connections can be made by right-clicking the **CONNECT** button and selecting **Connection Options** from the drop-down list.
+
+.. image:: ../../../images/MP-connect-rightclick-menu.png
+   :target: ../_images/MP-connect-rightclick-menu.png
+
+A file with a pre-written list of connections can be loaded with the **Connection List** drop-down option. This is an example format of the file:
+
+.. code::
+
+   tcp://127.0.0.1:5670
+   udp://127.0.0.1:14550
+   udpcl://192.168.1.255:14550
+   serial:com4:115200
 
 Troubleshooting
 ===============
@@ -87,8 +102,8 @@ If Mission Planner is unable to connect:
 
 You should also ensure that the autopilot controller board has
 appropriate ArduPilot firmware installed and has booted correctly (on
-Pixhawk there are useful :ref:`LEDs <common-leds-pixhawk>` and
-:ref:`Sounds <common-sounds-pixhawkpx4>` which can tell you the state of the autopilot).
+Pixhawk there are useful [site wiki="plane,copter,rover,sub,blimp"]:ref:`LEDs <common-leds-pixhawk>`\ [/site][site wiki="planner"]:ref:`LEDs <copter:common-leds-pixhawk>`\ [/site] and
+[site wiki="plane,copter,rover,sub,blimp"]:ref:`Sounds <common-sounds-pixhawkpx4>`\ [/site][site wiki="planner"]:ref:`Sounds <copter:common-sounds-pixhawkpx4>`\ [/site] which can tell you the state of the autopilot).
 
 If using a remote link (not USB) and Mission Planner connects, but does not download parameters or you cannot get commands, like mode changes acted upon,then the autopilot probably has Signing turned on. See :ref:`common-MAVLink2-signing`.
 
@@ -127,6 +142,6 @@ The procedure to recover is as follows:
 Related topics
 ==============
 
-:ref:`Mission Planner Bluetooth Connectivity <common-mission-planner-bluetooth-connectivity_detailed_connecting_with_mission_planner>`
+[site wiki="plane,copter,rover,sub,blimp"]:ref:`Mission Planner Bluetooth Connectivity <common-mission-planner-bluetooth-connectivity_detailed_connecting_with_mission_planner>` [/site][site wiki="planner"]:ref:`Mission Planner Bluetooth Connectivity <copter:common-mission-planner-bluetooth-connectivity_detailed_connecting_with_mission_planner>` [/site]
 
-[copywiki destination="plane,copter,rover,planner,blimp"]
+[copywiki destination="plane,copter,rover,planner,sub,blimp"]

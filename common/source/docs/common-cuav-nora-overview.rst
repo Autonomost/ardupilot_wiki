@@ -8,7 +8,7 @@ CUAV Nora Overview
     :target: ../_images/nora.png
     :width: 360px
 
-**Nora** :sup:`®` is an advanced autopilot independently designed by CUAV :sup:`®`. It uses a higher-performance STM32H7 processor and integrates industrial-grade sensors and ultra-low temperature drift sensors. Compared with previous flight controllers, it has better performance and more reliability. Nora is ideal for academic research and commercial systems integration.
+**Nora** :sup:`®` is an advanced autopilot independently designed by CUAV :sup:`®`. It uses a higher-performance STM32H7 processor and integrates industrial-grade sensors and ultra-low temperature drift sensors. Compared with previous autopilots, it has better performance and more reliability. Nora is ideal for academic research and commercial systems integration.
 
 Other characteristics
 =====================
@@ -89,19 +89,19 @@ All motor/servo outputs are DShot and PWM capable. However, mixing DShot and nor
 Battery Monitor
 ===============
 
-The autopilot includes a DroneCAN power module and battery monitor, :ref:`common-can-pmu`. Connect to one of the CAN ports and it is already pre-configured for use.
+The autopilot includes a DroneCAN power module and battery monitor, [site wiki="plane,copter,rover,sub"]:ref:`common-can-pmu`\ [/site][site wiki="blimp"]:ref:`copter:common-can-pmu`\ [/site]. Connect to one of the CAN ports and it is already pre-configured for use.
 
 Where to Buy
 ============
 
 Order from `here <https://store.cuav.net/index.php>`__.
-Official retailers are listed `here  <https://leixun.aliexpress.com/>`__.
+Official retailers are listed `here  <https://www.cuav.net/en/resellers/>`__.
 
 Pinouts
 =======
 
 .. image:: ../../../images/cuav_autopilot/nora/nora-pinouts.jpg
-    :target: ../_images/cuav_autopilot/nora/nora-pinouts.jpg
+    :target: ../_images/nora-pinouts.jpg
     
 Flight video
 ============
@@ -113,8 +113,8 @@ Flight video
 More Information
 ================
 
-* `CUAV docs <http://doc.cuav.net/flight-controller/x7/en/nora.html>`_
+* `CUAV docs <https://doc.cuav.net/en/controller/nora-plus/nora-plus.html>`_
 
 * `Nora schematic <https://github.com/cuav/hardware/tree/master/X7_Autopilot>`_
 
-[copywiki destination="plane,copter,rover,blimp"]
+[copywiki destination="plane,copter,rover,blimp,sub"]

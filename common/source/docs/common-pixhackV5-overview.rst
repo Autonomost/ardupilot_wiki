@@ -51,6 +51,8 @@ Specifications
    -  4x SPI buses enabled
    -  2x CAN Bus ports
 
+.. note:: DShot on the 8 IOMCU outputs requires :ref:`BRD_IO_DSHOT<BRD_IO_DSHOT>` to be set to 1, followed by a reboot, which loads the DShot firmware onto the IO controller. Doing so disables PPM, iBus, SUMD, SRXL and ST24 input on the IO controller's RC input pin. SBUS and FPort on that pin, and DSM receivers on the DSM port, continue to work.
+
 -  **Other**
 
   -  Weight: 90g
@@ -67,7 +69,7 @@ Official retailers are listed `here  <https://leixun.aliexpress.com/>`__.
 Quick Start
 ===========
 
-Use the :ref:`Pixhawk Wiring QuickStart <common-pixhawk-wiring-and-quick-start>` as a general guide.
+Use the [site wiki="plane,copter,rover,sub"]:ref:`Pixhawk Wiring QuickStart <common-pixhawk-wiring-and-quick-start>`\ [/site][site wiki="blimp"]:ref:`Pixhawk Wiring QuickStart <copter:common-pixhawk-wiring-and-quick-start>`\ [/site] as a general guide.
 
 .. image:: ../../../images/pixhackv5/v5-pinouts_release.jpg
     :target: ../_images/v5-pinouts_release.jpg
@@ -75,7 +77,7 @@ Use the :ref:`Pixhawk Wiring QuickStart <common-pixhawk-wiring-and-quick-start>`
 More Information
 ================
 
-see more documentation `here <http://doc.cuav.net/flight-controller/v5-autopilot/en/>`__
+see more documentation `here <https://doc.cuav.net/en/controller/pixhack/v5.html>`__
 
 More Images
 ===========
@@ -84,4 +86,4 @@ More Images
     :target: ../_images/pixhackv5_2.jpg
     :width: 360px
 
-[copywiki destination="plane,copter,rover,blimp"]
+[copywiki destination="plane,copter,rover,blimp,sub"]

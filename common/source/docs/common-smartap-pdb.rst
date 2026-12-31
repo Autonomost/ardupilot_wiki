@@ -8,7 +8,7 @@ Overview
 ========
 
 `SmartAP PDB <https://sky-drones.com/power/smartap-pdb.html>`__ (Power Distribution Board) is a board which allows transferring the power from 
-the battery to ESCs / Motors and generate power supply for the flight controller and 
+the battery to ESCs / Motors and generate power supply for the autopilot and 
 other peripherals with different voltage levels. Also, PDB provides the functionality for battery 
 voltage / current measurements. SmartAP PDB makes high-power lines connections easier and much more reliable.
 
@@ -21,7 +21,7 @@ Specifications
 
 - Size: 65x65 mm, four 3mm mounting holes
 - Input voltage up to 60 Volts (14S)
-- Capability to handle extremenly high currents (peak current up to 400A)
+- Capability to handle extremely high currents (peak current up to 400A)
 - Power input from the main battery, possibility to connect up to 4 independent batteries
 - 12 pairs of pads (6 on top, 6 on bottom) for powering up to 12 motors (all possible airframe configurations supported)
 - Integrated voltage and current sensors with L/C filters
@@ -30,7 +30,7 @@ Specifications
 - Integrated DC-DC converter from 10-60 V input (up to 14S battery) to 12V / 5A output to power peripherals
 - 5V and 12V power output terminals (standard 2.54mm/0.1" connectors)
 - Integrated loud electromagnetic sounder (buzzer)
-- Power output for the flight controller (both 5V regulated and battery voltage level output)
+- Power output for the autopilot (both 5V regulated and battery voltage level output)
 - Fully compatible with SmartAP, ArduPilot and PX4 autopilots
 
 Size and Weight
@@ -71,6 +71,6 @@ Configuration
 Set battery parameters as following: 
 
 - :ref:`BATT_MONITOR<BATT_MONITOR>` to 4 to Set to analog voltage and current.
-- :ref:`BATT_VOLT_MULT<BATT_VOLT_MULT>` to 18.4615
-- :ref:`BATT_AMP_PERVLT<BATT_AMP_PERVLT>` to 37.2300
-- :ref:`BATT_AMP_OFFSET<BATT_AMP_OFFSET>` to 0.63
+- :ref:`BATT_VOLT_MULT<BATT_VOLT_MULT__AP_BattMonitor_Analog>` to 18.4615
+- :ref:`BATT_AMP_PERVLT<BATT_AMP_PERVLT__AP_BattMonitor_Analog>` to 37.2300
+- :ref:`BATT_AMP_OFFSET<BATT_AMP_OFFSET__AP_BattMonitor_Analog>` to 0.63

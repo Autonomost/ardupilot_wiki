@@ -4,7 +4,9 @@
 QAUTOTUNE
 =========
 
-As of Plane-4.0, autotuning PIDs in QuadPlane is supported with this flight mode. This uses the same system as the AUTOTUNE mode for copter. It should allow you to improve the tune without having to manually adjust PIDs. It is not recommended to use QAUTOTUNE for Tailsitter pitch or yaw axis, or any axis which requires feed forward pid contributions.
+``DEPRECATED: still available in custom builds.`` Use :ref:`quicktune`.
+
+Autotuning PIDs in QuadPlane is supported with this flight mode. This uses the same system as the AUTOTUNE mode for copter. It should allow you to improve the tune without having to manually adjust PIDs. It is not recommended to use QAUTOTUNE for Tailsitter pitch or yaw axis, or any axis which requires feed forward pid contributions.
 
 Configuration
 =============
@@ -25,7 +27,7 @@ You can tell that QAUTOTUNE has finished when it stops twitching. You need to th
 
 You can reposition while tuning by moving your sticks. Once you re-center the sticks the tune will continue. If you change modes then the tune stops immediately.
 
-You can read more about AutoTune for copters here: :ref:`autotune`. The autotune for quadplanes works the same way.
+You can read more about AutoTune for copters here: :ref:`copter:autotune`. The autotune for quadplanes works the same way.
 
 .. note:: Like Copter, entering QAUTOTUNE from QLOITER will attempt a loose position hold.
 

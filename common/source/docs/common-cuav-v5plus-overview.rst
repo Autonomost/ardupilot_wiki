@@ -54,6 +54,8 @@ Specifications
    -  2x CAN Bus ports
    -  2x analog battery monitor ports
 
+.. note:: DShot on the IOMCU outputs (M1 - M6) requires :ref:`BRD_IO_DSHOT<BRD_IO_DSHOT>` to be set to 1, followed by a reboot, which loads the DShot firmware onto the IO controller. Doing so disables PPM, iBus, SUMD, SRXL and ST24 input on the IO controller's RC input pin. SBUS and FPort on that pin, and DSM receivers on the DSM port, continue to work.
+
 -  **Other**
 
   -  Weight: 90g
@@ -65,7 +67,7 @@ Where to Buy
 ============
 
 Order from `here <https://store.cuav.net/index.php>`__.
-Official retailers are listed `here  <https://leixun.aliexpress.com/>`__.
+Official retailers are listed `here  <https://www.cuav.net/en/resellers/>`__.
 
 Quick Start
 ===========
@@ -123,7 +125,9 @@ Interfaces
 More Information
 ================
 
-CUAV V5 Plus PDF Manual `here <http://manual.cuav.net/V5-Plus.pdf>`__
+`CUAV docs <https://doc.cuav.net/en/controller/v5-plus/v5+.html>`__.
+
+CUAV V5 Plus PDF Manual `here <https://manual.cuav.net/V5-Plus.pdf>`__
 
 `Schematics <https://github.com/ArduPilot/Schematics/tree/master/CUAV>`__
 
@@ -132,4 +136,4 @@ More Images
 
 Image gallery can be found `here <https://github.com/ArduPilot/ardupilot_wiki/tree/master/images/cuav_autopilot/v5plus>`__
 
-[copywiki destination="plane,copter,rover,blimp"]
+[copywiki destination="plane,copter,rover,blimp,sub"]

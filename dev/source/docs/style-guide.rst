@@ -4,8 +4,8 @@
 ArduPilot Style Guide
 =====================
 
-In order to improve the readability of the ArduPilot code and help new
-users pick up the code quickly please use the following styles.
+In order to improve the readability of the ArduPilot code, and help new
+users pick up the code more quickly, please use the following styles. Code submitted may be rejected if these styles are not followed.
 
 .. note::
 
@@ -21,8 +21,15 @@ automatically according to the guidelines below.
 
     astyle --options=Tools/CodeStyle/astylerc <filename>
 
+Some files are enforced to be *astyle* clean. To format them automatically, run:
+
+::
+
+    ./Tools/scripts/run_astyle.py
+
 Remember any formatting changes to a file should be done as a separate
-commit.
+commit. You can add formatting commits to the ``.git-blame-ignore-revs`` file
+to not clutter history.
 
 Case
 ====
@@ -186,8 +193,7 @@ Trailing whitespaces
 --------------------
 
 Don't leave trailing whitespace on new code (a good editor can manage
-this for you). Fixing whitespace on existing code should be done as a
-separate commit (do not include with other changes).
+this for you).
 
 Line breaks
 ===========
@@ -318,7 +324,7 @@ Names
 Private members
 ---------------
 
-Private members in classes should be prefixed with an underscore:
+Private members in classes may be prefixed with an underscore:
 
 **Right:**
 
@@ -329,7 +335,7 @@ Private members in classes should be prefixed with an underscore:
         int _field;
     };
 
-**Wrong:**
+**Right:**
 
 ::
 
@@ -337,6 +343,8 @@ Private members in classes should be prefixed with an underscore:
     private:
         int field;
     };
+
+The ArduPilot codebase contains a mixture of the two styles.  Either is acceptable, with a preference for no-leading-underscores in new code.
 
 Class names
 -----------
@@ -355,6 +363,31 @@ underscores.
 ::
 
     class ap_compass { };
+
+Enums
+---------------
+
+Prefer enum classes over raw enums. Enums should be PascalCase, and be singular.
+All entries should have trailing commas, even the last one.
+
+**Right:**
+
+::
+
+    enum class CompassType {
+        FOO,
+        BAR,
+    };
+
+**Wrong:**
+
+::
+
+    enum compass_types {
+        FOO,
+        BAR
+    };
+
 
 Functions and variables
 -----------------------
@@ -375,23 +408,155 @@ Functions that return a single physical value or variables that represent a phys
     uint16 get_angle() { ... };
     float distance;
 
-Functions or variables that represent a value relative to a frame should be suffixed with the frame first, then with the physical unit (if any).
+Functions or variables that represent a value relative to a frame should be suffixed with the frame first, then with the physical unit (if different than SI units). SI suffixes are occasionally used to avoid confusion in modules with similar variables of different units, but only if necessary to avoid confusion.
 
 **Right:**
 
 ::
 
-    uint16 get_distance_ned_cm() { ... };
-    uint16 get_distance_enu_m() { ... };
+    uint16_t get_distance_ned_cm() { ... };
     float position_neu_mm;
+    float course; //if in degrees
 
 **Wrong:**
 
 ::
 
-    uint16 get_distance() { ... };
+    uint16_t get_distance_ned() { ... };
     float position;
+    float course_deg;
 
+
+Preferred Abbreviations for Units
+---------------------------------
+
+Variables that reference units of measure should normally be suffixed so that it's easier to 
+understand the values when reading the code. No suffix is required when a variable is in seconds, meters, or (angular) degrees or degrees-Celsius.
+
+.. list-table:: Standard name suffixes for Units
+   :widths: 25 25 25 25 75
+   :header-rows: 1
+
+   * - Measure
+     - Unit
+     - Preferred Suffix
+     - Deprecated Suffix
+     - Comments
+   * - Acceleration
+     - meters/second/second
+     - _mss
+     - 
+     - Acceleration
+   * - Acceleration
+     - centimeters/second/second
+     - _cmss
+     - 
+     - 
+   * - Angle
+     - degrees 
+     - _deg
+     - _d
+     - Angular Measurement
+   * - Angle
+     - centi-degrees 
+     - _cd
+     - _cdeg
+     - Angular Measurement - often used internally
+   * - Angle 
+     - radians
+     - _rad
+     - 
+     - Angular Measurement, preferred for internal variables
+   * - Angular acceleration
+     - degrees/second/second
+     - _degss
+     - _dss
+     - Angular acceleration
+   * - Angular acceleration
+     - radians/second/second
+     - _radss
+     - 
+     - Angular acceleration
+   * - Angular Velocity
+     - degrees/second
+     - _degs
+     - 
+     - Angular change/second
+   * - Angular Velocity
+     - radians/second
+     - _rads
+     - 
+     - Angular Change/Second
+   * - Force
+     - Newtons
+     - _n
+     - 
+     - 
+   * - Current
+     - Ampere
+     - _amp
+     - 
+     - 
+   * - Distance
+     - meter
+     - _m or none
+     - 
+     - 
+   * - Distance 
+     - centimeter
+     - _cm
+     - 
+     - 
+   * - Frequency
+     - Hertz
+     - _hz
+     - 
+     - 
+   * - Jerk
+     - degrees/second/second/second
+     - _degsss
+     - 
+     - 
+   * - Pressure
+     - Pascal
+     - _p
+     - 
+     - 
+   * - Temperature
+     - degrees Celsius
+     - _degc
+     - 
+     - 
+   * - Time
+     - seconds
+     - _s
+     - 
+     - 
+   * - Time
+     - milliseconds
+     - _ms
+     - 
+     - Overloaded with meters/second
+   * - Time
+     - microseconds
+     - _us
+     - 
+     - 
+   * - Velocity
+     - meters/second
+     - _ms
+     - _mps
+     - Overloaded with milliseconds
+   * - Velocity
+     - centimeters/second
+     - _cms
+     - 
+     - Valid for internal values
+   * - Volts
+     - Volt
+     - _v
+     - 
+     - 
 
 Commenting
 ==========
@@ -409,7 +574,7 @@ Parameter with multiple words should have the words ordered from left to right b
 - the flight mode, feature or sensor should be the first word.  I.e. a parameter relevant only to the RTL flight mode should start with "RTL" like "RTL_ALT".
 - qualifiers like "MIN", "MAX" or units (in the rare case they appear in the name) should be on the far right.  I.e RTL_ALT_MIN is better than RTL_MIN_ALT.
 
-Re-use words from other parameters if possible instead of creating new words.  For example we use "MIN" and "MAX" so these should be used instead of equivalent words like "TOP" and "BOTTOM".
+Reuse words from other parameters if possible instead of creating new words.  For example we use "MIN" and "MAX" so these should be used instead of equivalent words like "TOP" and "BOTTOM".
 
 Parameters should be in the standard unit (meters for distances, degrees for angles) but in cases where they are not the unit may (optionally) be appended to the end.  This is definitely not a requirement but is up to the developer.
 
@@ -419,7 +584,7 @@ The total length of the parameter name must be 16 characters or less.
 Display Name
 ------------
 
-The display name is typically a 2-5 word phrase that describes what the parameter changes. Often this is the Parameter Name spelled out in full words. Do not start with nondescriptive word like "the." A good Display Name for LIM_PITCH_MAX is "Maximum Pitch Angle".
+The display name is typically a 2-5 word phrase that describes what the parameter changes. Often this is the Parameter Name spelled out in full words. Do not start with nondescriptive word like "the." A good Display Name for PTCH_LIM_MAX_DEG is "Maximum Pitch Angle".
 
 
 Description
@@ -474,7 +639,7 @@ Floating Point Annotation
 
 ArduPilot is compiled with ``-fsingle-precision-constant``.
 
-That means it is currently allowable to leave off the float specifier from constants.  It is also permissable to have them.
+That means it is currently allowable to leave off the float specifier from constants.  It is also permissible to have them.
 
 **Right**
 
@@ -577,7 +742,7 @@ Where a member isn't dependent on a constructor parameter, we prefer to do in-cl
 No Standard Library
 -------------------
 
-For efficiency reasons, ArduPilot doesn't use the C standard library (``std::``).  We also prefer to use functions which are consistent across platforms to ease support (not using 64-bit maths on platforms that support it is useful, for example).
+For efficiency reasons, ArduPilot doesn't use the C++ standard library (``std::``).  We also prefer to use functions which are consistent across platforms to ease support (not using 64-bit maths on platforms that support it is useful, for example).
 
 This means no ``std::vector``, no ``std::string`` and no ``std::unordered_map``, for example.
 

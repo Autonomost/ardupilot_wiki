@@ -1,66 +1,35 @@
 .. _common-holybro-pixhawk6X:
 
-============================
-Pixhawk 6X Flight Controller
-============================
+===================================
+Pixhawk 6X/6X Pro Flight Controller
+===================================
 
-Pixhawk6X®  is the latest update to the successful family of Pixhawk® flight controllers made by Holybro, featuring STM32H7 cpus, vibration isolation of IMUs, redundant IMUs, double redundant barometers on separate buses, IMU heating, and integrated Ethernet for high speed connections to companion computers.
+Pixhawk6X®  is the latest update to the successful family of Pixhawk® autopilots made by Holybro, featuring STM32H7 cpus, vibration isolation of IMUs, redundant IMUs, double redundant barometers on separate buses, IMU heating, and integrated Ethernet for high speed connections to companion computers.
 
 Pixhawk6X:
 
-.. image:: ../../../images/holybro-pixhawk6/Pixhawk6X.png
-    :target: ../_images/Pixhawk6X.png
+.. image:: ../../../images/holybro-pixhawk6/Pixhawk6X-internal.jpg
+    :target: ../_images/Pixhawk6X-internal.jpg
     :width: 450px
 
 Where To Buy
 ============
 
-The Pixhawk6 flight controllers are sold by `Holybro <https://shop.holybro.com/c/flight-controllers_0456>`__
+The Pixhawk 6X autopilots are sold by Holybro 
+ - `Pixhawk 6X <https://holybro.com/collections/autopilot-flight-controllers/products/pixhawk-6x>`__
+ - `Pixhawk 6X Pro <https://holybro.com/collections/autopilots-peripheral/products/pixhawk-6x-pro>`__
 
 Features of Pixhawk6 Series
 ===========================
+(click table below to expand)
 
-+---------------------+-----------------------------+-----------------+----------------------+
-|                     |Pixhawk 6X                   |Pixhawk 6C       |Pix32 v6 (Coming Soon)|
-+=====================+=============================+=================+======================+
-|Key Design Point     |Additional Redundancy        |Low profile      |Cost effective        |
-|                     +-----------------------------+-----------------+----------------------+
-|                     |Modular design, allowing     |Cost effective   |Modular design,       |
-|                     |customized baseboard         |                 |allowing customized   |
-|                     |                             |                 |baseboard             |
-+---------------------+-----------------------------+-----------------+----------------------+
-|Processor            |STM32H753                    |               STM32H743                |
-+---------------------+-----------------------------+-----------------+----------------------+
-|Clock Speed          |                              480 MHz                                 |
-+---------------------+-----------------------------+-----------------+----------------------+
-|IO Processor         |                              STM32F103                               |
-+---------------------+-----------------------------+-----------------+----------------------+
-|IMU Redundancy       |Triple                       |Double           |Double                |
-+---------------------+-----------------------------+-----------------+----------------------+
-|IMU Temperature      |                             Yes                                      |
-|Control              |                                                                      |
-+---------------------+-----------------------------+-----------------+----------------------+
-|Barometer            |                             |                 |                      |
-|Redundancy           |Double                       |N/A              | N/A                  |
-+---------------------+-----------------------------+-----------------+----------------------+
-|Power Monitor        |I2C                          |Analog           |Analog                |
-+---------------------+-----------------------------+-----------------+----------------------+
-|UART                 |8                            |7                |7                     |
-+---------------------+-----------------------------+-----------------+----------------------+
-|CAN Bus              |                              2                                       |
-+---------------------+-----------------------------+-----------------+----------------------+
-|GPS/Copass Ports     |                             2                                        |
-+---------------------+-----------------------------+-----------------+----------------------+
-|UART Flow Control    |3 Ports                      |2 Ports          |2 Ports               |
-+---------------------+-----------------------------+-----------------+----------------------+
-|Additional I2C	      |                             Yes                                      |
-+---------------------+-----------------------------+-----------------+----------------------+
-|Ethernet Support     |Yes                          |No               |No                    |
-+---------------------+-----------------------------+-----------------+----------------------+
-|SPI Port             |Yes                          |No               |No                    |
-+---------------------+-----------------------------+-----------------+----------------------+
-|A/D                  |6.6V,3.3V,RSSI               |RSSI             |RSSI                  |
-+---------------------+-----------------------------+-----------------+----------------------+
+.. image:: ../../../images/Holybro_6_Comparison.png
+    :target: ../_images/Holybro_6_Comparison.png
+
+Baseboard Pinouts
+=================
+
+`Baseboard options and pinouts <https://docs.holybro.com/autopilot/pixhawk-baseboards>`__
 
 Typical Wiring Diagram
 ======================
@@ -103,7 +72,7 @@ PWM Output
 ==========
 
 The Pixhawk6X supports up to 16 PWM outputs. All 16 outputs
-support all normal PWM output formats. All FMU outputs also support DShot.
+support all normal PWM output formats. All FMU outputs, except 7 and 8, also support DShot. DShot on the 8 IO outputs requires :ref:`BRD_IO_DSHOT<BRD_IO_DSHOT>` to be set to 1, followed by a reboot, which loads the DShot firmware onto the IO controller. With the DShot firmware loaded, IO outputs 1-4 also support Bi-Directional DShot.
 
 The 8 FMU PWM outputs are in 4 groups:
 
@@ -125,8 +94,10 @@ connector. They are intended for use with the I2C power monitor supplied with th
 .. note:: do not try to use the Mission Planner SETUP->Optional Hardware->Battery Monitor tab to setup the I2C power monitors for the Pixhawk6X. The parameters needed for their operation are already setup by default:
 
 - :ref:`BATT_MONITOR<BATT_MONITOR>` = 21
-- :ref:`BATT_I2C_BUS<BATT_I2C_BUS>` = 1
-- :ref:`BATT_I2C_ADDR<BATT_I2C_ADDR>` = 65
+- :ref:`BATT_I2C_BUS<BATT_I2C_BUS__AP_BattMonitor_INA2xx>` = 1
+- :ref:`BATT_I2C_ADDR<BATT_I2C_ADDR__AP_BattMonitor_INA2xx>` = 65 (For Low voltage (6S) Digital Power Module),= 69 (For High Voltage (12S/14S) Digital Power Module)
+
+.. note:: In Ardupilot 4.4 and later, the BATT_I2C_ADDR for Pixhawk 6X is default to be 0. This will perform an auto detection of the I2C address, and you do not need to change BATT_I2C_ADDR parameter.
 
 Compass
 =======
@@ -138,7 +109,7 @@ part of a GPS/Compass combination.
 GPIOs
 =====
 
-The 8 FMU outputs can be used as GPIOs (relays, buttons, RPM etc). To use them you need to set the output's ``SERVOx_FUNCTION`` to -1. See :ref:`common-gpios` page for more information.
+The 8 FMU outputs can be used as GPIOs (relays, buttons, RPM etc). To use them you need to set the output's ``SERVOx_FUNCTION`` to -1. See [site wiki="plane,copter,rover,sub"]:ref:`common-gpios`\ [/site][site wiki="blimp"]:ref:`copter:common-gpios`\ [/site] page for more information.
 
 The numbering of the GPIOs for PIN variables in ArduPilot is:
 
@@ -180,13 +151,15 @@ Loading Firmware
 ================
 
 The board comes pre-installed with an ArduPilot compatible bootloader,
-allowing the loading of xxxxxx.apj firmware files with any ArduPilot
+allowing the loading of \*.apj firmware files with any ArduPilot
 compatible ground station.
 
 Firmware for these boards can be found `here <https://firmware.ardupilot.org>`_ in  sub-folders labeled "Pixhawk6X".
+
+Bi-Directional DShot firmware variations are available also.
 
 Layout and Dimensions
 =====================
 
 See `Pixhawk6X dimensions <https://docs.holybro.com/autopilot/pixhawk-6x/dimensions>`__ 
-[copywiki destination="plane,copter,rover,blimp"]
+[copywiki destination="plane,copter,rover,blimp,sub"]

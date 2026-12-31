@@ -6,6 +6,12 @@ Debugging
 
 This section is for topics related to debugging ArduPilot source code.
 
+There is a series of videos introducing some debugging techniques for ArduPilot code:
+
+.. youtube:: 5nQiY_q_ZVA
+
+.. youtube:: 8fIndjwc_-Y
+
 Debug Output
 ------------
 
@@ -79,16 +85,19 @@ GPIO Assert Debugging
 
 It is possible to output debug assertions from ChibiOS (so the debug errors that you get if you build with --enable-asserts) using a GPIO pin. To do this you need to set "FAULT" in hwdef.dat to the GPIO pin you want to use and then connect a logic analyzer to the pin. You will also need to configure your logic analyzer to interpret the serial stream and print readable information but most modern logic analyzers are able to do this automatically.
 
-You can also use this pin defintion to output general debug messages using fault_printf(). This works in exactly the same way as printf() but outputs to the GPIO pin. Both of these methods are extremely useful for debugging situations where general IO is not available.
+You can also use this pin definition to output general debug messages using fault_printf(). This works in exactly the same way as printf() but outputs to the GPIO pin. Both of these methods are extremely useful for debugging situations where general IO is not available.
 
 
 .. toctree::
     :maxdepth: 1
 
     Logs <common-logs>
+    DroneCAN Debugging <https://www.youtube.com/watch?v=F0H4Y5V3lfo>
     Debugging with send_text <debug-with-send-text>
     Using MAVExplorer for log analysis <using-mavexplorer-for-log-analysis>
     Finding the Particular Commit which Introduced a Bug <finding-the-particular-commit-which-introduced-a-bug>
     Debugging with GDB <debugging-with-gdb>
+    Watchdog Debugging <watchdog-debugging>
     LTTng Tracing <using-linux-trace-toolkit-ng-lttng-to-trace-ardupilot-in-realtime>
     Static Analysis <static-analysis>
+    Code Coverage <coverage-analysis>

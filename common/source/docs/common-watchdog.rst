@@ -1,19 +1,42 @@
 .. _common-watchdog:
 
-====================
-Independent Watchdog
-====================
+===================================
+Independent Watchdog and Crash Dump
+===================================
 
-In ArduPilot 4.0 and later firmware revisions, the autopilot cpu's internal independent watchdog has been enabled. It can be disabled by setting :ref:`BRD_OPTIONS<BRD_OPTIONS>` = 0. The cpu will be reset if a peripheral or code "hangs" the cpu, and will restart the cpu. This may or may not save the vehicle if in flight or motion.
+ArduPilot enables the autopilot CPU's internal independent watchdog which causes the CPU to be reset and restarted if a peripheral or some piece of code takes too long to complete or "hangs" the CPU.  This may or may not save the vehicle if in flight or motion.
 
+While not recommended, this feature can be disabled by setting :ref:`BRD_OPTIONS<BRD_OPTIONS>` = 0.
+
+In the case of a "HARD FAULT" (e.g an illegal instruction, out of bounds memory access, etc.) before resetting, the watchdog handler code will log a "WDG" message to the onboard log, send a "WDG" text message to the GCS and attempt to write a crash_dump.bin file to the "@SYS" flash area.  This crash_dump.bin file contains the cpu state and registers for later analysis (See section below for more details). A "HARD FAULT" is extremely serious and should be reported to ArduPilot. The vehicle is probably not safe to fly until the cause is resolved.
+
+In ArduPilot-4.5.1 (and higher), if a crash_dump.bin file has been created, a pre-arm failure will warn the user and prevent arming.  The crash_dump.bin file can be erased by re-flashing the ArduPilot firmware to the autopilot or it can be ignored by setting the :ref:`ARMING_CRSDP_IGN<ARMING_CRSDP_IGN>` param to 1 (not recommended).
 
 .. youtube:: ZGuTIPLI_e0
+
+.. _crash_dump:
+
+Reporting a Watchdog / Crash Dump
+=================================
+
+Use Mission Planner or another GCS to download the crash_dump.bin file from the "@SYS" flash area.
+
+.. image:: ../../../images/crash_dump.png
+    :target: ../_images/crash+dump.png
+
+Download the dataflash log from the flight or operation that caused the crash dump to be created.  Information on downloading logs can be found :ref:`here <common-downloading-and-analyzing-data-logs-in-mission-planner>`.
+
+If the dataflash log cannot be found, find the git-hash of the firmware.  This appears in the GCS's messages tab soon after startup.
+
+.. image:: ../../../images/git-hash.png
+   :target: ../_images/git-hash.png
+
+Open a `new issue <https://github.com/ArduPilot/ardupilot/issues/new/choose>`__ on the ArduPilot GitHub repository, include "watchdog" in the title, state the autopilot board and firmware version, and attach the crash_dump.bin file, log file and/or git-hash as described above.  If the files cannot be uploaded directly, please include a link to where they can be downloaded from.
 
 Determining that a Watchdog Reset Occurred
 ==========================================
 
 One way is by looking at the dataflash logs. If the log is filtered to show only the "MSG" messages it can be seen that some include the word, "watchdog". This is a clear indication that the previous log or flight ended with a watchdog reset.
-
 
 .. image:: ../../../images/watchdog.png
      :target: ../_images/watchdog.png

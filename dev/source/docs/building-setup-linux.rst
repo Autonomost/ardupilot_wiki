@@ -25,34 +25,55 @@ Clone ArduPilot repository
     :start-after: inclusion-marker-do-not-remove
     :end-before: Cloning with the GitHub GUI (Windows or MAC)
 
-
-.. note:: in case some firewalls do not allow ssh access which can cause the above submodule updates to fail, in this instance you can tell git to unilaterally use https through the following command:
+.. note:: Source trees from before November 2021 (Copter and Rover 4.1.0, Plane 4.1.2 and earlier) list their submodules with ``git://`` URLs, which GitHub no longer serves. If the submodule update fails on such a tree, tell git to use https instead and run it again:
 
     ::
 
-         git config --global url."https://" 
-
-    to use https protocols instead of the default git:// prefix.
-
-
+         git config --global url."https://".insteadOf git://
 
 Install some required packages
 ------------------------------
 
-If you are on a debian based system (such as Ubuntu or Mint), we provide `a script <https://github.com/ArduPilot/ardupilot/blob/master/Tools/environment_install/install-prereqs-ubuntu.sh>`__ that will do it for you. From ardupilot directory :
+If you are on a debian based system (such as Ubuntu or Mint), we provide `a script <https://github.com/ArduPilot/ardupilot/blob/master/Tools/environment_install/install-prereqs-ubuntu.sh>`__ that will do it for you. 
+This script does NOT support building on operating systems that have reached end of Standard Support such as Ubuntu 20.04 LTS (Focal Fossa).
+
+From the cloned ardupilot directory :
+
 ::
 
     Tools/environment_install/install-prereqs-ubuntu.sh -y
 
-Reload the path (log-out and log-in to make permanent):
+Reload the path (log-out and log-in to make it permanent):
 
 ::
 
     . ~/.profile
 
-Now you should be able to build with waf as described in `BUILD.md <https://github.com/ArduPilot/ardupilot/blob/master/BUILD.md>`__.
+.. warning:: if you update your Linux distribution to a later version, then you will need to repeat this step to assure that all the packages needed will be re-installed for this Linux version
 
-.. note:: At this point you have already installed the MAVProxy Ground Control Station (MAVProxy GCS) and are also ready to do Software In the Loop (SITL) simulations of the vehicle code. See :ref:`sitl-simulator-software-in-the-loop`  and :ref:`setting-up-sitl-on-linux`. You are ready to not only build the code, but run your build in the ArduPilot SITL simulator.
+Build the code for an autopilot or peripheral board
+---------------------------------------------------
+
+Now you should be able to build with waf as described in `BUILD.md <https://github.com/ArduPilot/ardupilot/blob/master/BUILD.md>`__. For example, for a Copter build for the MatekH743 board:
+
+::
+
+    ./waf configure --board MatekH743
+    ./waf copter
+
+    The first configure command should be called only once or when you want to change a
+    configuration option. One configuration often used is the `--board` option to
+    switch from one board to another one. For example we could switch to
+    SkyViper GPS drone and build again:
+
+::
+
+    ./waf configure --board skyviper-v2450
+    ./waf copter
+
+.. note:: the - -help option will list many build options as well as a list of features that can be enabled or disabled, just as in the `Custom Firmware Build Server <https://custom.ardupilot.org/>`__
+
+.. note:: At this point you have already installed the MAVProxy Ground Control Station (MAVProxy GCS) and are also ready to do Software In the Loop (SITL) simulations of the vehicle code. See :ref:`sitl-simulator-software-in-the-loop`  and :ref:`setting-up-sitl-on-linux`. You are ready to not only build the code but run your build in the ArduPilot SITL simulator.
 
 
 .. youtube:: 4B8BVskH0vc
@@ -66,7 +87,7 @@ If there have been updates to some git submodules you may need to do a full clea
 
     ./waf clean
 
-that will remove the build artifacts so you can do a `build <https://github.com/ArduPilot/ardupilot/blob/master/BUILD.md>`__ from scratch
+That will remove the build artifacts so you can do a `build <https://github.com/ArduPilot/ardupilot/blob/master/BUILD.md>`__ from scratch
 
 --------------------
 
@@ -80,7 +101,7 @@ Add some directories to your search path (Facultative)
 
 .. note::
 
-    ONLY if you didn't run the install-prereqs script from previous step.
+    ONLY if you didn't run the install-prereqs script from the previous step.
 
 Add the following lines to the end of your ".bashrc" in your home
 directory (notice the . on the start of that filename. Also, this is a
@@ -103,7 +124,7 @@ Then reload your PATH by using the "dot" command in a terminal
     Do not use this if you have already use the ``install-prereqs-ubuntu.sh`` script !
 
 
-To build for a autopilot target on Linux you need the
+To build for an autopilot target on Linux you need the
 following tools and git repositories:
 
 -  The gcc-arm cross-compiler from `here <https://firmware.ardupilot.org/Tools/STM32-tools/>`__
@@ -167,24 +188,10 @@ Then add /usr/lib/ccache to the front of your $PATH
 
 ---------
 
-Additional Steps for macOS mojave
-=================================
-Due to some changes binutils installed via brew have stopped working for macOS mojave leading to crashing builds. So if installed, remove via following command:
-
-::
-
-    brew uninstall binutils
-
-Also you will need to install the c++ include headers to /usr/include to do that. Run the following in commandline and follow the installation routine:
-
-::
-
-    open /Library/Developer/CommandLineTools/Packages/macOS_SDK_headers_for_macOS_10.14.pkg
-
----------
-
 Setup using Docker
 ==================
+
+.. note:: This is not recommended except for special cases where an isolated build environment is required. Using this setup below will prevent the use of graphical elements in SITL unless custom options are added.
 
 Clone ArduPilot repository
 --------------------------
@@ -197,17 +204,19 @@ How to Build the Docker Image
 -----------------------------
 
 Build the docker image and tag it with the name ardupilot:
+
 ::
 
-    docker build . -t ardupilot
+    docker build . -t ardupilot --build-arg USER_UID=$(id -u) --build-arg USER_GID=$(id -g)
 
 Run ArduPilot Container
 -----------------------
 The following command runs the docker container, linking your current directory with
-the ardupilot source, and launches an interactive shell inside the container. From here
-you can build ardupilot:
+the Ardupilot source, and launches an interactive shell inside the container. From here
+you can build Ardupilot:
+
 ::
 
-    docker run --rm -it -v `pwd`:/ardupilot ardupilot:latest bash
+    docker run --rm -it -v "$(pwd):/ardupilot" -u "$(id -u):$(id -g)" ardupilot:latest bash
 
 

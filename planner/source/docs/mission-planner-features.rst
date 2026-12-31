@@ -27,9 +27,9 @@ window.
    Mission Planner and a flight simulator to 'simulate' flying.
 -  :ref:`HELP <mission-planner-overview_support>` - About the help screen,
    and how to get help with your questions about Mission Planner.
-
 -  :ref:`Advanced Mission Planner Features <other-mission-planner-features>` -
    Mission Planner has a large number of additional functions and features. This section documents many of them.
+- :ref:`Live Video <live-video>` - how to display live video on the Data screen
 
 .. note:
    Additional information about many of the screens can be found in the
@@ -40,19 +40,19 @@ window.
    
    
 .. toctree::
-    :maxdepth: 1
-    :hidden:
+   :maxdepth: 1
+   :hidden:
 
-    Flight DATA Screen Overview<mission-planner-ground-control-station>
-    Flight PLAN Screen<mission-planner-flight-plan>
-    SETUP Screen <mission-planner-initial-setup>
-    CONFIGuration and Tuning Screens <mission-planner-configuration-and-tuning>
-    SIMULATION Screen <mission-planner-simulation>
-    Logs <common-logs>
-    Advanced Mission Planner Features <other-mission-planner-features>
-    Language Translations <mission-planner-language-translations>
-    Compass Calibration <common-compass-calibration-in-mission-planner>
-    Accelerometer Calibration <common-accelerometer-calibration>
-    Radio Control Calibration <common-radio-control-calibration>
-    RC Transmitter Flight Mode Configuration <common-rc-transmitter-flight-mode-configuration>
-    
+   Flight DATA Screen Overview<mission-planner-ground-control-station>
+   Flight PLAN Screen<mission-planner-flight-plan>
+   SETUP Screen <mission-planner-initial-setup>
+   CONFIGuration and Tuning Screens <mission-planner-configuration-and-tuning>
+   SIMULATION Screen <mission-planner-simulation>
+   Logs <common-logs>
+   Advanced Mission Planner Features <other-mission-planner-features>
+   Language Translations <mission-planner-language-translations>
+   Compass Calibration <common-compass-calibration-in-mission-planner>
+   Accelerometer Calibration <common-accelerometer-calibration>
+   Radio Control Calibration <common-radio-control-calibration>
+   RC Transmitter Flight Mode Configuration <common-rc-transmitter-flight-mode-configuration>
+   Live Video <live-video>

@@ -12,11 +12,7 @@ Omnibus F7
 
 .. note::
 
-   Support for this board is available with Copter-3.6.0 (and higher)
-
-.. note::
-
-	Due to flash memory limitations, this board does not include all ArduPilot features.
+    Due to flash memory limitations, this board does not include all ArduPilot features.
         See :ref:`Firmware Limitations <common-limited_firmware>` for details.
 
 Specifications
@@ -67,7 +63,7 @@ Default UART order
 
 - SERIAL0 = console = USB
 - SERIAL1 = Telemetry1 = USART1
-- SERIAL2 = Telemetry2 = USART3 if :ref:`BRD_ALT_CONFIG<BRD_ALT_CONFIG>` = 2, otherwise these pins are used for I2C pins (firmware 4.1 or later)
+- SERIAL2 = Telemetry2 = USART3 if :ref:`BRD_ALT_CONFIG<BRD_ALT_CONFIG>` = 2, otherwise these pins are used for I2C pins
 - SERIAL3 = GPS1 = USART6
 - SERIAL4 = GPS2 = USART2 (RX only if :ref:`BRD_ALT_CONFIG<BRD_ALT_CONFIG>` = 1, otherwise this pin is used for RC input labeled SBUS on board)
 - SERIAL5 = USER = UART7 (RX only, in V2 only)
@@ -87,15 +83,15 @@ BATT_MONITOR=4
 
 Then reboot.
 
-:ref:`BATT_VOLT_PIN<BATT_VOLT_PIN>` 13
+:ref:`BATT_VOLT_PIN<BATT_VOLT_PIN__AP_BattMonitor_Analog>` 13
 
-:ref:`BATT_AMP_OFFSET<BATT_AMP_OFFSET>` 0.008
+:ref:`BATT_AMP_OFFSET<BATT_AMP_OFFSET__AP_BattMonitor_Analog>` 0.008
 
-:ref:`BATT_CURR_PIN<BATT_CURR_PIN>` 12
+:ref:`BATT_CURR_PIN<BATT_CURR_PIN__AP_BattMonitor_Analog>` 12
 
-:ref:`BATT_VOLT_MULT<BATT_VOLT_MULT>` 10.925
+:ref:`BATT_VOLT_MULT<BATT_VOLT_MULT__AP_BattMonitor_Analog>` 10.925
 
-:ref:`BATT_AMP_PERVLT<BATT_AMP_PERVLT>` 58.0 (note, this value is valid if using Matek Systems FCHUB A5 current sensor)...will need to be calibrated to match actual current if using another make of PDB board)
+:ref:`BATT_AMP_PERVLT<BATT_AMP_PERVLT__AP_BattMonitor_Analog>` 58.0 (note, this value is valid if using Matek Systems FCHUB A5 current sensor)...will need to be calibrated to match actual current if using another make of PDB board)
 
 Dshot capability
 ================
@@ -107,4 +103,4 @@ Where to Buy
 
 - available from multiple retailers including `myairbot.com <https://store.myairbot.com/flight-controller/omnibus-f7/omninxtf7.html>`__
 
-[copywiki destination="plane,copter,rover,blimp"]
+[copywiki destination="plane,copter,rover,blimp,sub"]

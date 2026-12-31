@@ -12,11 +12,11 @@ to use and customize QRTL mode.
 Overview
 ========
 
-When QRTL mode is selected, the QuadPlane will return to the home location. By default, it will transition to fixed wing mode, executing the first part of a normal RTL, and then make an approach  as it nears the landing point and switch to VTOL mode and proceed to the landing point, then descend to a landing. See the description of this under the :ref:`Hybrid RTL<hybrid_rtl>` section for :ref:`Q_RTL_MODE<Q_RTL_MODE>` = 3.
+When QRTL mode is selected, the QuadPlane will return to the home location. By default, it will transition to fixed wing mode (if in a VTOL mode before entering, it will climb to :ref:`Q_RTL_ALT<Q_RTL_ALT>` if below that altitude, before transitioning), executing the first part of a normal RTL, and then make an approach  as it nears the landing point and switch to VTOL mode and proceed to the landing point, then descend to a landing. See the description of this under the :ref:`Hybrid RTL<hybrid_rtl>` section for :ref:`Q_RTL_MODE<Q_RTL_MODE>` = 3.
 
 If a pure VTOL QRTL is desired, then you must disable the fixed wing RTL and approach feature by setting :ref:`Q_OPTIONS<Q_OPTIONS>` bit 16. Then the following actions will then occur on a QRTL:
 
-The QuadPlane will immediately navigate towards the home location at :ref:`Q_WP_SPEED<Q_WP_SPEED>`, climbing or descending towards the :ref:`Q_RTL_ALT<Q_RTL_ALT>` altitude. Once arriving within :ref:`Q_WP_RADIUS<Q_WP_RADIUS>` distance of home, it will begin descending at :ref:`Q_WP_SPEED_DN<Q_WP_SPEED_DN>` rate, until it reaches :ref:`Q_LAND_FINAL_ALT<Q_LAND_FINAL_ALT>` at which point it will descend at :ref:`Q_LAND_SPEED<Q_LAND_SPEED>` until landing.
+The QuadPlane will immediately navigate towards the home location at :ref:`Q_WP_SPD<Q_WP_SPD>`, climbing or descending towards the :ref:`Q_RTL_ALT<Q_RTL_ALT>` altitude. Once arriving within :ref:`Q_WP_RADIUS_M<Q_WP_RADIUS_M>` distance of home, it will begin descending at :ref:`Q_WP_SPD_DN<Q_WP_SPD_DN>` rate, until it reaches :ref:`Q_LAND_FINAL_ALT<Q_LAND_FINAL_ALT>` at which point it will descend at :ref:`Q_LAND_FINAL_SPD<Q_LAND_FINAL_SPD>` until landing.
 
 .. image:: ../images/QRTL.jpg
     :target: ../_images/QRTL.jpg
@@ -24,8 +24,8 @@ The QuadPlane will immediately navigate towards the home location at :ref:`Q_WP_
 .. note::
 
     QuadPlane will recognize that it has landed if the motors are at
-    minimum but its altitude does not change more than 0.2m for one
-    second.  It does not use the altitude itself to decide whether to shut off the
+    minimum for 5 seconds and its altitude has not changed more than 0.2m for 4
+    seconds.  It does not use the altitude itself to decide whether to shut off the
     motors except that the QuadPlane must also be below :ref:`Q_LAND_FINAL_ALT<Q_LAND_FINAL_ALT>` above home(ie in the LAND FINAL phase). The altitude change for the decision can be increased, in case the altitude determination from the EKF is excessively noisy by increasing the :ref:`Q_LAND_ALTCHG<Q_LAND_ALTCHG>` value from its default value of 0.2m.
     
 
@@ -42,11 +42,8 @@ Alternatively, you may :ref:`configure the plane to return to a Rally Point <com
       plane acquires its GPS lock. It is then continuously updated as long as
       the autopilot is disarmed.
 
-      - This means if you execute an QRTL in QuadPlane, it will return to the
-	location where it was when it was armed - assuming it had
-	acquired GPS lock.
-      - Consider the use of :ref:`Rally Points <common-rally-points>` to
-	avoid returning directly to your arming point on QRTL
+      - This means if you execute an QRTL in QuadPlane, it will return to the location where it was when it was armed - assuming it had acquired GPS lock.
+      - Consider the use of :ref:`Rally Points <common-rally-points>` to avoid returning directly to your arming point on QRTL.
 
 
 .. warning::

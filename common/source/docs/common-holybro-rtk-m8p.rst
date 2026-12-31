@@ -30,14 +30,14 @@ Wiring and Connections
 
 All H-RTK GNSS models come with a GH 10-pin connector/cable that is compatible with the Pixhawk family and many other autopilots.
 
-.. note:: The cables/connectors may be modified to connect to other flight controller boards, using the Pin Map information provided above.
+.. note:: The cables/connectors may be modified to connect to other autopilot boards, using the Pin Map information provided above.
 
 Configuration
 =============
 
 For normal operation, ArduPilot's GPS parameter defaults will work for any serial port configured for ``SERIALx_PROTOCOL`` = 5. 
 
-If you are unable to preform a normal compass calibration ("compass dance") for any reason, set parameter COMPASS_ORIENT=6 (Yaw270) for proper compass orientation.
+If you are unable to perform a normal compass calibration ("compass dance") for any reason, set parameter COMPASS_ORIENT=6 (Yaw270) for proper compass orientation.
 
 GPS Accessories
 ===============

@@ -11,11 +11,11 @@ Holybro Kakute F7 Mini
 
 .. note::
 
-   Support for this board is available with ArduPilot-4.0 (and higher). Only the V1 and V2 boards are supported. The V3 board changed microporcessor type and is no longer capable of running ArduPilot.
+   Only the V1 and V2 boards are supported. The V3 board changed microprocessor type and is no longer capable of running ArduPilot.
 
 .. note::
 
-	Due to flash memory limitations, this board does not include all ArduPilot features.
+    Due to flash memory limitations, this board does not include all ArduPilot features.
         See :ref:`Firmware Limitations <common-limited_firmware>` for details.
 
 Specifications
@@ -64,7 +64,7 @@ The UARTs are marked Rn and Tn in the above pinouts. The Rn pin is the receive p
 - SERIAL2 -> UART2 (Telem2)
 - SERIAL3 -> UART3 (GPS)
 - SERIAL4 -> UART4
-- SERIAL6 -> UART6 (TX only unless :ref:`BRD_ALT_CONFIG<BRD_ALT_CONFIG>` = 1, then RX available also)
+- SERIAL6 -> UART6 (RC input)
 - SERIAL7 -> UART7 (Receive only, ESC Telemetry)
 
 RC Input
@@ -98,12 +98,12 @@ to set the following parameters to enable support for FrSky S.PORT.
 OSD Support
 ===========
 
-The KakuteF7 Mini supports OSD using :ref:`OSD_TYPE<OSD_TYPE>` 1 (MAX7456 driver).
+The KakuteF7 Mini supports OSD using [site wiki="plane,copter,rover,sub"]:ref:`OSD_TYPE<OSD_TYPE>`\ [/site][site wiki="blimp"]:ref:`OSD_TYPE<copter:OSD_TYPE>`\ [/site] 1 (MAX7456 driver).
 
 PWM Output
 ==========
 
-TThe KakuteF7 Mini supports up to 6 outputs. M1 to M4 are accessed via the connector and are :ref:`bi-directional<bidir-dshot>` capable. M5 and M6 are the pads shown on the above diagram. M1-4 and M6 outputs support DShot as well as all PWM types.M5 only supports PWM.
+The KakuteF7 Mini supports up to 6 outputs. M1 to M4 are accessed via the connector and are [site wiki="plane,copter,rover,sub"]:ref:`bi-directional<bidir-dshot>`\ [/site][site wiki="blimp"]:ref:`bi-directional<copter:bidir-dshot>`\ [/site] capable. M5 and M6 are the pads shown on the above diagram. M1-4 and M6 outputs support DShot as well as all PWM types.M5 only supports PWM.
 
 The PWM is in 3 groups:
 
@@ -124,10 +124,10 @@ sensor can be attached to pin 4 on the ESC connector.
 The correct battery setting parameters are:
 
  - :ref:`BATT_MONITOR<BATT_MONITOR>` 4, if external sensor used; 3 for voltage only
- - :ref:`BATT_VOLT_PIN<BATT_VOLT_PIN>` 13
- - :ref:`BATT_CURR_PIN<BATT_CURR_PIN>` 12 , if external sensor used.
- - :ref:`BATT_VOLT_MULT<BATT_VOLT_MULT>` 10.9
- - :ref:`BATT_AMP_PERVLT<BATT_AMP_PERVLT>` should be set to match external current sensor, if used.
+ - :ref:`BATT_VOLT_PIN<BATT_VOLT_PIN__AP_BattMonitor_Analog>` 13
+ - :ref:`BATT_CURR_PIN<BATT_CURR_PIN__AP_BattMonitor_Analog>` 12 , if external sensor used.
+ - :ref:`BATT_VOLT_MULT<BATT_VOLT_MULT__AP_BattMonitor_Analog>` 10.9
+ - :ref:`BATT_AMP_PERVLT<BATT_AMP_PERVLT__AP_BattMonitor_Analog>` should be set to match external current sensor, if used.
  
 Compass
 =======
@@ -147,7 +147,7 @@ bootloader button pressed. Then you should load the "with_bl.hex"
 firmware, using your favourite DFU loading tool.
 
 Once the initial firmware is loaded you can update the firmware using
-any ArduPilot ground station software. Updates should be done with the xxxxxxxxxx.apj firmware files.
+any ArduPilot ground station software. Updates should be done with the \*.apj firmware files.
 
 Firmware
 ========
@@ -155,4 +155,4 @@ Firmware
 Firmware for this board can be found `here <https://firmware.ardupilot.org>`_ in  sub-folders labeled
 "KakuteF7Mini".
 
-[copywiki destination="plane,copter,rover,blimp"]
+[copywiki destination="plane,copter,rover,blimp,sub"]

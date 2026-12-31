@@ -63,225 +63,147 @@ Connector pin assignments
 TELEM1, TELEM2 ports
 --------------------
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin</th>
-   <th>Signal</th>
-   <th>Volt</th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>TX (OUT)</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>RX (IN)</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Pin
+     - Signal
+     - Volt
+   * - 1
+     - VCC
+     - +5V
+   * - 2
+     - TX (OUT)
+     - +3.3V
+   * - 3
+     - RX (IN)
+     - +3.3V
+   * - 4
+     - GND
+     - GND
 
 I2C1, I2C2 port
 ---------------
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>PIN</th>
-   <th>SIGNAL</th>
-   <th>VOLT</th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>SCL</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>SDA</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - PIN
+     - SIGNAL
+     - VOLT
+   * - 1
+     - VCC
+     - +5V
+   * - 2
+     - SCL
+     - +3.3V
+   * - 3
+     - SDA
+     - +3.3V
+   * - 4
+     - GND
+     - GND
 
 CAN1, CAN2 port
 ---------------
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>PIN</th>
-   <th>SIGNAL</th>
-   <th>VOLT</th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>CAN_H</td>
-   <td>+12V</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>CAN_L</td>
-   <td>+12V</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - PIN
+     - SIGNAL
+     - VOLT
+   * - 1
+     - VCC
+     - +5V
+   * - 2
+     - CAN_H
+     - +12V
+   * - 3
+     - CAN_L
+     - +12V
+   * - 4
+     - GND
+     - GND
 
 Safety port
 -----------
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-    <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>PIN</th>
-   <th>SIGNAL</th>
-   <th>VOLT</th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>LED</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>SafKey</td>
-   <td>+3.3V</td>
-   </tr>
-   </tbody>
-   </table>
+   * - PIN
+     - SIGNAL
+     - VOLT
+   * - 1
+     - VCC
+     - +5V
+   * - 2
+     - LED
+     - +3.3V
+   * - 3
+     - SafKey
+     - +3.3V
 
 GPS1/I2C1, GPS2/I2C2 ports
 --------------------------
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>PIN</th>
-   <th>SIGNAL</th>
-   <th>VOLT</th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>TX</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>RX</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>SCL</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>5</td>
-   <td>SDA</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>6</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - PIN
+     - SIGNAL
+     - VOLT
+   * - 1
+     - VCC
+     - +5V
+   * - 2
+     - TX
+     - +3.3V
+   * - 3
+     - RX
+     - +3.3V
+   * - 4
+     - SCL
+     - +3.3V
+   * - 5
+     - SDA
+     - +3.3V
+   * - 6
+     - GND
+     - GND
 
 Power1, Power2 ports
 --------------------
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>PIN</th>
-   <th>SIGNAL</th>
-   <th>VOLT</th>
-   </tr>
-   <tr>
-   <td>1</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>3</td>
-   <td>CURRENT</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>4</td>
-   <td>VOLTAGE</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>5</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   <tr>
-   <td>6</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - PIN
+     - SIGNAL
+     - VOLT
+   * - 1
+     - VCC
+     - +5V
+   * - 2
+     - VCC
+     - +5V
+   * - 3
+     - CURRENT
+     - +3.3V
+   * - 4
+     - VOLTAGE
+     - +3.3V
+   * - 5
+     - GND
+     - GND
+   * - 6
+     - GND
+     - GND
 
 RC Input
 ========
@@ -289,11 +211,11 @@ The PPM/SBus.in pin, which by default is mapped to a timer input, can be used fo
 
 To allow CRSF and embedded telemetry available in Fport, CRSF, and SRXL2 receivers, a full UART, such as SERIAL4 (UART8) would need to be used for receiver connections. Below are setups using UART4. :ref:`SERIAL4_PROTOCOL<SERIAL4_PROTOCOL>` should be set to "23".
 
-- FPort would require :ref:`SERIAL4_OPTIONS<SERIAL6_OPTIONS>` be set to "15".
+- FPort would require :ref:`SERIAL4_OPTIONS<SERIAL4_OPTIONS>` be set to "15".
 
-- CRSF would require :ref:`SERIAL4_OPTIONS<SERIAL6_OPTIONS>` be set to "0".
+- CRSF would require :ref:`SERIAL4_OPTIONS<SERIAL4_OPTIONS>` be set to "0".
 
-- SRXL2 would require :ref:`SERIAL4_OPTIONS<SERIAL6_OPTIONS>` be set to "4" and connects only the UART4 TX pin.
+- SRXL2 would require :ref:`SERIAL4_OPTIONS<SERIAL4_OPTIONS>` be set to "4" and connects only the UART4 TX pin.
 
 Any UART can be used for RC system connections in ArduPilot also, and is compatible with all protocols except PPM. See :ref:`common-rc-systems` for details.
 
@@ -326,21 +248,21 @@ Enable Battery monitor with these parameter settings :
 
 Then reboot.
 
-:ref:`BATT_VOLT_PIN<BATT_VOLT_PIN>` 2
+:ref:`BATT_VOLT_PIN<BATT_VOLT_PIN__AP_BattMonitor_Analog>` 2
 
-:ref:`BATT_CURR_PIN<BATT_CURR_PIN>` 3
+:ref:`BATT_CURR_PIN<BATT_CURR_PIN__AP_BattMonitor_Analog>` 3
 
-:ref:`BATT_VOLT_MULT<BATT_VOLT_MULT>` 18
+:ref:`BATT_VOLT_MULT<BATT_VOLT_MULT__AP_BattMonitor_Analog>` 18
 
-:ref:`BATT_AMP_PERVLT<BATT_AMP_PERVLT>` 24
+:ref:`BATT_AMP_PERVLT<BATT_AMP_PERVLT__AP_BattMonitor_Analog>` 24
 
-:ref:`BATT2_VOLT_PIN<BATT2_VOLT_PIN>` 13
+:ref:`BATT2_VOLT_PIN<BATT2_VOLT_PIN__AP_BattMonitor_Analog>` 13
 
-:ref:`BATT2_CURR_PIN<BATT2_CURR_PIN>` 14
+:ref:`BATT2_CURR_PIN<BATT2_CURR_PIN__AP_BattMonitor_Analog>` 14
 
-:ref:`BATT2_VOLT_MULT<BATT2_VOLT_MULT>` 18
+:ref:`BATT2_VOLT_MULT<BATT2_VOLT_MULT__AP_BattMonitor_Analog>` 18
 
-:ref:`BATT2_AMP_PERVLT<BATT2_AMP_PERVLT>` 24
+:ref:`BATT2_AMP_PERVLT<BATT2_AMP_PERVLT__AP_BattMonitor_Analog>` 24
 
 
 Where to Buy
@@ -349,4 +271,4 @@ Where to Buy
 `makeflyeasy <https://www.makeflyeasy.com>`_
 `aliexpress <https://th.aliexpress.com/item/1005003505282459.html?pdp_npi=2%40dis%21USD%21US%20%24175.00%21US%20%24175.00%21%21%21%21%21%402132e4d516582952034474821e775e%2112000026091310279%21sh&spm=a2g0o.store_pc_home.productList_2002152534578.subject_1&gatewayAdapt=4itemAdapt>`_
 
-[copywiki destination="plane,copter,rover,blimp"]
+[copywiki destination="plane,copter,rover,blimp,sub"]

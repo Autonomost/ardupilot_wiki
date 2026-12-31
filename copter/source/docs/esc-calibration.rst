@@ -4,6 +4,8 @@
 Electronic Speed Controller (ESC) Calibration
 =============================================
 
+.. note:: This document applies ONLY to Copter setups, not Rover or Plane. Refer to those vehicles setup guides for ESC calibration
+
 Electronic speed controllers are responsible for spinning the motors at
 the speed requested by the autopilot. Most ESCs need to be calibrated so
 that they know the minimum and maximum pwm values that the flight
@@ -128,7 +130,7 @@ Semi Automatic ESC-by-ESC Calibration
 #. Disconnect the battery and USB cable so the autopilot powers down
 #. Connect the battery
 #. The arming tone will be played (if the vehicle has a buzzer attached)
-#. If using a autopilot with a safety button (like the Pixhawk) press it until it displays solid red
+#. If using an autopilot with a safety button (like the Pixhawk) press it until it displays solid red
 #. You will hear a musical tone then two beeps
 #. A few seconds later you should hear a number of beeps (one for each battery cell you're using) and finally a single long beep indicating the end points have been set and the ESC is calibrated
 #. Disconnect the battery and power up again normally and test as described below
@@ -155,7 +157,7 @@ The All-at-once ESC calibration mode simply causes the autopilot to pass
 through the pilot's throttle directly through to the ESCs. If you power
 up the autopilot while in this mode you’ll send the same PWM signal to all the
 ESCs. That's all it does.  Many ESCs use full throttle at startup to
-enter programming mode, full throttle postition is then saved as the
+enter programming mode, full throttle position is then saved as the
 upper end point and when you pull the throttle down to zero, that
 position is saved as the lower end point.
 

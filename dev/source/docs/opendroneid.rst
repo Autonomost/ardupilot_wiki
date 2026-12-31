@@ -12,7 +12,7 @@ ArduPilot provides methods for making firmware for autopilot systems integrating
 
 ArduPilot's tamper resistance currently consists of:
 
-- Using a special board ID for ODID (OpenDroneID) firmware that will reject normal attempts of loading firmware without the necessary functions and parameters required for compliance
+- Using a special board ID for ODID (OpenDroneID) firmware that will reject normal attempts of loading firmware without the necessary functions and parameters required for compliance. Any bootloader created with OpenDroneID capabilities also has firmware checking enabled such that it will not boot main firmware unless the board ids match.
 - Special READONLY parameters which can be set in the firmware during the compilation
 
 Future enhancements are planned.
@@ -26,9 +26,15 @@ Building Firmware for Bench Testing and Experimentation
 
 An experimental firmware version can be built for any autopilot by:
 
-- Adding the line "define AP_OPENDRONEID_ENABLED 1" to its hwdef.dat file, or simply building with the  waf build option, ``--enable-opendroneid``
-- Adding the waf build option, ``--enable-firmware-checking``, will add another tamper proofing check. If enabled, a bootloader will not run firmware with a different board ID. This extends the protection already afforded by using a unique board ID for OpenDroneID enabled autopilots that will reject normal attempts of loading firmware without the necessary functions and parameters required for compliance.
+- Adding the line "define AP_OPENDRONEID_ENABLED 1" to its hwdef.dat file, or simply building with the  waf configure option, ``--enable-opendroneid``
+- Any OpenDroneID capable firmware will add another tamper proofing check. An OpenDroneID enabled bootloader will not run firmware with a different board ID. This extends the protection already afforded by using a unique board ID for OpenDroneID enabled autopilots that will reject normal attempts of loading firmware without the necessary functions and parameters required for compliance.
 
+.. note:: you will need to build both the bootloader and the main firmware. Use "Tools/scripts/build_bootloaders.py BOARDNAME" to build the bootloader before reconfiguring waf and building the main firmware to include the bootloader with the new board id.
+
+
+Here is a video illustrating the entire process:
+
+.. youtube:: VhCXEKIkrjo 
 
 Testing
 =======
@@ -70,19 +76,19 @@ This sets up the required parameters a user would normally have to enter into th
 - Run the 'script remoteid.scr' command to load the script...you should see it announce that it has loaded the OpenDroneID module and other commands in the console
 - Set the following params:
 
-  - :ref:`DID_ENABLE<DID_ENABLE>` 1 
-  - :ref:`DID_OPTIONS<DID_OPTIONS>` 1 
-  - :ref:`DID_MAVPORT<DID_MAVPORT>` X  where x is the serial port attached to OpenDroneID module
-  - :ref:`DID_CANDRIVER<DID_CANDRIVER>` 0
+  - :ref:`DID_ENABLE<copter:DID_ENABLE>` 1 
+  - :ref:`DID_OPTIONS<copter:DID_OPTIONS>` 1 
+  - :ref:`DID_MAVPORT<copter:DID_MAVPORT>` X  where x is the serial port attached to OpenDroneID module
+  - :ref:`DID_CANDRIVER<copter:DID_CANDRIVER>` 0
   - :ref:`AHRS_EKF_TYPE<AHRS_EKF_TYPE>` 3 
-  - :ref:`GPS_TYPE<GPS_TYPE>` 1
-  - :ref:`GPS_TYPE2<GPS_TYPE2>` 0
+  - :ref:`GPS1_TYPE<GPS1_TYPE>` 1
+  - :ref:`GPS2_TYPE<GPS2_TYPE>` 0
 
 - If its a CAN module these parameters should be substituted:
 
 
-  - :ref:`DID_MAVPORT<DID_MAVPORT>` -1 
-  - :ref:`DID_CANDRIVER<DID_CANDRIVER>` 1
+  - :ref:`DID_MAVPORT<copter:DID_MAVPORT>` -1 
+  - :ref:`DID_CANDRIVER<copter:DID_CANDRIVER>` 1
 
 
 - Any OpenDroneID pre-arms should disappear and the vehicle appear on your android phone with this app: https://play.google.com/store/apps/details?id=org.opendroneid.android_osm
@@ -105,7 +111,7 @@ this will return a rather lengthy path in a similar form to:
 **/dev/serial/by-id/usb-Silicon_Labs_CP2102N_USB_to_UART_Bridge_Controller_4e7564343210ec11a33426947a109228-if00-port0**
 
 
-Start SITL using the following,  and if you will be using the SERIAL1 interface in the code (ie :ref:`DID_MAVPORT<DID_MAVPORT>` = 1) and the <path> discovered above:
+Start SITL using the following,  and if you will be using the SERIAL1 interface in the code (ie :ref:`DID_MAVPORT<copter:DID_MAVPORT>` = 1) and the <path> discovered above:
 
 .. code::
 

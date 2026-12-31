@@ -12,6 +12,7 @@ This includes:
 * `Rover <https://firmware.ardupilot.org/Rover>`__ 
 * `AntennaTracker <https://firmware.ardupilot.org/AntennaTracker>`__ 
 * `Sub <https://firmware.ardupilot.org/Sub>`__ 
+* `Blimp <https://firmware.ardupilot.org/Blimp>`__ 
 
 This page provides additional links to a number of specific builds that are considered "significant" - for example, the last builds of 
 Copter to fit on the APM2.x board.
@@ -102,4 +103,4 @@ Since we want you to have a great experience, please make sure that you do all o
 
 
 
-[copywiki destination="copter,plane,rover,planner,planner2,antennatracker,dev,ardupilot,mavproxy"]
+[copywiki destination="copter,plane,rover,sub,blimp,planner,planner2,antennatracker,dev,ardupilot,mavproxy"]

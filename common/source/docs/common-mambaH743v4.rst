@@ -1,13 +1,13 @@
 .. _common-mambaH743v4:
-[copywiki destination="plane,copter,rover,blimp"]
+[copywiki destination="plane,copter,rover,blimp,sub"]
 ============
 Mamba H743v4
 ============
 
-The MambaH743v4 is a flight controller produced by `Diatone <https://www.diatone.us>`__.
+The MambaH743v4 is an autopilot produced by `Diatone <https://www.diatone.us>`__.
 
 .. image:: ../../../images/MambaH743v4.jpg
-   :target: ../../_images/MambaH743v4.jpg
+   :target: ../_images/MambaH743v4.jpg
 
 
 Specifications
@@ -48,7 +48,7 @@ Pinout
 ======
 
 .. image:: ../../../images/MambaH743v4_pinout.jpg
-    :target: ../../_images/MambaH743v4_pinout.jpg
+    :target: ../_images/MambaH743v4_pinout.jpg
 
 UART Mapping
 ============
@@ -57,13 +57,13 @@ The UARTs are marked RXn and TXn in the above pinouts. The RXn pin is the receiv
 
 -   SERIAL0 -> USB
 -   SERIAL1 -> USART1 (RX/SBUS, DMA-enabled)
--   SERIAL2 -> USART2 (TELEM2)
+-   SERIAL2 -> USART2 (GPS)
 -   SERIAL3 -> USART3 (GPS)
--   SERIAL4 -> UART4 (GPS, DMA-enabled)
+-   SERIAL4 -> UART4 (WIFI, DMA-enabled)
 -   SERIAL5 -> UART5 
 -   SERIAL6 -> USART6 (ESC Telemetry)
 -   SERIAL7 -> UART7 (DMA-enabled)
--   SEIRAL8 -> UART8
+-   SERIAL8 -> UART8
 
 RC Input
 ========
@@ -76,9 +76,9 @@ RC input is configured on the RX1 (UART1_RX) pin. It supports all serial RC prot
 
 - SBUS/DSM/SRXL connects to the RX1 pin, but SBUS requires that the :ref:`SERIAL1_OPTIONS<SERIAL1_OPTIONS>` be set to "3".
 
-- FPort requires connection to TX1 and :ref:`SERIAL7_OPTIONS<SERIAL7_OPTIONS>` be set to "7".
+- FPort requires connection to TX1 and :ref:`SERIAL1_OPTIONS<SERIAL1_OPTIONS>` be set to "7".
 
-- CRSF also requires a TX1 connection, in addition to RX1, and automatically provides telemetry. Set :ref:`SERIAL1_OPTIONS<SERIAL7_OPTIONS>` to "0".
+- CRSF also requires a TX1 connection, in addition to RX1, and automatically provides telemetry. Set :ref:`SERIAL1_OPTIONS<SERIAL1_OPTIONS>` to "0".
 
 - SRXL2 requires a connection to TX1 and automatically provides telemetry.  Set :ref:`SERIAL1_OPTIONS<SERIAL1_OPTIONS>` to "4".
 
@@ -95,7 +95,7 @@ FrSky Telemetry is supported using any UART TX pin. You need to set the followin
 OSD Support
 ============
 
-The MambaH743v4 supports OSD using :ref:`OSD_TYPE<OSD_TYPE>` = 1 (MAX7456 driver).
+The MambaH743v4 supports OSD using [site wiki="plane,copter,rover,sub"]:ref:`OSD_TYPE<OSD_TYPE>`\ [/site][site wiki="blimp"]:ref:`OSD_TYPE<copter:OSD_TYPE>`\ [/site] = 1 (MAX7456 driver).
 
 PWM Output
 ===========
@@ -111,6 +111,12 @@ The PWM is in 4 groups:
 
 Channels within the same group need to use the same output rate. If any channel in a group uses DShot then all channels in the group need to use DShot. Channels 1-8 support bi-directional DShot.
 
+.. note:: for users migrating from BetaflightX quads, the first four outputs M1-M4 have been configured for use with existing motor wiring using these default parameters:
+
+- [site wiki="copter,rover,blimp"]:ref:`FRAME_CLASS<FRAME_CLASS>`\ [/site][site wiki="plane,sub"]:ref:`FRAME_CLASS<copter:FRAME_CLASS>`\ [/site] = 1 (Quad)
+- [site wiki="copter,rover"]:ref:`FRAME_TYPE<FRAME_TYPE>`\ [/site][site wiki="blimp"]:ref:`FRAME_TYPE<copter:FRAME_TYPE>`\ [/site][site wiki="plane,sub"]:ref:`FRAME_TYPE<copter:FRAME_TYPE>`\ [/site] = 12 (BetaFlightX) 
+
+
 Battery Monitoring
 ==================
 
@@ -119,10 +125,10 @@ The board does not have a built-in current sensor. The voltage sensor can handle
 Typical battery setting parameters are:
 
 -   :ref:`BATT_MONITOR<BATT_MONITOR>` = 4
--   :ref:`BATT_VOLT_PIN<BATT_VOLT_PIN>` = 11
--   :ref:`BATT_CURR_PIN<BATT_CURR_PIN>` = 13
--   :ref:`BATT_VOLT_MULT<BATT_VOLT_MULT>` = 11.1
--   :ref:`BATT_AMP_PERVLT<BATT_AMP_PERVLT>` = 64 (will depend on external current sensor)
+-   :ref:`BATT_VOLT_PIN<BATT_VOLT_PIN__AP_BattMonitor_Analog>` = 11
+-   :ref:`BATT_CURR_PIN<BATT_CURR_PIN__AP_BattMonitor_Analog>` = 13
+-   :ref:`BATT_VOLT_MULT<BATT_VOLT_MULT__AP_BattMonitor_Analog>` = 11.1
+-   :ref:`BATT_AMP_PERVLT<BATT_AMP_PERVLT__AP_BattMonitor_Analog>` = 64 (will depend on external current sensor)
 
 Compass
 =======
@@ -132,7 +138,7 @@ The MambaH743v4 does not have a builtin compass, but you can attach an external 
 Firmware
 ========
 
-Firmware for this board can be found `here <https://firmware.ardupilot.org>`_ in  sub-folders labeled "MambaH743v4"".
+Firmware for this board can be found `here <https://firmware.ardupilot.org>`_ in  sub-folders labeled "MambaH743v4".
 
 Loading Firmware
 ================

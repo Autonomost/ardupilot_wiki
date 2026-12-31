@@ -6,14 +6,14 @@ Reference Frames
 
 .. image:: ../images/reference-frames-top-image.jpg
 
-This section includes details on tested frames to speed up DIY builds of multicopters.  If you are looking for a completely ready-to-use vehicle please see our `RTF wiki page <https://ardupilot.org/ardupilot/docs/common-rtf.html>`__.
+This section includes details on tested frames to speed up DIY builds of multicopters.  If you are looking for a completely ready-to-use vehicle please see our :ref:`RTF wiki page <common-rtf>`.
 
 .. toctree::
     :maxdepth: 1
 
-    Hexsoon EDU450 <reference-frames-hexsoon-edu450>
-    Hexsoon TD650 <reference-frames-hexsoon-td650>
-	Holybro S500 <reference-frames-holybro-s500>
+    Hexsoon EDU-450 <reference-frames-hexsoon-edu450>
+    Hexsoon EDU-650 <reference-frames-hexsoon-td650>
+    Holybro S500 <reference-frames-holybro-s500>
     AmovLab P200 <reference-frames-amovlab-p200>
     iFlight Chimera 7 <reference-frames-iflight-chimera7>
 

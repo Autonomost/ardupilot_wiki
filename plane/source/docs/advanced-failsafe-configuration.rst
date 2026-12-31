@@ -58,8 +58,8 @@ Enabling the AFS failsafe system
 
 To enable the AFS failsafe system you need to set the :ref:`AFS_ENABLE<AFS_ENABLE>` parameter to 1. The default is zero, which means all the other options are disabled.
 
-Note that the AFS system is only built into Plane by default on higher
-end autopilot boards like the PX4 and Pixhawk.
+Note that the AFS system is only built into Plane by default only on higher
+memory autopilot boards like the CubeOrange and Pixhawk6X. Check the :ref:`Firmware Limitations page <binary-features>` for your autopilot.
 
 AFS Termination
 ---------------
@@ -105,7 +105,7 @@ described below.
 Geofence Breach
 ~~~~~~~~~~~~~~~
 
-If a :ref:`geofence <geofencing>` is enabled then the AFS failsafe module
+If a :ref:`geofence <common-geofencing-landing-page>` is enabled then the AFS failsafe module
 will monitor the aircraft for a breach of the boundaries of the geofence
 (and lower and upper geofence altitudes if set). If a breach happens
 then the AFS system will immediately terminate the flight (see
@@ -196,16 +196,16 @@ The AFS system monitors the health of the link between your ground
 station and your aircraft. It does this by looking for HEARTBEAT MAVLink
 messages coming from the ground station.
 
-If the aircraft does not receive a HEARTBEAT message for a period of 10
-seconds then it enters a GCS failsafe state. It then looks for a
+If the aircraft does not receive a HEARTBEAT message for a period of AFS_GCS_TIMEOUT
+seconds then it enters a GCS failsafe state. (The default is 10 seconds.) It then looks for a
 :ref:`AFS_WP_COMMS<AFS_WP_COMMS>` parameter, and if that is non-zero it will change the
 current target waypoint to the one given in :ref:`AFS_WP_COMMS<AFS_WP_COMMS>`. You should
 set up a section of your mission with whatever actions you want to take
-on loss of communications.
+on loss of communications. This jump to a designated mission item normally only occur if the failsafe happens while in AUTO mode. To make it occur in any autothrottle controlled mode ( like CRUISE or GUIDED), you will need to set the :ref:`AFS_OPTIONS<AFS_OPTIONS>` bit 1 (+2 to value of param).
 
 If GPS lock is lost at the same time as GCS communications is lost then
 that is considered a "dual loss", and the aircraft will immediately
-terminate.
+terminate if the :ref:`AFS_DUAL_LOSS<AFS_DUAL_LOSS>` is enabled ("1").
 
 Note that the monitoring of HEARTBEAT messages only tells the autopilot
 that it can see messages from the ground station. It does not mean the
@@ -220,9 +220,9 @@ re-established. This counter is only incremented if the 2nd communication
 failure happens at least 30 seconds after the previous one (to account
 for a short period of communications failure).
 
-If during a period of GPS loss the aircraft also loses communications
-with the ground station then this is termed a "dual loss", and the
-aircraft will terminate if :ref:`AFS_DUAL_LOSS<AFS_DUAL_LOSS>` is 1.
+If the GSC loss is recovered while in this failsafe state, then, normally, the mission item pointer is returned to whatever mission item was active when the failsafe occurred. To prevent this, and continue on with whatever missions sequence is executing due to the failsafe, you will need to set the :ref:`AFS_OPTIONS<AFS_OPTIONS>` bit 0 (+1 to the value).
+
+.. note:: even if the GSC AFS failsafe was entered from a mode other than AUTO, and the :ref:`AFS_OPTIONS<AFS_OPTIONS>` bit 0 is set, the vehicle will start executing the current item pointed to when the failsafe was entered, even though it was not in AUTO mode.
 
 RC Loss
 ~~~~~~~
@@ -262,6 +262,14 @@ the aircraft is a danger to people or other aircraft. To force an
 immediate termination you should use the :ref:`AFS_TERMINATE<AFS_TERMINATE>` parameter. By
 setting that parameter to 1 the aircraft will immediately terminate.
 
+AFS_OPTIONS
+------------------
+The behavior of AFS due to GSC loss can be modified by the setting of the :ref:`AFS_OPTIONS<AFS_OPTIONS>` bitmask parameter (no bits are set by default):
+
+- bit 0 (+1), if set, the aircraft will continue with the current mission item even after GCS connection is recovered. If not set, the aircraft will jump back to the mission item right before GCS failsafe occurs 
+- bit 1 (+2), if set, will also force entering AUTO when GCS failsafe occurs while in any throtlled controlled modes other than AUTO (ie CRUISE, GUIDED, etc.).
+- bit 2 (+4), if set and the vehicle is already in return path (the current mission item is already ahead of DO_RETURN_PATH_START mission item), then the aircraft will not take action when GCS failsafe occurs. For example, if GCS failsafe occurs during a landing attempt, the aircraft should just land instead of starting the landing sequence again.
+
 Example AFS failsafe mission
 ----------------------------
 
@@ -290,7 +298,7 @@ testing you would use:
 
 The key parameters for failsafe testing in SITL are:
 
--  Test GPS failure: param set SIM_GPS_DISABLE 1
+-  Test GPS failure: param set :ref:`SIM_GPS1_ENABLE<SIM_GPS1_ENABLE>` 0
 -  Test RC failure: param set SIM_RC_FAIL 1
 -  Test comms failure: set heartbeat 0
 -  Test fence failure: switch to CRUISE mode and fly across boundary
@@ -301,7 +309,7 @@ Additional tips for AFS failsafe users
 
 You need to ensure that your geofence is enabled before takeoff. This
 can either be done as part of your preflight checklist, or you could set
-a `FENCE_CHANNEL`` and enable it from within your transmitter.  This ensures
+the fence enable RC switch auxiliary function (RCx_OPTION = 11) and enable it from within your transmitter.  This ensures
 that if your transmitter is out of range that the fence remains enabled.
 
 Settings for Outback Challenge 2014

@@ -1,5 +1,5 @@
 .. _common-choosing-a-ground-station:
-[copywiki destination="plane,copter,rover,blimp"]
+[copywiki destination="plane,copter,rover,blimp,sub"]
 =========================
 Choosing a Ground Station
 =========================
@@ -12,40 +12,34 @@ Overview
 ========
 
 A ground station is typically a software application, running on a
-ground-based computer, that communicates with your UAV via :ref:`wireless telemetry <common-telemetry-landingpage>`. It displays real-time data
+ground-based computer,phone,or transmitter, that communicates with your UAV via :ref:`wireless telemetry <common-telemetry-landingpage>` or USB cable. It displays real-time data
 on the UAVs performance and position and can serve as a “virtual
 cockpit”, showing many of the same instruments that you would have if
 you were flying a real plane. A GCS can also be used to control a UAV in
 flight, uploading new mission commands and setting parameters. It is
 often also used to monitor the live video streams from a UAV’s cameras.
 
-There are at least ten different ground control stations. On desktop there is (*Mission
-Planner*, *APM Planner 2*, *MAVProxy*, *QGroundControl* and *UgCS*. For Tablet/Smartphone there is
-*Tower* (DroidPlanner 3), *MAVPilot*, *AndroPilot* and *SidePilot* that can be
-used to communicate with ArduPilot (i.e.
-:ref:`Copter <copter:home>`,
-`Plane <https://ardupilot.org/plane/index.html>`_,
-:ref:`Rover <rover:home>`,
-:ref:`AntennaTracker <antennatracker:home>`).
+A GCS is also required to setup the configuration of the autopilot prior to its use and to update the autopilot's firmware.
+
+There are at least ten different ground control stations. On desktop there is *Mission
+Planner*, *APM Planner 2*, *MAVProxy*, *QGroundControl*, *UgCS*, *LOGOS*, *FlightZoomer*, and *ArduDeck*. For Tablet/Smartphone there are
+*QGroundControl*, *Tower* (DroidPlanner 3), *MAVPilot*, *AndroPilot*, *SidePilot*, *ArduDeck* and *Field Mission Planner* that can be
+used to communicate with ArduPilot.
 
 The decision to select a particular GCS often depends on your vehicle
 and preferred computing platform:
 
 -  **Ready-to-fly** users may prefer the portability and ease of use of
-   *Tower* (Droid Planner 3), or another GCS running on a tablet or
+   *QGroundControl*, or another GCS running on a tablet or
    phone.
 -  **DIY/Kit** users and developers often have to access configuration
    and analysis tools, and would therefore need (at least initially)
-   *Mission Planner*, *APM Planner 2* or another more full-featured GCS.
+   *Mission Planner*, *QGroundControl*, *APM Planner 2* or another more full-featured GCS.
+-  **Code Developers** will appreciate some of *MAVProxy's* features.
 
-.. note::
 
-   This wiki primarily refers to set-up and configuration using the
-   Mission Planner, because it was created first and is the most
-   full-featured GCS.
-
-Comparison Desktop
-==================
+Desktop GCSs
+============
 
 Mission Planner
 ---------------
@@ -68,10 +62,10 @@ Full featured and widely used GCS.
 APM Planner 2.0
 ---------------
 
-The best autopilot for use on MAC and Linux platforms. It has a smaller
-user base and a reduced feature set when compared with Mission Planner.
+A GCS for use on macOS, Linux & Windows platforms. It has a smaller
+user base and a reduced feature set when compared with others.
 
-- **Platform**: Windows, Mac OS X, Linux
+- **Platform**: Windows, macOS, Linux
 - **Licence**: `Open source <https://github.com/ArduPilot/apm_planner/blob/master/license.txt>`__
    (GPLv3)
 
@@ -86,7 +80,7 @@ user base and a reduced feature set when compared with Mission Planner.
 MAVProxy
 --------
 
-Linux GCS often used by Plane developers. Primarily a command line
+Linux GCS often used by code developers. Primarily a command line
 interface with graphical modules for map and mission editing. Written in
 Python, and extensible via python modules.
 
@@ -108,7 +102,7 @@ QGroundControl works with MAVLink capable autopilots including ArduPilot.
 It's unique among the GCS offerings as it runs on all platforms desktop and mobile.
 
 -  **Platform**: Windows, Mac OS X, Linux, Android and iOS
--  **Licence**: `Open Source <http://www.qgroundcontrol.org/license>`__
+-  **Licence**: `Open Source <https://github.com/mavlink/qgroundcontrol/blob/master/.github/COPYING.md>`__
    (GPLv3)
 
 .. image:: ../../../images/QGroundControlTabletImage.jpg
@@ -134,16 +128,78 @@ Supports multi-node installation, meaning that it is possible to connect multipl
 
 -  **Platform**: Windows, Mac OS X, Ubuntu
 -  **Licence**: Proprietary with a free licence available as well (UgCS Open)
-
-.. image:: https://www.ugcs.com/files/2016-04/1459769168_elevation-profile.jpeg
-    :target:  https://www.ugcs.com/files/2016-04/1459769168_elevation-profile.jpeg
-
 -  `UgCS Website <http://www.ugcs.com>`__
 -  `DIY Drones Group for UgCS Users <https://diydrones.com/group/ugcs>`__
 -  `UgCS Github Repository <https://github.com/ugcs>`__
 
-Comparison Mobile
-=================
+LOGOS
+-----
+
+GCS designed to streamline the planning of complex missions that include area scanning, taking photos, & videos. It provides a 3D view mode, binding of physical structures and an in-built simulator that helps to better visualize planned missions.
+
+-  **Platform**: Windows
+-  **Licence**: Proprietary. Can be used freely, but advanced features are not available without purchase.
+
+.. image:: ../../../images/LOGOS_GCS.png
+    :target: ../_images/LOGOS_GCS.png
+
+-  `Download <https://aerologos.by/download>`__
+-  `Website <https://aerologos.by/>`__
+-  `Youtube <https://www.youtube.com/@AerologosBusinessAccount/>`__
+
+FlightZoomer
+------------
+
+GCS designed for flying rather than managing the vehicle, with a cockpit based on a modern airliner. It provides airliner-style instruments and autopilot modes, a Flight Management System with LNAV/VNAV route following, terrain awareness displays and a synthetic 3D outside view generated from telemetry. It can connect to the vehicle through standard telemetry or its own 3G/4G cellular link. Supports Copter and Plane.
+
+-  **Platform**: Windows 10 and later (PC, notebook or tablet)
+-  **Licence**: Proprietary
+-  `Website <http://www.flightzoomer.com/>`__
+-  `Documentation <http://www.flightzoomer.com/manual/hfw_contents.html>`__
+-  `Microsoft Store <https://apps.microsoft.com/detail/9pc8nw0z900j>`__
+
+ArduDeck
+--------
+
+Open source desktop GCS for ArduPilot and PX4 vehicles over MAVLink. It also configures Betaflight and INAV boards over MSP.
+It covers vehicle setup (parameters with descriptions, calibration and setup wizards, firmware flashing), mission, fence and rally planning
+with survey patterns and terrain-aware altitude profiles, real-time telemetry with map instruments, multi-vehicle operation,
+DataFlash and ULog log analysis, MAVLink signing and a built-in SITL launcher. It serves terrain data to the autopilot[site wiki="plane"] (see :ref:`common-terrain-following`)[/site][site wiki="blimp"] (see :ref:`plane:common-terrain-following`)[/site].
+A mobile app for Android and iOS is described under :ref:`Mobile GCSs <common-choosing-a-ground-station-mobile>`.
+
+-  **Platform**: Windows, Mac OS X, Linux
+-  **Licence**: `Open source <https://github.com/rubenCodeforges/ardudeck/blob/master/LICENSE>`__
+   (GPLv3)
+
+.. image:: ../../../images/ardudeck_desktop_map_and_synthetic_vision.jpg
+    :target: ../_images/ardudeck_desktop_map_and_synthetic_vision.jpg
+
+-  `Website <https://ardudeck.com>`__
+-  `Download and Install <https://ardudeck.com/docs/Getting-Started/>`__
+-  `Support Forum <https://discuss.ardupilot.org/t/ardudeck-open-source-cross-platform-gcs/142407>`__
+-  `Issues List <https://github.com/rubenCodeforges/ardudeck/issues>`__
+-  `Source Code <https://github.com/rubenCodeforges/ardudeck>`__
+
+.. _common-choosing-a-ground-station-mobile:
+
+Mobile GCSs
+===========
+
+QGroundControl
+--------------
+
+QGroundControl works with MAVLink capable autopilots including ArduPilot.
+It's unique among the GCS offerings as it runs on all platforms desktop and mobile.
+
+-  **Platform**: Windows, Mac OS X, Linux, Android and iOS
+-  **Licence**: `Open Source <https://github.com/mavlink/qgroundcontrol/blob/master/.github/COPYING.md>`__
+   (GPLv3)
+
+.. image:: ../../../images/QGroundControlTabletImage.jpg
+    :target: ../_images/QGroundControlTabletImage.jpg
+
+-  `Website <http://qgroundcontrol.com/>`__
+-  `Support Forum <https://discuss.px4.io/c/qgroundcontrol/15>`__
 
 Tower
 -----
@@ -211,6 +267,46 @@ See website for how-to on how connect it to your autopilot
 -  `Support Forum <http://sidepilot.net/forum>`__
 -  `iTunes Store link <https://itunes.apple.com/us/app/sidepilot/id1138193193?ls=1&mt=8>`__
 
+ArduDeck (mobile)
+-----------------
+
+Field GCS for ArduPilot on phones and tablets, the mobile companion to the ArduDeck desktop application.
+It connects over USB OTG (telemetry radio or cable), Bluetooth Low Energy, or wifi using UDP or TCP, and shows a moving map
+with flight instruments, live video, the mission stored on the vehicle (missions are edited in the desktop application),
+the full parameter list and field calibrations (compass, level, accelerometer and gyroscope).
+A second screen mode mirrors telemetry forwarded from ArduDeck on the desktop.
+
+-  **Platform**: Android phones and tablets (open beta), iPhone and iPad (TestFlight beta)
+-  **Licence**: Proprietary, free
+
+.. image:: ../../../images/ardudeck_mobile_map_and_synthetic_vision.jpg
+    :target: ../_images/ardudeck_mobile_map_and_synthetic_vision.jpg
+
+-  `Google Play <https://play.google.com/store/apps/details?id=com.ardudeck.gcs>`__
+-  `TestFlight beta (iOS) <https://testflight.apple.com/join/FMPtzrAz>`__
+-  `Website <https://ardudeck.com>`__
+-  `Support Forum <https://discuss.ardupilot.org/t/ardudeck-open-source-cross-platform-gcs/142407>`__
+
+Field Mission Planner
+---------------------
+
+Mission planner and GCS for Copter agricultural spraying. Draw a field on a satellite map, add
+cut-outs (trees, ponds, power-line corridors found from OpenStreetMap) and it generates a
+boustrophedon coverage route that avoids them, with a geofence from the field outline. Exports
+``.waypoints`` / ``.plan`` for Mission Planner / QGroundControl, or uploads over MAVLink (USB,
+WiFi via an ELRS TX backpack, Bluetooth; from a browser the backpack needs the project's
+`WebSocket firmware <https://github.com/tecelskyyivan-alt/ardu-field-planner/blob/main/docs/elrs-backpack-browser.md>`__) with read-back verification, live telemetry and a GPS
+jamming/spoofing alarm. Planning works offline; runs in the browser without installation.
+
+-  **Platform**: Android, browser (any desktop or phone, installable as a PWA), Windows / macOS from source
+-  **Licence**: `Open source <https://github.com/tecelskyyivan-alt/ardu-field-planner/blob/main/LICENSE>`__
+   (GPLv3)
+
+-  `Web app <https://tecelskyyivan-alt.github.io/ardu-field-planner/>`__
+-  `Download (Android APK) <https://github.com/tecelskyyivan-alt/ardu-field-planner/releases/latest>`__
+-  `Issues List <https://github.com/tecelskyyivan-alt/ardu-field-planner/issues>`__
+-  `Source Code <https://github.com/tecelskyyivan-alt/ardu-field-planner>`__
+
 AndroPilot
 ----------
 
@@ -243,18 +339,14 @@ Android
 
 For Android devices, you will need:
 
--  Android based tablet that can act as a USB host. Google Nexus tablets
-   are recommended, and the compatible hardware lists for the different
-   GCSs are listed in the table above.
--  :ref:`SiK Telemetry Radio System <common-sik-telemetry-radio>` or
-   similar (915 Mhz for US, 433 for Europe) which includes the
-   bidirectional ground and air telemetry units.
--  USB OTG cable (typically less than $2 on
-   `ebay <http://www.ebay.com/sch/i.html?_trksid=m570.l3201&_nkw=usb+otg+cable&_sacat=0>`__
-   and
-   `Amazon <http://www.amazon.com/T-Flash-Adapter-Samsung-GT-i9100-GT-N7000/dp/B005FUNYSA/ref=sr_1_5?ie=UTF8&qid=1376262351&sr=8-5&keywords=android+otg+cable>`__).
+-  Android based tablet or smartphone. *QGroundControl* can utilize Bluetooth, WIFI, or USB connectivity to the autopilot from the phone. For USB the device must be ablke to act as a USB host (OTG). 
+- A connectivity method to vehicle's autopilot:
+   - :ref:`SiK Telemetry Radio System <common-sik-telemetry-radio>` or other radio telemetry (:ref:`common-telemetry-landingpage`) with OTG cable can be used for long range, in-the-air, connectivity to a similar vehicle telemetry unit.
+   - WIFI (:ref:`common-esp8266-telemetry`)
+   - Bluetooth (:ref:`common-mission-planner-bluetooth-connectivity`)
+   - for benchtop USB connectivity, a USB OTG cable (typically less than $2 on `ebay <http://www.ebay.com/sch/i.html?_trksid=m570.l3201&_nkw=usb+otg+cable&_sacat=0>`__ and `Amazon <http://www.amazon.com/T-Flash-Adapter-Samsung-GT-i9100-GT-N7000/dp/B005FUNYSA/ref=sr_1_5?ie=UTF8&qid=1376262351&sr=8-5&keywords=android+otg+cable>`__ ).
+   - Some other telemetry method (:ref:`common-telemetry-landingpage`)
 
-   
 iOS
 ---
 
@@ -271,7 +363,38 @@ Desktop PCs (Windows/Mac/Linux)
 
 For Desktop devices you will need:
 
--  :ref:`SiK Telemetry Radio System <common-sik-telemetry-radio>` or
-   :ref:`similar <common-telemetry-landingpage>` (915 Mhz for US, 433 for
-   Europe) which includes the bidirectional ground and air telemetry
-   units.
+-  A USB cable, BT module, WIFI adapter, or other connectivity means as listed here (:ref:`common-telemetry-landingpage`)
+
+[site wiki="plane"]
+
+.. toctree::
+   :hidden:
+
+   ArduPlane_MAVLink_Messages
+
+[/site]
+[site wiki="copter"]
+
+.. toctree::
+   :hidden:
+
+   ArduCopter_MAVLink_Messages
+
+[/site]
+[site wiki="rover"]
+
+.. toctree::
+   :hidden:
+
+   Rover_MAVLink_Messages
+
+[/site]
+[site wiki="sub"]
+
+.. toctree::
+   :hidden:
+
+   ArduSub_MAVLink_Messages
+
+[/site]
+

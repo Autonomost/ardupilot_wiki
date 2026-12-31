@@ -1,5 +1,6 @@
-
 .. _building-setup-windows10:
+
+**ARCHIVED** see :ref:`building-setup-windows10_new`
 
 ====================================================================
 Setting up the Build Environment on Windows 10/11 using WSL1 or WSL2
@@ -37,7 +38,7 @@ The official instructions are `here <https://docs.microsoft.com/en-us/windows/ws
 
     * To reload the path variables in WSL either close the terminal and reopen it or use: ``logout``
 
-#. Install an XWindows application to run graphical programs such as SITL by installing `VcXsrv <https://sourceforge.net/projects/vcxsrv/>`_, `Cygwin X <https://x.cygwin.com/>`_ or `Xming <https://sourceforge.net/projects/xming/>`_ on Windows.
+#. If using Windows 10 install an XWindows application to run graphical programs such as SITL by installing `VcXsrv <https://sourceforge.net/projects/vcxsrv/>`_, `Cygwin X <https://x.cygwin.com/>`_ or `Xming <https://sourceforge.net/projects/xming/>`_ on Windows. For Windows 11 this is not necessary.
 
 #. If desired, change default WSL parameters as described `at this link <https://docs.microsoft.com/en-us/windows/wsl/wsl-config#configure-global-options-with-wslconfig>`_. These parameters allow you to set for example the amount of memory and number of processors used by WSL.
 
@@ -90,12 +91,14 @@ As of July 2022, Microsoft's solution of providing USB access to WSL2 via usbipd
 .. note:: WSL1 can upload to boards by default with no additional changes. This is due to differences in how USB devices are handled.
 
 
+
+
 Using SITL with WSL and XWindows (Windows 10 only)
 --------------------------------------------------
 
 Windows 11 has a built-in XServer that is automatically set up. This section can be skipped if you are using Windows 11.
 
-When using SITL with default options or ``--console --map`` an installed XWindows application must be started first. If not, the following error message will appear when running:
+When using SITL (e.g. ``Tools/autotest/sim_vehicle.py``) with default options or ``--console --map`` an installed XWindows application must be started first. If not, the following error message will appear when running:
 
 ::
 
@@ -126,7 +129,7 @@ Using VcXsrv to Create XWindows Displays
         * Under ``Inbound Rules`` find ``VcXsrv windows xserver`` and ensure ``Allow Connection`` is enabled for your network type ``Private``, ``Public``, or both
         * Check ``Outbound Rules`` as well
 
-.. note:: this step is not required in Win11 since it already itegrates the grahical interface into its WSL2 environment.
+.. note:: this step is not required in Win11 since it already integrates the graphical interface into its WSL2 environment.
 
 Code Editing in WSL Using VSCode (Optional)
 -------------------------------------------
@@ -171,9 +174,9 @@ See this `guide <https://docs.microsoft.com/en-us/windows/wsl/tutorials/wsl-git#
 File System Access between WSL and Windows
 ------------------------------------------
 
-From within WSL, the Windows drives are referenced in the /mnt directory. For example, to list documents within your (<username>) documents folder: ``ls /mnt/c/'Documents and Settings'/<username>/Documents`` or ``ls /mnt/c/Users/<username>/Documents``. You can also use the command ``explorer.exe .`` to open a Windows file explorer window in the current Linux directory. Take care that the editor being used on the Windows side does not change the line endings. Corruption of files is possible if care is not taken when crossing between file systems.
+From within WSL, the Windows drives are referenced in the /mnt directory. For example, to list documents within your (<username>) documents folder: ``ls /mnt/c/'Documents and Settings'/<username>/Documents`` or ``ls /mnt/c/Users/<username>/Documents``. You can also use the command ``explorer.exe .`` to open a Windows file explorer window in the current Linux directory. Take care that the editor being used on the Windows side does not change the line endings. Corruption of files is possible if care is not taken when crossing between file systems. In Windows 11, the Linux file manager 'nautilus' or Windows 'explorer.exe' can be invoked from the command line.
 
-From within Windows, the WSL distribution's files are located at (type in windows Explorer address bar): ``\\wsl$\<distribution name>`` (e.g. ``\\wsl$\Ubuntu-20.04``).
+From within Windows 10, the WSL distribution's files are located at (type in windows Explorer address bar): ``\\wsl$\<distribution name>`` (e.g. ``\\wsl$\Ubuntu-20.04``). Within Windows 11, the files are accessible under the Ubuntu directory in file explorer. Be careful modifying WSL text files in Windows editors since line endings are different in the two file systems.
 
 .. note::
 

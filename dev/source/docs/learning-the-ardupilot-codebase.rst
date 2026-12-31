@@ -40,9 +40,13 @@ Tutorial steps
     Copter - Motors Library <code-overview-copter-motors-library>
     Copter - PosControl and Navigation <code-overview-copter-poscontrol-and-navigation>
     Copter - Object Avoidance <code-overview-object-avoidance>
+    Copter - Adding Custom Attitude Controller <copter-adding-custom-controller>
     Rover - Adding a new drive mode <rover-adding-a-new-drive-mode>
-    Rover - L1 navigation controller <rover-L1>
+    Rover - waypoint navigation <rover-L1>
     Plane - Architecture overview <plane-architecture>
+    Plane - Adding a new flight mode <plane-adding-a-new-flight-mode>
+    Plane - Navigation and Altitude Control <plane-navigation-overview>
+    Plane - Adding Custom Controllers <plane-adding-custom-controller>
     Adding a new Log message <code-overview-adding-a-new-log-message>
     Adding a new MAVLink message <code-overview-adding-a-new-mavlink-message>
     Adding a new MAVLink Gimbal <code-overview-adding-support-for-a-new-mavlink-gimbal>
@@ -56,4 +60,4 @@ Other Tutorials
 
 Although not strictly part of ArduPilot this tutorial may also be useful
 
-- `DroneKit <https://dronekit-python.readthedocs.io/en/latest/>`__
+- `DroneKit <https://dronekit.io>`__

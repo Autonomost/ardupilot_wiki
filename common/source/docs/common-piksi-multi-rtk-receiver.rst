@@ -7,11 +7,7 @@ Swift Navigation's Piksi Multi RTK GPS Receiver
 This article provides a brief overview of Piksi Multi multi-band multi-constellation RTK GPS receiver, available from `Swift Navigation <https://www.swiftnav.com/>`__.
 
 .. image:: ../../../images/PiksiMulti.jpg
-	:target: ../_images/PiksiMulti.jpg
-
-.. note::
-
-     Piksi Multi RTK GPS is supported in Copter-3.5 (and higher), Plane 3.8.0 (and higher) and Rover 3.1 (and higher)
+    :target: ../_images/PiksiMulti.jpg
 
 .. note::
 

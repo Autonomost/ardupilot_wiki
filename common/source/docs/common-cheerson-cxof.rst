@@ -4,7 +4,7 @@
 Cheerson CX-OF Optical Flow
 ===========================
 
-[copywiki destination="copter,plane"]
+[copywiki destination="copter,plane,rover"]
 
 The Cheerson CX-OF optical flow sensor is a lightweight and low cost optical flow sensor which can be used to improve horizontal position control especially in GPS denied environments.
 
@@ -14,7 +14,7 @@ The Cheerson CX-OF optical flow sensor is a lightweight and low cost optical flo
 Where to Buy
 ------------
 
-The sensor is available from various retailers incluing `Banggood.com <https://www.banggood.com/Cheerson-CX-OF-CXOF-RC-Quadcopter-Spare-Parts-Optical-Flow-Module-p-1215911.html>`__ and `AliExpress <https://www.aliexpress.com/item/Original-Cheerson-CX-OF-CXOF-RC-Quadcopter-Spare-Parts-Optical-Flow-Module-for-RC-Toys-Models/32838098799.html>`__.  More retailers can be found by searching for "CX-OF spare parts".
+The sensor is available from various retailers including `Banggood.com <https://www.banggood.com/Cheerson-CX-OF-CXOF-RC-Quadcopter-Spare-Parts-Optical-Flow-Module-p-1215911.html>`__ and `AliExpress <https://www.aliexpress.com/item/Original-Cheerson-CX-OF-CXOF-RC-Quadcopter-Spare-Parts-Optical-Flow-Module-for-RC-Toys-Models/32838098799.html>`__.  More retailers can be found by searching for "CX-OF spare parts".
 
 These alternatives have also been shown to work:
 
@@ -43,8 +43,8 @@ Connection to Autopilot
 Additional Notes
 -----------------
 
-- As with the :ref:`PX4Flow sensor <common-px4flow-overview>` a range finder is required to use the sensor for autonomous modes including :ref:`Loiter <loiter-mode>` and :ref:`RTL <rtl-mode>`
-- :ref:`FlowHold <flowhold-mode>` does not require the use of a rangefinder
+- A range finder is required to use the sensor for autonomous modes including :ref:`Loiter <loiter-mode>` and :ref:`RTL <rtl-mode>`
+- [site wiki="copter"]:ref:`FlowHold <flowhold-mode>`\ [/site][site wiki="plane,rover,sub"]FlowHold[/site] does not require the use of a rangefinder but normally does not perform as well as :ref:`Loiter <loiter-mode>` which does require a rangefinder
 - The sensor has been successfully tested to altitudes of about 40m
 - Performance can be improved by setting the :ref:`sensors position parameters <common-sensor-offset-compensation>`.  For example if the sensor is mounted 2cm forward and 5cm below the frame's center of rotation set :ref:`FLOW_POS_X <FLOW_POS_X>` to 0.02 and :ref:`FLOW_POS_Z <FLOW_POS_Z>` to 0.05.
 

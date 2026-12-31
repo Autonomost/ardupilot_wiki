@@ -39,7 +39,7 @@ throttle stick.
 -  If the throttle stick is in the middle deadzone set by ``RCn_DZ`` (where n is the channel mapped to throttle input) the vehicle will maintain the current altitude. The default for throttle channel deadzone is 60 (+/- 6%).
 
 -  Outside of the mid-throttle deadzone the vehicle will descend or climb depending upon the deflection of
-   the stick.  When the stick is completely down the QuadPlane will descend at :ref:`Q_VELZ_MAX_DN<Q_VELZ_MAX_DN>` and if at the very top it will climb by :ref:`Q_VELZ_MAX<Q_VELZ_MAX>`.
+   the stick.  When the stick is completely down the QuadPlane will descend at :ref:`Q_PILOT_SPD_DN<Q_PILOT_SPD_DN>` and if at the very top it will climb by :ref:`Q_PILOT_SPD_UP<Q_PILOT_SPD_UP>`.
 
 
 
@@ -47,16 +47,16 @@ Tuning
 ======
 
 
-The :ref:`Q_P_POSZ_P <Q_P_POSZ_P>` is used to convert the altitude error (the
+The :ref:`Q_P_D_POS_P<Q_P_D_POS_P>` is used to convert the altitude error (the
 difference between the desired altitude and the actual altitude) to a
 desired climb or descent rate.  A higher rate will make it more
 aggressively attempt to maintain it’s altitude but if set too high leads
 to a jerky throttle response.
 
-The :ref:`Q_P_VELZ_P <Q_P_VELZ_P>` (which normally requires no tuning) converts the
+The :ref:`Q_P_D_VEL_P<Q_P_D_VEL_P>` (which normally requires no tuning) converts the
 desired climb or descent rate into a desired acceleration up or down.
  
-The :ref:`Q_P_ACCZ_P <Q_P_ACCZ_P>`, :ref:`Q_P_ACCZ_I <Q_P_ACCZ_I>`, :ref:`Q_P_ACCZ_D <Q_P_ACCZ_D>` gains convert the acceleration error (i.e the
+The :ref:`Q_P_D_ACC_P<Q_P_D_ACC_P>`, :ref:`Q_P_D_ACC_I<Q_P_D_ACC_I>`, :ref:`Q_P_D_ACC_D<Q_P_D_ACC_D>` gains convert the acceleration error (i.e the
 difference between the desired acceleration and the actual acceleration)
 into a motor output.  The 1:2 ratio of P to I (i.e. I is twice the size
 of P) should be maintained if you modify these parameters.  These values
@@ -119,7 +119,7 @@ Common Problems
    stabilize.  Normally this is caused by not having the throttle stick
    in the mid position.  This commonly happens when the pilot is
    switching into an altitude holding mode from a manual flight mode (like QSTABILIZE) on
-   a QuadPlane that does not hover at mid throttle. Usually it is desired to hover in any mode at mid-stick on throttle, so that transitions between modes is easily accomplished without throttle position changes. This can be adjusted using the :ref:`Q_M_THST_HOVER<Q_M_THST_HOVER>` parameter, or automatically learned in QHOVER or QLOITER modes by enabling :ref:`Q_M_HOVER_LEARN<Q_M_HOVER_LEARN>`.
+   a QuadPlane that does not hover at mid throttle. Usually it is desired to hover in any mode at mid-stick on throttle, so that transitions between modes is easily accomplished without throttle position changes. This can be adjusted using the :ref:`Q_M_THST_HOVER<Q_M_THST_HOVER>` parameter, or by having its value automatically learned in QHOVER or QLOITER modes when hovering hands- off at mid-throttle stick if  :ref:`Q_M_HOVER_LEARN<Q_M_HOVER_LEARN>` is enabled.
 
 Adequate Power
 ==============

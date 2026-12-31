@@ -4,7 +4,7 @@
 SPRacing H7 Extreme
 ===================
 
-The SPRacingH7 Extreme is a flight controller produced by `Seriously Pro Racing <http://www.seriouslypro.com/>`__ .
+The SPRacingH7 Extreme is an autopilot produced by `Seriously Pro Racing <http://www.seriouslypro.com/>`__ .
 
 .. image:: ../../../images/SPracing-H7-extreme.jpg
      :target: ../_images/SPracing-H7-extreme.jpg
@@ -64,7 +64,7 @@ Then select an RC channel for control (Chx) and set its ``RCx_OPTION`` to the ap
 
 For example, use Channel 10 to control the power using Relay 2:
 
-- :ref:`RELAY_PIN2<RELAY_PIN2>` = "81" (Relay 2 is set by default, but can be changed)
+- [site wiki="plane,copter,rover,sub"]:ref:`RELAY2_PIN<RELAY2_PIN>`\ [/site][site wiki="blimp"]:ref:`RELAY2_PIN<copter:RELAY2_PIN>`\ [/site] = "81" (Relay 2 is set by default, but can be changed)
 - :ref:`RC10_OPTION<RC10_OPTION>` = "34" (Relay2 Control)
 
 .. note:: setting the above Relay on/high will turn off that supply. If nothing is assigned, default is powered on.
@@ -100,7 +100,7 @@ Any UART can be used for RC system connections in ArduPilot also, and is compati
 OSD Support
 ===========
 
-The SPracing H7 Extreme onboard OSD is used by setting :ref:`OSD_TYPE<OSD_TYPE>` 1 (MAX7456 driver).
+The SPracing H7 Extreme onboard OSD is used by setting [site wiki="plane,copter,rover,sub"]:ref:`OSD_TYPE<OSD_TYPE>`\ [/site][site wiki="blimp"]:ref:`OSD_TYPE<copter:OSD_TYPE>`\ [/site] 1 (MAX7456 driver).
 
 SmartPort Telemetry
 ===================
@@ -123,15 +123,15 @@ Enable Battery monitor with these parameter settings :
 
 Then reboot.
 
-- :ref:`BATT_VOLT_PIN<BATT_VOLT_PIN>` 11
-- :ref:`BATT_CURR_PIN<BATT_CURR_PIN>` 10
-- :ref:`BATT_VOLT_MULT<BATT_VOLT_MULT>` 10.9
-- :ref:`BATT_AMP_PERVLT<BATT_AMP_PERVLT>` 28.5
+- :ref:`BATT_VOLT_PIN<BATT_VOLT_PIN__AP_BattMonitor_Analog>` 11
+- :ref:`BATT_CURR_PIN<BATT_CURR_PIN__AP_BattMonitor_Analog>` 10
+- :ref:`BATT_VOLT_MULT<BATT_VOLT_MULT__AP_BattMonitor_Analog>` 10.9
+- :ref:`BATT_AMP_PERVLT<BATT_AMP_PERVLT__AP_BattMonitor_Analog>` 28.5
 
 RSSI Input
 ==========
 
-Analog or PWM RSSI Input can be attached to the RSSI pin. Set :ref:`RSSI_ANA_PIN<RSSI_ANA_PIN>` = 0. adjust other RSSI parameters as needed, see :ref:`common-rssi-received-signal-strength-indication`.
+Analog or PWM RSSI Input can be attached to the RSSI pin. Set :ref:`RSSI_ANA_PIN<RSSI_ANA_PIN>` = 0. adjust other RSSI parameters as needed, see [site wiki="plane,copter,rover,sub"]:ref:`common-rssi-received-signal-strength-indication`\ [/site][site wiki="blimp"]:ref:`copter:common-rssi-received-signal-strength-indication`\ [/site].
 
 NeoPixel LED
 ============
@@ -151,4 +151,4 @@ Since this board stores the flight control software on external flash the initia
 A `convenient script <https://github.com/ArduPilot/ardupilot/blob/master/Tools/scripts/ssbl_uploader.sh>`__ is also available to perform the required steps.
 
 It should also be possible to load the ArduPilot firmware and bootloader via DFU <common-loading-firmware-onto-chibios-only-boards>`__ , but doing so will invalidate your warranty.
-[copywiki destination="plane,copter,rover,blimp"]
+[copywiki destination="plane,copter,rover,blimp,sub"]

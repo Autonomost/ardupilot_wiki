@@ -91,8 +91,7 @@ Using EKF2
 
    -  To use only IMU1, set EK2_IMU_MASK = 1 (this is the default)
    -  To use only IMU2, set EK2_IMU_MASK = 2
-   -  To run dual EKF2 using IMU1 and IMU2,  set EK2_IMU_MASK = 3 and
-      turn off the legacy EKF by setting EKF_ENABLE = 0
+   -  To run dual EKF2 using IMU1 and IMU2,  set :ref:`EK2_IMU_MASK<copter:EK2_IMU_MASK>` = 3
 
 #. After setting the parameters you will need to reboot.
 
@@ -331,7 +330,7 @@ metres/sec
 **EK2_VELD_NOISE**
 
 This sets a lower limit on the speed accuracy reported by the GPS
-receiver that is used to set verical velocity observation noise in. If
+receiver that is used to set vertical velocity observation noise in. If
 the model of receiver used does not provide a speed accuracy estimate,
 then the parameter value will be used. Increasing it reduces the
 weighting of the GPS vertical velocity measurements. It has units of

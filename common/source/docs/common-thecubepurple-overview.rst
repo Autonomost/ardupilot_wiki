@@ -32,6 +32,8 @@ Specifications
    -  1 x InvenSense MPU9250 (accel and gyro)
    -  1 x MS5611 barometers
 
+.. note:: DShot on the 8 IO (MAIN) outputs requires :ref:`BRD_IO_DSHOT<BRD_IO_DSHOT>` to be set to 1, followed by a reboot, which loads the DShot firmware onto the IO controller. Doing so disables PPM, iBus, SUMD, SRXL and ST24 input on the IO controller's RC input pin. SBUS and FPort on that pin, and DSM receivers on the DSM port, continue to work.
+
 Carrier Board Mini
 ==================
 
@@ -39,7 +41,7 @@ Carrier Board Mini
     :target: ../_images/CCarrier_mini.jpg
     :width: 360px
 
-Mini Carrier Board has the standardized DF17 connector which allows the user to connect it to every version of the Cube flight controller. With smaller size and almost the same capability with the standard carrier board, it can better fit in to those applications which have size limits. Also, it can be equipped with the Cube Purple to better fulfil the requests from customers. 
+Mini Carrier Board has the standardized DF17 connector which allows the user to connect it to every version of the Cube autopilot. With smaller size and almost the same capability with the standard carrier board, it can better fit in to those applications which have size limits. Also, it can be equipped with the Cube Purple to better fulfil the requests from customers. 
 
 Functionality of Carrier Board:
 
@@ -55,7 +57,7 @@ The Cube connector pin assignments
 
 All other specification and external connections remain identical to the original board as listed on the Cube Black page.
 
-Cubepilot Ecosystem
+CubePilot Ecosystem
 ===================
 
 .. image:: ../../../images/Cubepilot_ecosystem.jpg
@@ -65,11 +67,11 @@ Cubepilot Ecosystem
 More Information
 ================
 
-For more information and instructions on setting up and using the Cubepilot system see  `Cubepilot Docs  <https://docs.cubepilot.org/user-guides/>`__
+For more information and instructions on setting up and using the CubePilot system see  `CubePilot Docs  <https://docs.cubepilot.org/user-guides/>`__
 
-For technical help and support on the cubepilot system see  `Cubepilot Forum  <https://discuss.cubepilot.org/>`__
+For technical help and support on the CubePilot system see  `CubePilot Forum  <https://discuss.cubepilot.org/>`__
 
-Company information on Cubpilot can be found at  `www.proficnc.com  <http://www.proficnc.com>`__
+Company information on CubePilot can be found at  `www.cubepilot.com  <https://www.cubepilot.com>`__
 
 
 Carrier Board Design
@@ -80,6 +82,6 @@ The reference design files of the standard carrier board are available in `githu
 Where to Buy
 ============
 
-Official retailers are listed `here  <http://www.proficnc.com/stores>`__.
+Official retailers are listed `here  <https://www.cubepilot.org/#/reseller/list>`__.
 
-[copywiki destination="plane,copter,rover,blimp"]
+[copywiki destination="plane,copter,rover,blimp,sub"]

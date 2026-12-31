@@ -1,59 +1,170 @@
 .. _common-benewake-tf02-lidar:
 
-===================================
-Benewake TF02 / TF03 lidar/ TF-Luna
-===================================
+==============================================================
+Benewake TF02-Pro / TF03 / TFS20-L / TF-Luna / TF-Nova / TF350
+==============================================================
 
-The `Benewake TF02 lidar <http://en.benewake.com/product/detail/5c345c9de5b3a844c4723299.html>`__ has an indoor range of 22m, an outdoor range of 10m, an update rate of 100hz and weighs only 52g.
-
-The `TF03 <http://en.benewake.com/product/detail/5c345cc2e5b3a844c472329a.html>`__ has a range of 50m to 180m (depending upon the surface) and weighs 77g.
-
-The `TF-Luna <http://en.benewake.com/product/detail/5e1c1fd04d839408076b6255.html>`__ has a range of 8m indoor, and 3m outdoor and weighs 5g.
-
-More details on both these lidar can be found in the `benewake.com's downloads area <http://en.benewake.com/download>`__
+Benewake provides a range of lidar sensors that use proprietary serial, I2C and/or CAN interfaces
 
 .. image:: ../../../images/benewake-tf02-topimage.jpg
 
-.. note::
+.. list-table:: Lidar Specifications (some ranges are estimates)
+   :header-rows: 1
+   :widths: 15 15 10 12 10 15
 
-   Support for this sensor is available in Copter-3.6 (and higher) and Rover-3.4 (and higher)
+   * - Model
+     - Range (Min/Max)
+     - Weight
+     - Voltage
+     - FOV
+     - Interface
+   * - TF02 (discontinued)
+     - 0.22m / 10m
+     - 52g
+     - 5V
+     - 3 deg
+     - UART, I2C
+   * - `TF02-Pro <https://en.benewake.com/TF02Pro/index.html>`__
+     - 0.40m / 13.5m
+     - 50g
+     - 5V~12V
+     - 3 deg
+     - UART, I2C
+   * - `TF02-i <https://en.benewake.com/TF02i/index.html>`__
+     - 0.40m / 13.5m
+     - 60g
+     - 7V~30V
+     - 3 deg
+     - CAN, I2C
+   * - `TF03 <https://en.benewake.com/TF03/index.html>`__
+     - 1m / 50m
+     - 89g
+     - 5V~24V
+     - 0.5 deg
+     - UART, CAN
+   * - `TFS20-L <https://en.benewake.com/TFS20L/index.html>`__
+     - 0.20m / 15m
+     - 2g
+     - 3.3V
+     - 2 deg
+     - UART, I2C
+   * - `TF-Luna <https://en.benewake.com/TFLuna/index.html>`__
+     - 0.20m / 8m
+     - 5g
+     - 3.7V~5.2V
+     - 2 deg
+     - UART, I2C
+   * - `TF-Nova <https://en.benewake.com/tf-nova>`__
+     - 0.14m / 7m
+     - 5g
+     - 5V
+     - 14 deg
+     - UART, I2C
+   * - `TF350 <https://en.benewake.com/TF350/index.html>`__
+     - 3.5m / 150m
+     - 224g
+     - 5V~24V
+     - 0.35 deg
+     - UART, CAN
+
+More details on these lidar can be found in the `benewake.com's downloads section <https://en.benewake.com/DataDownload>`__
 
 Where to Buy
 ------------
 
-- `Benewake.com Agents <http://en.benewake.com/news/detail/602f56204d839408076b62a3.html>`__ including `3DXR <https://www.3dxr.co.uk/sensors-c5/lidar-range-and-flow-sensors-c4>`__ and `Unmanned Tech UK <https://www.unmannedtechshop.co.uk/benewake-tf02-lidar-rangefinder-ip65-22m/>`__
-- `Benewake's store on Alibaba.com <https://beixingguangzi.en.alibaba.com>`__
+- `Benewake.com Distributors <https://en.benewake.com/Agent/index.html>`__ including `3DXR <https://www.3dxr.co.uk/sensors-c5/lidar-range-and-flow-sensors-c4>`__ and `Unmanned Tech UK <https://www.unmannedtechshop.co.uk/benewake-tf02-lidar-rangefinder-ip65-22m/>`__
+- `Benewake's store on Alibaba <https://beixingguangzi.en.alibaba.com>`__
 
-Connecting to the Autopilot
------------------------------------
+Connecting via Serial
+---------------------
 
-For a serial connection you can use any spare Serial/UART port.  The diagram below shows how to connect to SERIAL4.
+For a serial connection you can use any spare Serial/UART port.  The diagram below shows how to connect a TF02 to Serial2.  Please note that wire colours may vary by model so please check the datasheet.
 
-.. image:: ../../../images/benewake-tf02-pixhawk.png
+.. image:: ../../../images/benewake-tf02-autopilot-serial.png
+    :target: ../_images/benewake-tf02-autopilot-serial.png
+    :height: 400px
 
-.. note:: TF-03 TX/RX UART wires are different color since it also has a CAN interface option. Consult manufacturer's data sheet.
+The diagram below shows how to connect a TF03 to Serial2
 
-If the SERIAL4 is being used then the following parameters should be set for the first rangefinder:
+.. image:: ../../../images/benewake-tf03-autopilot-serial.png
+    :target: ../_images/benewake-tf03-autopilot-serial.png
+    :height: 400px
 
--  :ref:`SERIAL4_PROTOCOL <SERIAL4_PROTOCOL>` = 9 (Lidar)
--  :ref:`SERIAL4_BAUD <SERIAL4_BAUD>` = 115 (115200 baud)
--  :ref:`RNGFND1_TYPE <RNGFND1_TYPE>` = 19 (Benewake TF02) for TF02, =20 (Benewake-Serial) for TF03 if Copter 3.6.12, =27 (Benewake TF03) for TF03 for Copter 4.0 and later, and =20 for TF-Luna. Note: using type = 20 on a TF03 will restrict its maximum range to that of a TF02.
--  :ref:`RNGFND1_MIN_CM <RNGFND1_MIN_CM>` = 30 for TFMini, 10 for TFminiPlus and TF-Luna.
--  :ref:`RNGFND1_MAX_CM <RNGFND1_MAX_CM>`: for TF02 use **2000** for indoor, **1000** for outdoor.  For TF03 use **3500** for indoor, **12000** for outdoor. For TF-Luna use **800** for indoor, **300** for outdoor. *This is the distance in centimeters that the rangefinder can reliably read.*
--  :ref:`RNGFND1_GNDCLEAR <RNGFND1_GNDCLEAR>` = 10 *or more accurately the distance in centimetres from the range finder to the ground when the vehicle is landed.  This value depends on how you have mounted the rangefinder.*
+The diagram below shows how to connect a TF-Nova to Serial2
 
-If instead the Telem2 port was used then the serial parameters listed above should instead be:
+.. image:: ../../../images/benewake-tfnova-autopilot-serial.png
+    :target: ../_images/benewake-tfnova-autopilot-serial.png
+    :height: 400px
 
--  :ref:`SERIAL2_PROTOCOL <SERIAL2_PROTOCOL>` = 9
--  :ref:`SERIAL2_BAUD <SERIAL2_BAUD>` = 115
+If SERIAL2 is being used, then use the following parameters to set the first rangefinder:
 
-.. note:: the TF03 can be programmed to use a DroneCAN interface instead of a serial interface. In this case the :ref:`RNGFND1_TYPE <RNGFND1_TYPE>` = 34, and follow the 'DroneCAN setup instructions <common-uavcan-setup-advanced>`.
+-  :ref:`SERIAL2_PROTOCOL <SERIAL2_PROTOCOL>` = 9 (Lidar)
+-  :ref:`SERIAL2_BAUD <SERIAL2_BAUD>` = 115 (115200 baud)
+-  :ref:`RNGFND1_TYPE <RNGFND1_TYPE>` = 19 (BenewakeTF02) for TF02, 27 (BenewakeTF03) for TF02-Pro, TF03, TFS20-L, TF-Luna, TF-Nova, TF350.
+-  :ref:`RNGFND1_MIN <RNGFND1_MIN>` = *Use a distance the rangefinder could reliably read in [metres].*  For TF02: **0.22**, for TF03: **1**, or look up the top table of this page for other sensors.
+-  :ref:`RNGFND1_MAX <RNGFND1_MAX>` = *Use a distance the rangefinder could reliably read in [metres].*  For TF02: **10**, for TF03: **50**, or look up the top table of this page for other sensors.
+-  :ref:`RNGFND1_ORIENT <RNGFND1_ORIENT>` = 25 (Down) *Indicates the position the rangefinder is set to read.*
+-  :ref:`RNGFND1_GNDCLR <RNGFND1_GNDCLR>` = 0.1 *An accurate distance in [metres] from the rangefinder to the ground when the vehicle is landed.  This value depends on how you have mounted the rangefinder.*
+
+Connecting via I2C
+------------------
+
+All of these lidar except the TF03 and TF350 can also be connected to the
+autopilot's I2C port.  The sensor may need to be switched from its default
+output mode to I2C first - see the relevant Benewake datasheet.
+
+.. image:: ../../../images/tf-luna-i2c.jpg
+    :target: ../_images/tf-luna-i2c.jpg
+
+For the TFS20-L, which has its own driver, set:
+
+-  :ref:`RNGFND1_TYPE <RNGFND1_TYPE>` = 46 (BenewakeTFS20L-I2C)
+
+For the other I2C capable models set:
+
+-  :ref:`RNGFND1_TYPE <RNGFND1_TYPE>` = 25 (BenewakeTFmini-I2C).  These sensors share the TFmini Plus I2C command protocol, so this one driver serves them all.
+
+Then in either case set:
+
+-  :ref:`RNGFND1_ADDR <RNGFND1_ADDR>` = 16 (I2C address of the lidar in decimal, equivalent to 0x10 hexadecimal, which is the default for these sensors)
+-  :ref:`RNGFND1_MIN <RNGFND1_MIN>` = *Use a distance the rangefinder could reliably read in [metres].*  Look up the top table of this page for your sensor.
+-  :ref:`RNGFND1_MAX <RNGFND1_MAX>` = *Use a distance the rangefinder could reliably read in [metres].*  Look up the top table of this page for your sensor.
+-  :ref:`RNGFND1_ORIENT <RNGFND1_ORIENT>` = 25 (Down) *Indicates the position the rangefinder is set to read.*
+-  :ref:`RNGFND1_GNDCLR <RNGFND1_GNDCLR>` = 0.1 *An accurate distance in [metres] from the rangefinder to the ground when the vehicle is landed.  This value depends on how you have mounted the rangefinder.*
+
+.. note::
+
+   The :ref:`RNGFND1_PIN <RNGFND1_PIN>`, :ref:`RNGFND1_RMETRIC <RNGFND1_RMETRIC>`,
+   :ref:`RNGFND1_SCALING <RNGFND1_SCALING>` and :ref:`RNGFND1_STOP_PIN <RNGFND1_STOP_PIN>`
+   parameters only apply to analog rangefinders and have no effect on an I2C
+   connection.
+
+Connecting via CAN
+------------------
+
+The TF02-i, TF03, TFmini-i and TF350 can be connected to the autopilot via CAN.  The diagram below shows how to connect a TF03 to CAN1.  Please note that wire colours may vary by model so please check the datasheet.
+
+.. image:: ../../../images/benewake-tf03-autopilot-can.png
+    :target: ../_images/benewake-tf03-autopilot-can.png
+    :height: 400px
+
+If CAN1 is used then set the following parameters:
+
+-  :ref:`CAN_P1_DRIVER <CAN_P1_DRIVER>` = 1 (First driver)
+-  :ref:`CAN_D1_PROTOCOL <CAN_D1_PROTOCOL>` = 11 (Benewake)
+-  :ref:`RNGFND1_TYPE <RNGFND1_TYPE>` = 34 (Benewake_CAN)
+-  :ref:`RNGFND1_MIN <RNGFND1_MIN>` = *Use a distance the rangefinder could reliably read in [metres].*  For TF02-i: **0.4**, for TF03: **1**, or look up the top table of this page for other sensors.
+-  :ref:`RNGFND1_MAX <RNGFND1_MAX>` = *Use a distance the rangefinder could reliably read in [metres].*  For TF02-i: **13.5**, for TF03: **50**, or look up the top table of this page for other sensors.
+-  :ref:`RNGFND1_ORIENT <RNGFND1_ORIENT>` = 25 (Down) *Indicates the position the rangefinder is set to read.*
+-  :ref:`RNGFND1_GNDCLR <RNGFND1_GNDCLR>` = 0.1 *An accurate distance in [metres] from the rangefinder to the ground when the vehicle is landed.  This value depends on how you have mounted the rangefinder.*
+
+.. note:: Check the information at :ref:`common-sensor-offset-compensation` in order to configure the position where the range finder is installed.
 
 Testing the sensor
 ==================
 
 Distances read by the sensor can be seen in the Mission Planner's Flight
-Data screen's Status tab. Look closely for "sonarrange".
+Data screen's Status tab. Look closely for "rangefinder1".
 
 .. image:: ../../../images/mp_rangefinder_lidarlite_testing.jpg
     :target: ../_images/mp_rangefinder_lidarlite_testing.jpg

@@ -40,7 +40,7 @@ Some *Erle-Brain 2* features include:
 -  MAVProxy can automatically bridge MAVLink packets to your WiFi
    network.
 -  Sensors: Gravity sensor, gyroscope, digital compass, Pressure sensor
-   and tempertature sensor, ADC for battery sensing.
+   and temperature sensor, ADC for battery sensing.
 -  Optional WiFi and Bluetooth.
 -  Optional Camera: MP Fixed focus lens, 2592 x 1944 pixel static
    images, supports 1080p30, 720p60 and 640x480p60/90 video record.
@@ -96,7 +96,7 @@ Hardware setup
 
 Typical hardware setup for flying drones is:
 
-.. image:: http://erlerobotics.com/docs/img/Artificial_Brains/Erle_Brain2/Hardware/Erle-Brain_Componentes.jpg
+.. image:: ../../../images/Erle-Brain_Componentes.jpg
     :target: ../_images/Erle-Brain_Componentes.jpg
 
 If you wish more info about hardware connections, go to our
@@ -109,9 +109,8 @@ Run the following instructions in the bash command prompt to build ArduPilot on 
 
 ::
 
-    $ git clone https://github.com/erlerobot/ardupilot
+    $ git clone --recurse-submodules https://github.com/erlerobot/ardupilot
     $ cd ardupilot
-    $ git submodule update --init --recursive
 
 ::
 
@@ -235,9 +234,8 @@ Run the following instructions in the bash command prompt to build ArduPilot on 
 
 ::
 
-    $ git clone https://github.com/erlerobot/ardupilot
+    $ git clone --recurse-submodules https://github.com/erlerobot/ardupilot
     $ cd ardupilot
-    $ git submodule update --init --recursive
 
 ::
 
@@ -358,4 +356,4 @@ More information about Erle-Brain is available in `its official documentation <h
 .. |Captura de pantalla 2015-04-03 a las 11.39.07| image:: ../../../images/Captura-de-pantalla-2015-04-03-a-las-11.39.07.jpg
     :target: ../_images/Captura-de-pantalla-2015-04-03-a-las-11.39.07.jpg
 
-[copywiki destination="plane,copter,rover,blimp"]
+[copywiki destination="plane,copter,rover,blimp,sub"]

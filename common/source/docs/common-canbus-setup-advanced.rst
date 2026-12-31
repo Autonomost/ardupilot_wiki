@@ -50,7 +50,7 @@ parameter ``CAN_Px_DRIVER``, where x is the number of the CAN port.
 The value of this parameter is the id of driver that will be associated with this
 port (interface).
 
-Each enabled bus/driver will use a block of RAM memory (not Flash) depending on the type of driver and if CANFD is enabled. For example, DroneCAN will allocate 12KB for its driver (24K if CANFD) by default, but can vary from board to board depending on its defaults, if set by its hardware definition file. The ``CAN_Dx_UC_POOL`` parameter can be used to change the pool size. Required pool size depends on bus traffic required by the attached DroneCAN peripheral and can sometimes be reduced for peripherals such as GPS or Compass, whereas peripherals such as ESCs require more bus traffic and therefore a larger pool size.
+Each enabled bus/driver will use a block of RAM memory (not Flash) depending on the type of driver and if CANFD is enabled. For the DroneCAN driver, the default pool is 8 KB (16 KB when CANFD is enabled). Board hardware definitions can override these defaults. The ``CAN_Dx_UC_POOL`` parameter can be used to change the pool size. Required pool size depends on bus traffic required by the attached DroneCAN peripheral and can sometimes be reduced for peripherals such as GPS or Compass, whereas peripherals such as ESCs require more bus traffic and therefore a larger pool size.
 
 For example, the most common setup will have one driver and all interfaces will be connected
 to it.
@@ -86,14 +86,33 @@ Configuration of CAN driver
 ---------------------------
 
 The driver should be set to use some protocol. Currently there is support for DroneCAN devices,
-which is numbered 1, and numerous CAN ESCs.
+which is numbered 1, and numerous CAN ESCs and other devices.
 The parameter ``CAN_Dx_PROTOCOL``, where x is the number of driver, should be filled
 with the number of protocol for this driver.
 
-.. image:: ../../../images/can-driver-parameters-protocol.png
-    :target: ../_images/can-driver-parameters-bitrate.png
-    
+===============     =============
+CAN_Dx_PROTOCOL     Protocol Type
+===============     =============
+0                   Disabled
+1                   DroneCAN
+4                   PiccoloCAN
+6                   EFI_NWPMU
+7                   USD1 (RangeFinder)
+8                   KDECAN
+10                  Scripting based CAN driver
+11                  Benewake (RangeFinder)
+12                  Scripting2 (allows two drivers)
+13                  NoopLoop TOFSenseP (RangeFinder)
+14                  RadarCAN (NanoRadar/Hexsoon RangeFinders)
+===============     =============
+
 After the change to protocol the autopilot has to be rebooted for the changes to take place.
+
+.. note:: only devices matching the selected protocol can be connected to a given CAN bus. Mixing of different protocol devices on a single CAN bus is not allowed. However, if the Protocol is set to DroneCAN, certain devices with different protocols can be attached. See :ref:`dronecan_mixed_protocols`.
+
+CAN Logging
+-----------
+Logging of all CAN frames can be enabled using the :ref:`CAN_P1_OPTIONS<CAN_P1_OPTIONS>` and/or :ref:`CAN_P2_OPTIONS<CAN_P2_OPTIONS>` parameters.
 
 CAN ESCs
 ========

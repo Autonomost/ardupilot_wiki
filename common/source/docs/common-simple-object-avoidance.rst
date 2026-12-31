@@ -8,7 +8,7 @@ Simple Object Avoidance
 Copter supports simple object avoidance horizontally and upward, while Rover avoids simple objects by only stopping. Both use proximity sensors such as:
 
 - 360 degree lidar including the :ref:`Lightware SF40C <copter:common-lightware-sf40c-objectavoidance>`, :ref:`TeraRanger Tower <copter:common-teraranger-tower-objectavoidance>` or :ref:`RPLidarA2/A3 <copter:common-rplidar-a2>`. See the :ref:`Proximity Sensor page<common-proximity-landingpage>` for more details.
-- Any of the supported :ref:`Rangefinders <common-rangefinder-landingpage>`.As of ArduPilot firmware versions 4.0 and higher, up to 9 rangefinders can be used for object avoidance. See :ref:`common-rangefinder-setup` for more information.
+- Any of the supported :ref:`Rangefinders <common-rangefinder-landingpage>`. Up to 9 rangefinders can be used for object avoidance. See :ref:`common-rangefinder-setup` for more information.
 - Sensors capable of providing `MAVLink Distance Sensor <https://mavlink.io/en/messages/common.html#DISTANCE_SENSOR>`__ messages (like `OpenKai with a 3D camera <https://www.youtube.com/watch?v=qk_hEtRASqg>`__)
 - 3D Obstacle Avoidance via the new Mavlink message `OBSTACLE_DISTANCE_3D <https://mavlink.io/en/messages/ardupilotmega.html#OBSTACLE_DISTANCE_3D>`__ . Depth cameras can use this message.
 
@@ -23,7 +23,7 @@ In addition, Simple Object Avoidance can use Geo-Fences and Fence Beacons as pro
 Simple Object Avoidance Algorithms
 ==================================
 
-Horizontal object avoidance works in :ref:`AltHold <altholdmode>` and :ref:`Loiter <loiter-mode>` modes.  Upward object avoidance works in LOITER, ALTHOLD modes only.
+Horizontal object avoidance works in [site wiki="copter"]:ref:`AltHold <altholdmode>`\ [/site][site wiki="rover"]AltHold[/site] and :ref:`Loiter <loiter-mode>` modes.  Upward object avoidance works in LOITER, ALTHOLD modes only.
 
 .. warning:: Only one proximity sensor source can be enabled, using either a 360 degree lidar or up to 9 rangefinders.
 
@@ -53,7 +53,7 @@ SAFETY FIRST!
 =============
 
 - The avoidance algorithms have been constantly changing. While in most scenarios it will help the user keep the vehicle safe from any obstacles, or fence breaches; due to unknown sensor glitch, or other such problems, avoidance should be swiftly turned off mid-flight (especially while trying for the first time).
-- Set any vacant channel of your Transmitter to use RCx_OPTIONS parameter and set it to 40. For example, if channel 8 switch of your transmitter is vacant, set :ref:`RC8_OPTION<RC8_OPTION>` = 40.
+- Set any vacant channel of your Transmitter to use RCx_OPTION parameter and set it to 40. For example, if channel 8 switch of your transmitter is vacant, set :ref:`RC8_OPTION<RC8_OPTION>` = 40.
 - Toggling this switch to HIGH would switch on Proximity based avoidance and vice versa.
 
 
@@ -86,8 +86,8 @@ Example setup below shown for first proximity sensor:
 
 
 
-Advanced Configuration for Simple Avoidance (Copter/Rover 4.1 and above)
-========================================================================
+Advanced Configuration for Simple Avoidance
+===========================================
 
 Backing away from obstacles
 ---------------------------
@@ -123,7 +123,7 @@ Minimum altitude (Copter only)
 ------------------------------
 
 - If the sensor has a wide field of view, on takeoff and landings it might see the ground below as obstacle and the vehicle might react to it. 
-- Set the parameter :ref:`AVOID_ALT_MIN <AVOID_ALT_MIN>` to have a minimum altitude before avoidance is switched on.
+- Set the parameter [site wiki="copter"]:ref:`AVOID_ALT_MIN <AVOID_ALT_MIN>`\ [/site][site wiki="rover"]:ref:`AVOID_ALT_MIN <copter:AVOID_ALT_MIN>`\ [/site] to have a minimum altitude before avoidance is switched on.
 
 .. note:: This feature requires a valid Downward Facing Rangefinder reading to works
 
@@ -134,7 +134,7 @@ Configuring Simple Avoidance for Copter in Altitude Hold Mode
 
 .. warning:: While this mode does have the option of avoidance, avoidance in Loiter mode is much more advanced and has more features.
 
-- in :ref:`AltHold <altholdmode>`
+- in [site wiki="copter"]:ref:`AltHold <altholdmode>` [/site][site wiki="rover"]AltHold[/site]
 
-  - :ref:`AVOID_DIST_MAX <AVOID_DIST_MAX>` controls how far from a barrier the vehicle starts leaning away from the barrier
-  - :ref:`AVOID_ANGLE_MAX <AVOID_ANGLE_MAX>` controls how far the vehicle will try to lean away from the barrier
+  - [site wiki="copter"]:ref:`AVOID_DIST_MAX <AVOID_DIST_MAX>`\ [/site][site wiki="rover"]:ref:`AVOID_DIST_MAX <copter:AVOID_DIST_MAX>`\ [/site] controls how far from a barrier the vehicle starts leaning away from the barrier
+  - [site wiki="copter"]:ref:`ATC_ANGLE_MAX <ATC_ANGLE_MAX>`\ [/site][site wiki="rover"]:ref:`ATC_ANGLE_MAX <copter:ATC_ANGLE_MAX>`\ [/site] controls how far the vehicle will try to lean away from the barrier

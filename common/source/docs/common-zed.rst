@@ -1,16 +1,15 @@
 .. _common-zed:
 
+
+ARCHIVED
+
 ========================================
 ZED stereo camera for Non-GPS Navigation
 ========================================
 
-[copywiki destination="copter,rover,blimp"]
+[copywiki destination="copter,rover"]
 
 This article explains how a `ZED stereo camera <https://www.stereolabs.com>`__ can be used with `OpenKai <https://github.com/yankailab/OpenKAI>`__ as a substitute for a GPS allowing position control modes like Loiter, PosHold, RTL, Auto.
-
-.. note::
-
-   This is an feature was released in Copter-3.5.
 
 ..  youtube:: ze3zs9Bhm98
     :width: 100%
@@ -45,7 +44,7 @@ Example setup below shown for first proximity sensor:
 - set :ref:`AHRS_EKF_TYPE <AHRS_EKF_TYPE>` to 3 (means use EKF3)
 - set :ref:`EK2_ENABLE <EK2_ENABLE>` to 0 (disable EKF2)
 - set :ref:`EK3_ENABLE <EK3_ENABLE>` to 1 (enable EKF3)
-- set :ref:`GPS_TYPE <GPS_TYPE>` to 0 (disable the GPS)
+- set :ref:`GPS1_TYPE <GPS1_TYPE>` to 0 (disable the GPS)
 - set :ref:`VISO_TYPE <VISO_TYPE>` to 1 (enable visual odometry)
 - optionally set :ref:`PRX1_TYPE <PRX1_TYPE>` to 2 (enable using ZED's depth map for object avoidance)
 
@@ -74,7 +73,7 @@ Flight testing
 ==============
 
 - Setup the vehicle with AltHold and Loiter flight modes
-- Setup an :ref:`auxiliary switch <channel-7-and-8-options>` to enable/disable object avoidance and move switch to the off position.  Alternatively set :ref:`PRX1_TYPE <PRX1_TYPE>` to 0.  This helps ensure the vehicle will not backaway from objects in AltHold mode which could surprise the pilot.
+- Setup an :ref:`auxiliary switch <common-auxiliary-functions>` to enable/disable object avoidance and move switch to the off position.  Alternatively set :ref:`PRX1_TYPE <PRX1_TYPE>` to 0.  This helps ensure the vehicle will not backaway from objects in AltHold mode which could surprise the pilot.
 - Attempt to arm and take-off in Loiter mode
 
 DataFlash logging

@@ -1,8 +1,8 @@
 .. _common-matekh743-wing:
 
-============================
-Mateksys H743-Wing/SLIM/MINI
-============================
+==================================
+Mateksys H743-Wing/SLIM/MINI/WLITE
+==================================
 
 .. image:: ../../../images/matekh743-wing.png
      :target: ../_images/matekh743-wing.png
@@ -10,9 +10,7 @@ Mateksys H743-Wing/SLIM/MINI
 
 the above image and some content courtesy of `mateksys.com <http://www.mateksys.com/>`__
 
-.. note::
-
-   Support for this board is available with ArduPilot Plane 4.0.6, Copter 4.0.4, and higher
+.. note:: Only the WING version is shown above. All versions use the same firmware, but have varying configurations for pinouts and resources available. See Matek's site for exact details for every variant. 
 
 Specifications
 ==============
@@ -26,7 +24,7 @@ Specifications
 
    -  InvenSense MPU6000 IMU (accel, gyro) & ICM20602
    -  DPS310 barometer
-   -  Voltage & 132A current sensor
+   -  Voltage & 132A current sensor (integrated current sensor only on -WING V2/V3 and -WLITE)
 
 
 -  **Power**
@@ -70,7 +68,7 @@ Then select an RC channel for control (Chx) and set its ``RCx_OPTION`` to the ap
 
 For example, use Channel 10 to control the camera switch using Relay 2:
 
-- :ref:`RELAY_PIN2<RELAY_PIN2>` = "82"
+- [site wiki="plane,copter,rover,sub"]:ref:`RELAY2_PIN<RELAY2_PIN>`\ [/site][site wiki="blimp"]:ref:`RELAY2_PIN<copter:RELAY2_PIN>`\ [/site] = "82"
 - :ref:`RC10_OPTION<RC10_OPTION>` = "34" (Relay2 Control)
 
 .. note:: setting Relay on/high assigned for Vsw will turn off that supply. Likewise, setting on/high for the Relay assigned for camera, will switch from Camera 1 to Camera 2.
@@ -124,7 +122,7 @@ Where to Buy
 Connecting a GPS/Compass module
 ===============================
 
-This board does not include a GPS or compass so an :ref:`external GPS/compass <common-positioning-landing-page>` should be connected in order for autonomous modes to function.
+This board does not include a GPS or compass so an [site wiki="plane,copter,rover,sub"]:ref:`external GPS/compass <common-positioning-landing-page>`\ [/site][site wiki="blimp"]:ref:`external GPS/compass <copter:common-positioning-landing-page>`\ [/site] should be connected in order for autonomous modes to function.
 
 If the GPS is attached to UART2 TX/RX and powered from the adjacent 4.5V pins, it will be powered when connected via USB, as would the RX if powered from the adjacent 4.5V pins to UART6.
 
@@ -141,19 +139,19 @@ Enable Battery monitor with these parameter settings :
 
 Then reboot.
 
-:ref:`BATT_VOLT_PIN<BATT_VOLT_PIN>` 10
+:ref:`BATT_VOLT_PIN<BATT_VOLT_PIN__AP_BattMonitor_Analog>` 10
 
-:ref:`BATT_CURR_PIN<BATT_CURR_PIN>` 11
+:ref:`BATT_CURR_PIN<BATT_CURR_PIN__AP_BattMonitor_Analog>` 11
 
-:ref:`BATT_VOLT_MULT<BATT_VOLT_MULT>` 11.0
+:ref:`BATT_VOLT_MULT<BATT_VOLT_MULT__AP_BattMonitor_Analog>` 10.5 (note: WLITE needs this changed to 21)
 
-:ref:`BATT_AMP_PERVLT<BATT_AMP_PERVLT>` 40.0
+:ref:`BATT_AMP_PERVLT<BATT_AMP_PERVLT__AP_BattMonitor_Analog>` 40.0 (note: WLITE and WING V2/V3 needs this changed to 66.7)
 
-:ref:`BATT2_VOLT_PIN<BATT2_VOLT_PIN>` 18
+:ref:`BATT2_VOLT_PIN<BATT2_VOLT_PIN__AP_BattMonitor_Analog>` 18
 
-:ref:`BATT2_CURR_PIN<BATT2_CURR_PIN>` 7
+:ref:`BATT2_CURR_PIN<BATT2_CURR_PIN__AP_BattMonitor_Analog>` 7
 
-:ref:`BATT2_VOLT_MULT<BATT2_VOLT_MULT>` 11.0
+:ref:`BATT2_VOLT_MULT<BATT2_VOLT_MULT__AP_BattMonitor_Analog>` 11.0
 
 .. note:: this autopilot uses a high precision current sensor which is sensitive to ESC switching noise. Be sure to use the bypass capacitor provided. In some cases, the ESCs themselves will need additional 200-330uF low ESR capacitors on their power inputs, if they do not incorporate them already. See `Matek FAQs <http://www.mateksys.com/?p=5712#tab-id-12>`__ for more information.
 
@@ -163,11 +161,16 @@ Firmware
 Firmware for these boards can be found `here <https://firmware.ardupilot.org>`_ in  sub-folders labeled
 "MatekH743".
 
-Firmware that supports :ref:`bi-directional Dshot <bidir-dshot>` is labeled "MatekH743-bdshot".
+Firmware that supports [site wiki="plane,copter,rover,sub"]:ref:`bi-directional Dshot <bidir-dshot>`\ [/site][site wiki="blimp"]:ref:`bi-directional Dshot <copter:bidir-dshot>`\ [/site] is labeled "MatekH743-bdshot".
 
-.. warning:: The bi-directional Dshot firmware redefines the Rx6 pin as a pure UART input, and cannot support PPM. It also requires that the :ref:`SERIAL7_PROTOCOL<SERIAL7_PROTOCOL>` = 23 and that :ref:`SERIAL7_OPTIONS<SERIAL7_OPTIONS>` = 3 for use with SBUS to provide inversion. In addition, outputs 9-12 no longer support normal Dshot. Only outputs 1-4 are bi-directional Dshot capable.
+.. warning:: The bi-directional Dshot firmware redefines the Rx6 pin as a pure UART input, and cannot support PPM. It also requires that the :ref:`SERIAL7_PROTOCOL<SERIAL7_PROTOCOL>` = 23 and that :ref:`SERIAL7_OPTIONS<SERIAL7_OPTIONS>` = 3 for use with SBUS to provide inversion. In addition, outputs 9-12 no longer support normal Dshot. Only outputs 1-8 are bi-directional Dshot capable, with 1-2,3-4,5-6,7-8 in groups. Finally, the buzzer in the USB dongle will no longer play musical tones, only simple buzzer beeps.
 
+Loading Firmware
+================
+Initial firmware load can be done with DFU by plugging in USB with the bootloader button pressed. Then you should load the "with_bl.hex" firmware, using your favorite DFU loading tool.
 
-.. note:: If you experience issues with the device ceasing to initialize after power up, see :ref:`common-when-problems-arise` section for H7 based autopilots for a possible solution.
+Once the initial firmware is loaded you can update the firmware using any ArduPilot ground station software. Updates should be done with the "\*.apj" firmware files.
 
-[copywiki destination="plane,copter,rover,blimp"]
+.. note:: If you experience issues with the device ceasing to initialize after power up, see [site wiki="plane,copter,rover,sub"]:ref:`common-when-problems-arise`\ [/site][site wiki="blimp"]:ref:`copter:common-when-problems-arise`\ [/site] section for H7 based autopilots for a possible solution.
+
+[copywiki destination="plane,copter,rover,blimp,sub"]

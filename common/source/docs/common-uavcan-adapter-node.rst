@@ -16,20 +16,12 @@ These nodes allow existing ArduPilot supported peripherals to be adapted to the 
 
 They utilize the `AP_Periph <https://github.com/ArduPilot/ardupilot/tree/master/Tools/AP_Periph>`__ library to use existing ArduPilot drivers on a supported hardware board. Translating UART, SPI, I2C, or GPIO-based peripheral devices supported by ArduPilot into DroneCAN devices on the CAN bus or MSP.
 
+This provides an easy method to develop integrated DroneCAN peripherals which can be used with ArduPilot or other systems that support DroneCAN.
+
 For example, a serial GPS adapted to DroneCAN:
 
 .. image:: ../../../images/uavcan-node-gps.jpg
    :width: 450px
-
-This provides an easy method to develop integrated DroneCAN peripherals which can be used with ArduPilot or other systems that support DroneCAN.
-
-The first adapter was manufactured by `mRobotics <https://store.mrobotics.io/product-p/mro10042.htm>`__, is shown below, and provides socketed outputs for a UART+I2C and another I2C connection, and solder pads for a second UART, SPI bus, GPIOs, and ADC inputs.
-
-.. image:: ../../../images/mRo-can-node.jpg
-
-The first generation was based on the f103 processor, while the current generation uses an f303 for more memory, allowing more peripheral options to be accommodated simultaneously in the firmware. The L431 processor is now supported, as well as any ArduPilot compatible autopilot can be adapted for use as a DroneCAN Adapter Node.
-
-Developers might find the :ref:`AP_Periph section <dev:ap-peripheral-landing-page>` of the dev docs useful for more details about creating AP_Periph nodes.
 
 Features
 ========
@@ -46,6 +38,7 @@ DroneCAN sensor types. Support is included for:
  - Safety LED and Safety Switch
  - Buzzer (tonealarm or simple GPIO)
  - PWM and DShot output
+ - Serial port pass through (see :ref:`DroneCAN Serial Port Passthrough <common-dronecan-serial>`)
 
 Setting up the autopilot and a general purpose adapter node to enable these features (assuming the node supports them) is detailed on :ref:`common-ap-periph-usage-examples`.
 
@@ -61,9 +54,15 @@ The AP_Periph DroneCAN firmware supports these DroneCAN features:
  - High resilience features using watchdog, CRC, and board checks
  - Firmware update via MissionPlanner or DroneCAN-gui-tool
 
+Developers
+==========
+Developers might find the :ref:`AP_Periph section <dev:ap-peripheral-landing-page>` of the dev docs useful for more details about creating AP_Periph nodes.
+
 Firmware
 ========
-`Firmware <https://firmware.ardupilot.org/AP_Periph/>`__ is provided in the AP_Periph folder for supported DroneCAN devices as well as the conversion of some autopilots to DroneCAN adapter use. Currently, the following firmware is pre-built, but the code allows for easy customization. Firmware can be installed using either :ref:`DroneCAN GUI<common-uavcan-gui>` or :ref:`MissionPlanner SLCAN <common-mp-slcan>` when the device is attached to a DroneCAN port on an autopilot and the autopilot has that port enabled. See :ref:`common-uavcan-setup-advanced`. Since the size of all the ArduPilot driver libraries would exceed the smaller processors, several variations, supporting different peripheral sets, are provided.
+`Firmware <https://firmware.ardupilot.org/AP_Periph/>`__ is provided in the AP_Periph folder for supported DroneCAN devices as well as the conversion of some autopilots to DroneCAN adapter use. Currently, the following firmware is pre-built, but the code allows for easy customization. Firmware can be installed using either :ref:`DroneCAN GUI<common-uavcan-gui>` or :ref:`MissionPlanner SLCAN <planner:dronecan-uavcan-slcan>` when the device is attached to a DroneCAN port on an autopilot and the autopilot has that port enabled. See :ref:`common-uavcan-setup-advanced`. Since the size of all the ArduPilot driver libraries would exceed the smaller processors, several variations, supporting different peripheral sets, are provided.
+
+.. note:: More variations are constantly being added
 
 F103 Based
 ----------
@@ -79,6 +78,13 @@ F303 Based
 
 L431 Based
 ----------
+- MatekL431-ADSB
+- MatekL431-BattMon
+- MatekL431-EFI
+- MatekL431-GPS
+- MatekL431-HWTelem: HobbyWing ESC/Telem
+- MatekL431-Proximity
+- MatekL431-RC
 - MatekL431-Periph: Serial GPS, I2C QMC5883L Compass, I2C SPL06 Baro, I2C RGB LED, I2C Airspeed (MS4525 default), Passive Buzzer, Battery Monitor, MSP, 5 PWM outputs (it is recommended to use MatekL431-DShot for this application)
 - MatekL431-Airspeed: I2C Airspeed, DLVR 10" default type
 - MatekL431-DShot: 5 Bi-Directional DShot(default)/PWM outputs starting at SERVO5 by default, ESC telem on UART1 RX (see `setup instructions here <https://discuss.ardupilot.org/t/using-matekl431-adapters-for-pwm-and-dshot>`__)
@@ -90,7 +96,7 @@ ArduPilot Firmware DroneCAN Setup
 
 .. note:: Be sure to enable the autopilot's CAN port and set it up for DroneCAN protocol. See : :ref:`common-uavcan-setup-advanced`
 
-DroneCAN Adapters can support various devices and configurations. Often, its configuration parameters will need to be altered. To achieve this, either use :ref:`DroneCAN GUI<common-uavcan-gui>` or :ref:`MissionPlanner SLCAN.<common-mp-slcan>` to change the device's parameters.
+DroneCAN Adapters can support various devices and configurations. Often, its configuration parameters will need to be altered. To achieve this, either use :ref:`DroneCAN GUI<common-uavcan-gui>` or :ref:`MissionPlanner SLCAN <planner:dronecan-uavcan-slcan>` to change the device's parameters.
 
 For example, when using the MatekL431-Airspeed, you may need to change the ARSPD_TYPE parameter in the device to match the actual I2C airspeed sensor you are using.
 
@@ -118,6 +124,26 @@ DroneCAN Adapter Nodes
 
 Several devices are manufactured specifically for use as general-purpose adapter nodes:
 
-:ref:`mRo DroneCAN Adapter Node <common-mro-uavcan-adapter-node>`
+- :ref:`ARK CANnode <common-ark-can-node>`
+- `Beyond Robotix CAN Node <https://beyond-robotix.gitbook.io/docs/can-ecosystem/l431-can-node>`_
+- `Beyond Robotix CAN Node Plus <https://beyond-robotix.gitbook.io/docs/can-ecosystem/can-node-plus>`_
+- `Beyond Robotix Micro CAN Node <https://beyond-robotix.gitbook.io/docs/can-ecosystem/micro-node>`_
+- `MatekL431 DroneCAN Adapter Node <http://www.mateksys.com/?portfolio=can-l431>`_
+- :ref:`mRo DroneCAN Adapter Node <common-mro-uavcan-adapter-node>`
 
-`MatekL431 DroneCAN Adapter Node <http://www.mateksys.com/?portfolio=can-l431>`_
+
+History
+======================
+
+The first adapter was manufactured by `mRobotics <https://store.mrobotics.io/product-p/mro10042.htm>`__, is shown below, and provides socketed outputs for a UART+I2C and another I2C connection, and solder pads for a second UART, SPI bus, GPIOs, and ADC inputs.
+
+.. image:: ../../../images/mRo-can-node.jpg
+
+The first generation was based on the f103 processor, while the current generation uses an f303 for more memory, allowing more peripheral options to be accommodated simultaneously in the firmware. The L431 processor is now supported, as well as any ArduPilot compatible autopilot can be adapted for use as a DroneCAN Adapter Node.
+
+
+.. toctree::
+    :hidden:
+
+    DroneCAN Serial Port Passthrough <common-dronecan-serial>
+    ARK CANnode <common-ark-can-node>

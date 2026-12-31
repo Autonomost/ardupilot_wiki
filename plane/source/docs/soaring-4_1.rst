@@ -1,9 +1,5 @@
 .. _soaring-4_1:
 
-.. note::
-
-  Refer to :ref:`this page <soaring>` if you're using a version earlier than 4.1.
-
 =======
 Soaring
 =======
@@ -39,6 +35,13 @@ functionality:
    - The aircraft drifts more than :ref:`SOAR_MAX_DRIFT<SOAR_MAX_DRIFT>` - see :ref:`Limit maximum distance from home<soaring_maximum-distance-from-home>`
 
    The flight mode will be returned to whatever it was before THERMAL was triggered.
+
+Airspeed Control
+================
+
+When in SOARING, the target airspeed while cruising is set via throttle stick position for FBWB and CRUISE modes, even while gliding. For AUTO mode, it is set at  :ref:`AIRSPEED_CRUISE<AIRSPEED_CRUISE>`, unless the :ref:`SOAR_CRSE_ARSPD<SOAR_CRSE_ARSPD>` parameter is set to a non-zero value ("0" is default). If it is set to "-1", then the :ref:`soaring-speed-to-fly` computed value will be used. If greater than zero, then that value in meters/sec will be used for target airspeed.
+
+While in THERMAL mode, the target airspeed will be :ref:`AIRSPEED_CRUISE<AIRSPEED_CRUISE>`, unless the :ref:`SOAR_THML_ARSPD<SOAR_THML_ARSPD>` parameter is set to a non-zero value ("0" is default). Then that value in meters/sec will be used for target airspeed instead.
 
 
 Hardware
@@ -143,14 +146,14 @@ If the original flight mode was AUTO mode, the drift distance is measured from t
 to where THERMAL was entered. Drift sideways or backwards, but not along the original mission track, is counted. This allows
 thermalling to continue if the wind is moving the aircraft in the direction of the next waypoint.
 
-The image below shows a scenerio where the mission track is north to south and the wind is causing thermals to drift east to west. The aircraft will follow them but will respect :ref:`SOAR_MAX_DRIFT<SOAR_MAX_DRIFT>`. Note that sometimes it will go a little beyond  :ref:`SOAR_MAX_DRIFT<SOAR_MAX_DRIFT>` as it lines up its heading to the next waypoint before reverting to AUTO mode.
+The image below shows a scenario where the mission track is north to south and the wind is causing thermals to drift east to west. The aircraft will follow them but will respect :ref:`SOAR_MAX_DRIFT<SOAR_MAX_DRIFT>`. Note that sometimes it will go a little beyond  :ref:`SOAR_MAX_DRIFT<SOAR_MAX_DRIFT>` as it lines up its heading to the next waypoint before reverting to AUTO mode.
 
 .. image:: ../../../images/SOAR_MAX_DRIFT.png
 
 
 If using FBWB or CRUISE mode, the parameter :ref:`SOAR_MAX_RADIUS<SOAR_MAX_RADIUS>` can be used to trigger RTL if the aircraft is more than this distance from home when in THERMAL mode. Note that this parameter won't stop the aircraft from exceeding this distance before it enters THERMAL mode.
 
-:ref:`Geofence <geofencing>` can be used as a last line of defence. Set it up in the usual way.
+:ref:`Geofence <common-geofencing-landing-page>` can be used as a last line of defence. Set it up in the usual way.
 
 .. _soaring_maximum-distance-from-home:
 
@@ -171,7 +174,7 @@ The parameter :ref:`SOAR_THML_BANK<SOAR_THML_BANK>` sets the bank angle when the
 
 If the aircraft is not achieving this average bank angle when thermalling, you should check - 
 
- - that the limiting bank angle :ref:`LIM_ROLL_CD<LIM_ROLL_CD>` is set a bit larger than SOAR_THML_BANK (note the units are different) to give some room for manoeuvring;
+ - that the limiting bank angle :ref:`ROLL_LIMIT_DEG<ROLL_LIMIT_DEG>` is set a bit larger than SOAR_THML_BANK (note the units are different) to give some room for manoeuvring;
 
  - that the navigation parameter NAVL1_PERIOD is no larger than the time needed for a complete turn at the specified bank angle.
 
@@ -194,11 +197,6 @@ Adding hysteresis can reduce the frequency of mode changes.
 TECS Tuning
 -----------
 
-.. note::
-
-   In firmware revisions before 4.1, it was necessary to set :ref:`TECS_SPDWEIGHT<TECS_SPDWEIGHT>` to 2.0 when using soaring.
-   This is now handled automatically.
- 
 For best results the TECS needs to be set up to fly the aircraft at a consistent airspeed when 
 gliding.
 
@@ -212,7 +210,7 @@ allow a good length of time to be spent gliding.
 Launch the aircraft and put it in AUTO mode. It should climb to :ref:`SOAR_ALT_CUTOFF<SOAR_ALT_CUTOFF>` 
 and then begin a gliding descent. Watch the telemetry graphs or look at the Dataflash logs after the flight. Is the aircraft maintaining the demanded airspeed? The actual and demanded airspeed can be seen in the onboard log as 
 ``TECS.sp`` and ``TECS.spdem``, and via telemetry you can use ``NAV_CONTROLLER_OUTPUT.aspd_error``. Problems can usually be fixed
-by increasing ``PTCH2SRV_IMAX`` and :ref:`TECS_INTEG_GAIN<TECS_INTEG_GAIN>` to achieve good airspeed
+by increasing :ref:`PTCH_RATE_IMAX<PTCH_RATE_IMAX>` and :ref:`TECS_INTEG_GAIN<TECS_INTEG_GAIN>` to achieve good airspeed
 tracking in gliding flight.
 
 Speed to Fly Feature
@@ -236,10 +234,3 @@ Use of TECS synthetic airspeed
 
 If your plane can't accommodate an airspeed sensor, it is possible to use the TECS synthetic airspeed estimate :ref:`TECS_SYNAIRSPEED<TECS_SYNAIRSPEED>`.
 Make sure you read the warning regarding this feature before deciding to use it. To use this feature, set the parameter :ref:`TECS_SYNAIRSPEED<TECS_SYNAIRSPEED>` to 1.
-
-
-.. toctree::
-    :maxdepth: 1
-    :hidden:
-
-    Soaring (version prior to 4.1) <soaring>

@@ -32,21 +32,12 @@ ArduPilot sub-divides tailsitters into two broad categories:
   - Within Non-vectored are two sub-categories, Single/Dual Motor and CopterMotor:
 
      - Single/Dual Motor uses one or two motors and can employ only differential thrust if dual motor. Single motor tailsitters are similar to normal 3D planes that can hover using large control surfaces exposed to the single motor prop wash for control, but with ArduPilot providing the control stability for hovering, loitering, and VTOL mission navigation. Dual Motor add differential thrust to assist in body frame yaw control, while copter motor tailsitters are almost the same as a multicopter when in VTOL stance with flying surfaces, if present, adding to the control.
-     -  CopterMotor uses three, four, or more motors and operates in a more copter-like fashion. These may or may not have control surfaces usable in fixed wing flight for control. **               CopterMotor tailsitters without them (ie. only have a lifting wing with no control surfaces) must use always use their motors to provide control while in fixed wing flight modes. Setting :ref:`Q_TAILSIT_ENABLE<Q_TAILSIT_ENABLE>` = 2 automatically does this.**
+     -  CopterMotor uses three, four, or more motors and operates in a more copter-like fashion. These may or may not have control surfaces usable in fixed wing flight for control. **               CopterMotor tailsitters without them (ie. only have a lifting wing with no control surfaces) must always use their motors to provide control while in fixed wing flight modes. Setting :ref:`Q_TAILSIT_ENABLE<Q_TAILSIT_ENABLE>` = 2 automatically does this.**
 
 Tailsitter Configuration
 ========================
 
-firmware versions 4.1 and earlier
----------------------------------
-
-The key to make a QuadPlane a tailsitter is to either set
-:ref:`Q_FRAME_CLASS<Q_FRAME_CLASS>` =10 or :ref:`Q_TAILSIT_MOTMX<Q_TAILSIT_MOTMX>` non-zero. That tells the QuadPlane code to use the tailsitter VTOL backend.
-
-firmware version 4.2 and later:
--------------------------------
-
-To make a QuadPlane a tailsitter is to set :ref:`Q_TAILSIT_ENABLE<Q_TAILSIT_ENABLE>` to "1" or "2" to tell the QuadPlane code to use the tailsitter VTOL backend. 
+To make a QuadPlane a tailsitter, set :ref:`Q_TAILSIT_ENABLE<Q_TAILSIT_ENABLE>` to "1" or "2" to tell the QuadPlane code to use the tailsitter VTOL backend. 
 
 If :ref:`Q_TAILSIT_MOTMX<Q_TAILSIT_MOTMX>` is zero (the default), meaning no multicopter-like motors, it provides roll, pitch, yaw and thrust (Throttle, Throttle Left, Throttle Right) values to the fixed wing control code. These values then control your ailerons, elevons, elevators, rudder and forward motors.
 
@@ -92,12 +83,10 @@ Copter Tailsitters
 ------------------
 All the copter motor layouts are supported as CopterMotor tailsitters if :ref:`Q_TAILSIT_MOTMX<Q_TAILSIT_MOTMX>` is non-zero . See :ref:`Copter's Motor Layout Section <copter:connect-escs-and-motors>`. If non-zero, then use the :ref:`Q_FRAME_CLASS<Q_FRAME_CLASS>` and :ref:`Q_FRAME_TYPE<Q_FRAME_TYPE>` parameter to configure the multicopter motor style, and the appropriate MOTORx outputs will be activated.
 
-.. note:: in firmware versions previous to 4.1, CopterMotor Tailsitters did not use any yaw torque control. Roll (with respect to plane body) is only controlled by the flying surface (ailerons or elevons). Now QUAD PLUS and X frames have yaw control via motors, and frame types 16 and 17 are added that have no torque yaw control, as previous versions of PLUS and X did.
-
-.. note:: (firmware 4.1 and earlier)it is possible to have a CopterMotor Tailsitter using no fixed wing control surfaces, ie basically a quadcopter with a wing. For that configuration, all Copter motors would be set to be active in fixed wing modes via :ref:`Q_TAILSIT_MOTMX<Q_TAILSIT_MOTMX>` and :ref:`Q_OPTIONS<Q_OPTIONS>` bitmask would have bit 7 (Force QASSIST) set to have QASSIST active in all modes. With firmware 4.2 and later, for this configuration, use :ref:`Q_TAILSIT_ENABLE<Q_TAILSIT_ENABLE>` = 2 which forces QASSIT all the time. :ref:`Q_TAILSIT_MOTMX<Q_TAILSIT_MOTMX>` is ignored in that case.
+.. note:: it is possible to have a CopterMotor Tailsitter using no fixed wing control surfaces, ie basically a quadcopter with a wing. For that configuration, use :ref:`Q_TAILSIT_ENABLE<Q_TAILSIT_ENABLE>` = 2 which forces QASSIST all the time. :ref:`Q_TAILSIT_MOTMX<Q_TAILSIT_MOTMX>` is ignored in that case.
 
 
-In addition, two Copter tailsitter specific configurations are available which provide No Yaw Torque (NYT) control to the copter style motors: :ref:`Q_FRAME_TYPE<Q_FRAME_TYPE>` = 15 (Plus) and =16 (X).
+In addition, two Copter tailsitter specific configurations are available which provide No Yaw Torque (NYT) control to the copter style motors: :ref:`Q_FRAME_TYPE<Q_FRAME_TYPE>` = 16 (Plus) and =17 (X).
 
 (looking down on nose from above)
 
@@ -152,10 +141,10 @@ tailsitter are:
   with ``Q_A_RAT_x``)
 - when in fixed wing flight the fixed wing PID gains will be used (the
   ``RLL_RATE_x`` and ``PTCH_RATE_x`` gains)
-- :ref:`Q_TAILSIT_RLL_MX<Q_TAILSIT_RLL_MX>` allows the roll limit angle limit to be set differently from :ref:`Q_ANGLE_MAX<Q_ANGLE_MAX>`. If left at zero, both pitch and roll are limited by :ref:`Q_ANGLE_MAX<Q_ANGLE_MAX>`. If :ref:`Q_TAILSIT_RLL_MX<Q_TAILSIT_RLL_MX>` is nonzero roll angle will be limited and pitch max angle will still be :ref:`Q_ANGLE_MAX<Q_ANGLE_MAX>`. This should be set if your tailsitter can achieve much larger pitch angle than would be safe for roll (some airframes can't recover from high-speed knife-edge flight using only yaw control).
-- :ref:`Q_TRIM_PITCH<Q_TRIM_PITCH>` can be used to account for any offset in hovering pitch angle due to the thrust line not being through the CG, or to counter fixed wing AHRS trim used to set angle of attack in cruise, instead of using :ref:`TRIM_PITCH_CD<TRIM_PITCH_CD>` for adjusting the trim since it is only in fixed modes and AHRS trim affects all modes. Set this such that the vehicle does not drift forwards or backwards in QSTABILIZE or QHOVER with no pilot inputs.
+- :ref:`Q_TAILSIT_RLL_MX<Q_TAILSIT_RLL_MX>` allows the roll limit angle limit to be set differently from :ref:`Q_A_ANGLE_MAX<Q_A_ANGLE_MAX>`. If left at zero, both pitch and roll are limited by :ref:`Q_A_ANGLE_MAX<Q_A_ANGLE_MAX>`. If :ref:`Q_TAILSIT_RLL_MX<Q_TAILSIT_RLL_MX>` is nonzero roll angle will be limited and pitch max angle will still be :ref:`Q_A_ANGLE_MAX<Q_A_ANGLE_MAX>`. This should be set if your tailsitter can achieve much larger pitch angle than would be safe for roll (some airframes can't recover from high-speed knife-edge flight using only yaw control).
+- :ref:`Q_TRIM_PITCH<Q_TRIM_PITCH>` can be used to account for any offset in hovering pitch angle due to the thrust line not being through the CG, or to counter fixed wing AHRS trim used to set angle of attack in cruise, instead of using :ref:`PTCH_TRIM_DEG<PTCH_TRIM_DEG>` for adjusting the trim since it is only in fixed modes and AHRS trim affects all modes. Set this such that the vehicle does not drift forwards or backwards in QSTABILIZE or QHOVER with no pilot inputs.
 
-.. tip:: After calibrating the accelerometers, using the "LEVEL" calibration position as normal fixed wing flying attitude, you may find that the VTOL nose up hover drifts to one side (ie earth frame roll), as well as front to back. While there is a :ref:`Q_TRIM_PITCH<Q_TRIM_PITCH>` adjustment for pitch trim, there is not for roll. You may use the "LEVEL" only calibrate button in Mission Planner (the "ahrstrim" command in MAVProxy) to set the pitch and roll trim while in Nose Up VTOL hover attitude, if you change the mode to QSTABILIZE or QHOVER while doing so. This may change the fixed wing pitch trim, but not the fixed wing roll trim. Therefore, you may have to re-adjust the :ref:`TRIM_PITCH_CD<TRIM_PITCH_CD>` parameter to get the desired pitch attitude in fixed wing flight, as well as the :ref:`Q_TRIM_PITCH<Q_TRIM_PITCH>` value, but this should correct the side drift.
+.. tip:: After calibrating the accelerometers, using the "LEVEL" calibration position as normal fixed wing flying attitude, you may find that the VTOL nose up hover drifts to one side (ie earth frame roll), as well as front to back. While there is a :ref:`Q_TRIM_PITCH<Q_TRIM_PITCH>` adjustment for pitch trim, there is not for roll. You may use the "LEVEL" only calibrate button in Mission Planner (the "ahrstrim" command in MAVProxy) to set the pitch and roll trim while in Nose Up VTOL hover attitude, if you change the mode to QSTABILIZE or QHOVER while doing so. This may change the fixed wing pitch trim, but not the fixed wing roll trim. Therefore, you may have to re-adjust the :ref:`PTCH_TRIM_DEG<PTCH_TRIM_DEG>` parameter to get the desired pitch attitude in fixed wing flight, as well as the :ref:`Q_TRIM_PITCH<Q_TRIM_PITCH>` value, but this should correct the side drift.
 
 Vectored Thrust
 ===============
@@ -188,6 +177,8 @@ Tilt Rotor Movement Setup
 =========================
 See :ref:`Tilt Rotor Setup Tips<tilt-rotor-tips>` and :ref:`Tilt Rotor Servo Setup<tilt-rotor-setup>`
 
+.. _tvbs:
+
 TVBS (Thrust Vectored Belly Sitter)
 ===================================
 
@@ -197,7 +188,7 @@ At least 45 degree throw, either side of neutral (fixed wing flight position) is
 
 .. youtube:: s2KLOAdS_HY
 
-For landing in fixed wing, manual throttle controlled modes, there is an ``RCx_OPTION`` (89) that will force the tilt servos upright at idle throttle, and optionally force the pitch to target :ref:`LAND_PITCH_CD<LAND_PITCH_CD>` for flaring to the normal fixed wing landing. This allows intentional or emergency fixed wing landings in MANUAL, ACRO, STABILIZE, and FBWA modes without the risk of a prop strike in configurations where this could occur otherwise.
+For landing in fixed wing, manual throttle controlled modes, there is an ``RCx_OPTION`` (89) that will force the tilt servos upright at idle throttle, and optionally force the pitch to target :ref:`LAND_PITCH_DEG<LAND_PITCH_DEG>` for flaring to the normal fixed wing landing. This allows intentional or emergency fixed wing landings in MANUAL, ACRO, STABILIZE, and FBWA modes without the risk of a prop strike in configurations where this could occur otherwise.
 
 Vectored Gains
 ==============
@@ -274,7 +265,9 @@ The pitch rate used when pitching down to forward flight is given by :ref:`Q_TAI
 For the back transition from forward flight to VTOL, the plane controller will be used until the nose reaches :ref:`Q_TAILSIT_ANG_VT<Q_TAILSIT_ANG_VT>` above the horizon. If :ref:`Q_TAILSIT_ANG_VT<Q_TAILSIT_ANG_VT>` is 0 :ref:`Q_TAILSIT_ANGLE<Q_TAILSIT_ANGLE>` will be used for both forward and back transitions.
 The pitch rate used when pitching up to VTOL flight is given by :ref:`Q_TAILSIT_RAT_VT<Q_TAILSIT_RAT_VT>`, this rate will be held until :ref:`Q_TAILSIT_ANG_VT<Q_TAILSIT_ANG_VT>` is reached.
 
-Depending on the entry speed and time required to transition, the vehicle may gain altitude, sometimes significantly, since the throttle is set to the current :ref:`Q_M_THRST_HOVER<Q_M_THST_HOVER>` hover thrust value throughout the transition to VTOL. This can be overridden with a lower value by setting :ref:`Q_TAILSIT_THR_VT<Q_TAILSIT_THR_VT>`. With experimentation, changing the rates, angle, and this parameter for fixed wing to VTOL transitions, it is possible to obtain almost level altitude transitions. Especially with copter style tailsitters with no control surfaces using Q_TAILSIT_ENABLE = 2, keeping attitude control active even at low or zero throttle values.
+.. note:: if you back transition while on the ground, ie sitting in a FW mode at zero throttle, armed, and then switch to a VTOL mode, the motors will immediately start spinning until the "transition" completes and the motors tilt up. This can result in ground movement. To help prevent this, you can set :ref:`Q_OPTIONS<Q_OPTIONS>` bit 18 to prevent arming unless already in a VTOL mode.
+
+Depending on the entry speed and time required to transition, the vehicle may gain altitude, sometimes significantly, since the throttle is set to the current :ref:`Q_M_THST_HOVER<Q_M_THST_HOVER>` hover thrust value throughout the transition to VTOL. This can be overridden with a lower value by setting :ref:`Q_TAILSIT_THR_VT<Q_TAILSIT_THR_VT>`. With experimentation, changing the rates, angle, and this parameter for fixed wing to VTOL transitions, it is possible to obtain almost level altitude transitions. Especially with copter style tailsitters with no control surfaces using Q_TAILSIT_ENABLE = 2, keeping attitude control active even at low or zero throttle values.
 
 .. note:: During transitions, pilot input is disabled and vehicle attitude and throttle is controlled totally by the autopilot.
 
@@ -313,34 +306,10 @@ interpreted using the :ref:`Q_TAILSIT_INPUT<Q_TAILSIT_INPUT>` parameter. The cho
   as types 0 and 1, respectively. This is accomplished by splitting the roll and
   yaw command inputs into bodyframe roll and yaw components as a function of Euler pitch.
 
-.. note:: Due to the rotation of the tailsitter body frame with respect to the multicopter body frame, the roll limits are set by parameter :ref:`Q_YAW_RATE_MAX<Q_YAW_RATE_MAX>` (in degrees), and the yaw rate limits are set by parameter :ref:`Q_TAILSIT_RLL_MX<Q_TAILSIT_RLL_MX>` (in deg/sec).  The pitch limit is set by parameter :ref:`Q_ANGLE_MAX<Q_ANGLE_MAX>` (in centidegrees), and this also serves as the yaw rate limit if :ref:`Q_TAILSIT_RLL_MX<Q_TAILSIT_RLL_MX>` is zero. If any rate limit is too high for the airframe, you may experience glitches in attitude control at high rates.
+.. note:: Due to the rotation of the tailsitter body frame with respect to the multicopter body frame, the roll rate limit is set by parameter :ref:`Q_PLT_Y_RATE<Q_PLT_Y_RATE>` (in deg/sec), and the yaw angle limit is set by parameter :ref:`Q_TAILSIT_RLL_MX<Q_TAILSIT_RLL_MX>` (in degrees).  The pitch limit is set by parameter :ref:`Q_A_ANGLE_MAX<Q_A_ANGLE_MAX>` (in degrees), and this also serves as the yaw angle limit if :ref:`Q_TAILSIT_RLL_MX<Q_TAILSIT_RLL_MX>` is zero. If the rate limit is too high for the airframe, you may experience glitches in attitude control at high rates.
 
 .. note:: :ref:`Q_TAILSIT_INPUT<Q_TAILSIT_INPUT>` is ignored in QACRO modes. All inputs are body-frame referenced.
 
-Tailsitter Input Mask
-=====================
-
-.. note:: Use of this feature is not recommended since its removed in 4.2 and  later firmware revisions
-
-
-To support people with experience flying 3D aircraft and wanting to learn how to
-prop-hang manually, you can set the ``Q_TAILSIT_MASK<Q_TAILSIT_MASK>`` to determine which
-channels will have full manual input control without attitude stabilization while hovering in QHOVER and QSTABILIZE.
-
-The mask of manual channels is enabled using a transmitter input
-channel, specified with the ``Q_TAILSIT_MASKCH<Q_TAILSIT_MASKCH>`` parameter.
-
-For example, if you are learning how to fly 3D aircraft, and you want
-some assistance learning how to best control the rudder, then you can
-set:
-
-- ``Q_TAILSIT_MASK<Q_TAILSIT_MASK>`` =8 (for rudder)
-- ``Q_TAILSIT_MASKCH<Q_TAILSIT_MASKCH>`` =7
-
-then when channel 7 goes above 1700 the pilot will be given full
-manual control of rudder when hovering. This provides good 3D piloting
-practice on one or more axes at a time.
-  
 Center of Gravity
 =================
 

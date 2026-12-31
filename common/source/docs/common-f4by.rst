@@ -11,7 +11,7 @@ F4BY FMU
 
 .. note::
 
-   Support for this board is available with Copter-3.6.0 (and higher).  More info available from `Swift-Flyer.com <http://swift-flyer.com/?page_id=83>`__
+   More info available from `Swift-Flyer.com <http://swift-flyer.com/?page_id=83>`__
 
 Specifications
 ==============
@@ -60,4 +60,4 @@ Where to Buy
 
 - Available from `MicroHobby.ru <https://microhobby.ru/polyotnyy-kontroller-f4by>`__
 
-[copywiki destination="plane,copter,rover,blimp"]
+[copywiki destination="plane,copter,rover,blimp,sub"]

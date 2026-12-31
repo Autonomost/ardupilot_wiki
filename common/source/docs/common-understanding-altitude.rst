@@ -61,27 +61,27 @@ If the vehicle is moved over a ground object 1m tall. The Estimated ALT will rem
 
 If the RF's measurements change too rapidly (>2m for 3 reports), or the RF moves out of range, then they will be ignored and current altitude from the Estimated ALT set as new Target ALT. This prevents rapid climbs/descents with fast moving RF data. It also means that tracking requiring large,rapid changes, such as quickly approaching a tall object, will result in a possible impact. See :ref:`Object Avoidance <common-object-avoidance-landing-page>` in those cases.
 
-This is called ``Surface Tracking`` in ArduPilot.
+This is called :ref:`Surface Tracking <copter:terrain-following-manual-modes>` in ArduPilot.
 
 Optionally (normally recommended only for indoor use), the RF can be used as an additional sensor source for the EKF for altitude estimation. This is normally only used when the only altitude sensor available is a RF, since they have very limited range and more subject to environmental impacts to accuracy.
 
 Plane
 -----
 
-In Plane, when using fixed wing modes, RangeFinder use, when within range and enabled by the :ref:`RNGFND_LANDING<RNGFND_LANDING>` parameter, is limited to:
+In Plane, when using fixed wing modes, RangeFinder use, when within range and enabled by the [site wiki="plane"]:ref:`RNGFND_LANDING<RNGFND_LANDING>`\ [/site][site wiki="copter"]:ref:`RNGFND_LANDING<plane:RNGFND_LANDING>`\ [/site] parameter, is limited to:
 
-- Adjusting glide slope during :ref:`Automatic Landings <automatic-landing>`, during the approach and pre-flare phases of the landing.
+- Adjusting glide slope during [site wiki="plane"]:ref:`Automatic Landings <automatic-landing>`\ [/site][site wiki="copter"]Automatic Landings[/site], during the approach and pre-flare phases of the landing.
 - Determining altitude when :ref:`LGR_DEPLOY_ALT<LGR_DEPLOY_ALT>`, or :ref:`LGR_RETRACT_ALT<LGR_RETRACT_ALT>` is reached, if a downward facing RF is active and within range.
-- When :ref:`Q_LAND_FINAL_ALT<Q_LAND_FINAL_ALT>` is reached in VTOL landings in QuadPlane, if a downward facing RF is active.
-- Determining if below :ref:`Q_ASSIST_ALT<Q_ASSIST_ALT>`.
-- Determining if below :ref:`Q_VFWD_ALT<Q_VFWD_ALT>`.
+- When [site wiki="plane"]:ref:`Q_LAND_FINAL_ALT<Q_LAND_FINAL_ALT>`\ [/site][site wiki="copter"]:ref:`Q_LAND_FINAL_ALT<plane:Q_LAND_FINAL_ALT>`\ [/site] is reached in VTOL landings in QuadPlane, if a downward facing RF is active.
+- Determining if below [site wiki="plane"]:ref:`Q_ASSIST_ALT<Q_ASSIST_ALT>`\ [/site][site wiki="copter"]:ref:`Q_ASSIST_ALT<plane:Q_ASSIST_ALT>`\ [/site].
+- Determining if below [site wiki="plane"]:ref:`Q_VFWD_ALT<Q_VFWD_ALT>`\ [/site][site wiki="copter"]:ref:`Q_VFWD_ALT<plane:Q_VFWD_ALT>`\ [/site].
 
 Target ALT Modification using Terrain Following Data
 ====================================================
 
-If Terrain Following is enabled and active, then the terrain altitude changes are used to increase or decrease the Target ALT for whatever the present location is, as it moves, depending on vehicle and mode. For details see :ref:`common-terrain-following` for Plane or :ref:`terrain-following` for Copter.
+If Terrain Following is enabled and active, then the terrain altitude changes are used to increase or decrease the Target ALT for whatever the present location is, as it moves, depending on vehicle and mode. For details see [site wiki="plane"]:ref:`common-terrain-following`\ [/site][site wiki="copter"]:ref:`terrain-following`\ [/site].
 
-For Copter, this can be combined with RangeFinder use for obtain :ref:`Surface Tracking<terrain-following-manual-modes>` over obstacles at low altitudes.
+[site wiki="copter"]For Copter, this can be combined with RangeFinder use for obtain :ref:`Surface Tracking<terrain-following-manual-modes>` over obstacles at low altitudes.[/site]
 
 
 [copywiki destination="copter,plane"]

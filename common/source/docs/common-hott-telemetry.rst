@@ -1,10 +1,8 @@
 .. _common-hott-telemetry:
-[copywiki destination="plane,copter,rover,blimp"]
+[copywiki destination="plane,copter,rover,blimp,sub"]
 ==============
 HOTT Telemetry
 ==============
-
-Plane-4.0.0 (and higher), Copter-4.0.4 (and higher) and Rover-4.1.0 (and higher) support Graupner HOTT telemetry.
 
 .. image:: ../../../images/mz-32.jpg
     :width: 450px

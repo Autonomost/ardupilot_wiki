@@ -4,20 +4,53 @@
 Vehicle Types Supported by ArduPilot
 ====================================
 
-Overview
-========
+This showcase enumerates the wide variety of vehicle architectures and airframes supported
+by ArduPilot. Thanks to ArduPilot's modular and highly configurable control architecture,
+a single flight-control software ecosystem can control everything from common consumer multirotors
+to experimental hybrid aircraft, ground rovers, boats, submarines, and antenna trackers.
 
-ArduPilot is capable of controlling many vehicles.
+.. tip::
 
-This document attempts to enumerate these options.  It is a work in progress and is nowhere near complete.
+   **New to ArduPilot?**
+   If you are building or configuring your first vehicle, you do not need to choose among all 46
+   configurations shown below. Start with the dedicated documentation and setup guides
+   for the core vehicle platforms:
 
-
-Supported Vehicles
-==================
+   - **Multirotors (Quadcopter, Hexacopter, etc.)**: See the `Copter Documentation <https://ardupilot.org/copter>`__ and :ref:`Choosing a Multicopter Frame <copter:choosing-a-frame>`.
+   - **Fixed-Wing Aircraft**: See the `Plane Documentation <https://ardupilot.org/plane>`__.
+   - **Ground Vehicles & Watercraft**: See the `Rover Documentation <https://ardupilot.org/rover>`__.
+   - **Submarines**: See the `Sub Documentation <https://ardupilot.org/sub>`__.
 
 .. note::
 
-   R/W is "Real World"
+   - **Sim**: Availability of software simulation (e.g., SITL, Gazebo, RealFlight)
+   - **R/W**: "Real World" verified (has been physically built and operated)
+   - **Code**: Firmware codebase required (download from `firmware.ardupilot.org <https://firmware.ardupilot.org>`__)
+   - **Info**: Links to development discussions, build logs, or setup documentation
+   - This showcase is an ongoing compilation and continues to expand as new configurations are created.
+
+
+Vehicle Categories
+==================
+
+- :ref:`Multirotors (Copter) <common-all-vehicle-types-multirotors>` (14 configurations)
+- :ref:`Helicopters (Copter) <common-all-vehicle-types-helicopters>` (3 configurations)
+- :ref:`Conventional Fixed-Wing (Plane) <common-all-vehicle-types-fixed-wing>` (4 configurations)
+- :ref:`VTOL & QuadPlanes (Plane) <common-all-vehicle-types-vtol-quadplanes>` (11 configurations)
+- :ref:`Specialty & Experimental Aircraft (Plane) <common-all-vehicle-types-specialty-aircraft>` (2 configurations)
+- :ref:`Ground Vehicles & Watercraft (Rover) <common-all-vehicle-types-ground-water>` (9 configurations)
+- :ref:`Underwater Vehicles (Sub) <common-all-vehicle-types-sub>` (1 configuration)
+- :ref:`Specialized Systems (Tracker & Blimp) <common-all-vehicle-types-specialized-systems>` (2 configurations)
+
+
+.. _common-all-vehicle-types-multirotors:
+
+Multirotors (Copter Firmware)
+=============================
+
+Multirotors use one or more thrust-producing rotors arranged around a frame. Attitude and
+position are typically controlled by modulating motor speeds, tilting rotors, actuating control vanes,
+or varying blade pitch. All vehicles in this section run the **Copter** firmware.
 
 +-----------------------------------------------------------------------------------------------------------+
 + **QuadCopter (X, Plus, H, V)**                                                                            +
@@ -30,7 +63,7 @@ Supported Vehicles
 +------+-------------------------------------------------+                                                  +
 + Code | Copter                                          +                                                  +
 +------+-------------------------------------------------+                                                  +
-+ Info |                                                 +                                                  +
++ Info | :ref:`copter:frame-type-configuration`          +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
 + **HexaCopter**                                                                                            +
 +------+----------------------------------------------------------------------------------------------------+
@@ -42,7 +75,7 @@ Supported Vehicles
 +------+-------------------------------------------------+                                                  +
 + Code | Copter                                          +                                                  +
 +------+-------------------------------------------------+                                                  +
-+ Info |                                                 +                                                  +  
++ Info | :ref:`copter:frame-type-configuration`          +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
 + **Dodeca-HexaCopter**                                                                                     +
 +------+----------------------------------------------------------------------------------------------------+
@@ -54,19 +87,19 @@ Supported Vehicles
 +------+-------------------------------------------------+                                                  +
 + Code | Copter                                          +                                                  +
 +------+-------------------------------------------------+                                                  +
-+ Info |                                                 +                                                  +
++ Info | :ref:`copter:frame-type-configuration`          +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
 + **OctaCopter**                                                                                            +
 +------+----------------------------------------------------------------------------------------------------+
 + Desc | Eight fixed equidistant motors                                                                     +
 +------+-------------------------------------------------+--------------------------------------------------+
-+ Sim  | Yes                                             +  .. youtube:: Gl90QOb9MOQ&t=16                   +
++ Sim  | Yes                                             +  .. youtube:: Gl90QOb9MOQ                        +
 +------+-------------------------------------------------+     :width: 100%                                 +
-+ R/W  | Yes                                             +                                                  +
++ R/W  | Yes                                             +     :url_parameters: ?start=16                   +
 +------+-------------------------------------------------+                                                  +
 + Code | Copter                                          +                                                  +
 +------+-------------------------------------------------+                                                  +
-+ Info |                                                 +                                                  +  
++ Info | :ref:`copter:frame-type-configuration`          +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
 + **QuadX8**                                                                                                +
 +------+----------------------------------------------------------------------------------------------------+
@@ -78,19 +111,19 @@ Supported Vehicles
 +------+-------------------------------------------------+                                                  +
 + Code | Copter                                          +                                                  +
 +------+-------------------------------------------------+                                                  +
-+ Info |                                                 +                                                  +  
++ Info | :ref:`copter:frame-type-configuration`          +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
 + **Y6**                                                                                                    +
 +------+----------------------------------------------------------------------------------------------------+
 + Desc | 3 fixed pairs of coaxial motors arranged in a Y, tail of the Y rear-wards; yaw via diff. thrust    +
 +------+-------------------------------------------------+--------------------------------------------------+
-+ Sim  | Yes                                             + .. youtube:: kj9haEZGA5I#t=14                    +
++ Sim  | Yes                                             + .. youtube:: kj9haEZGA5I                         +
 +------+-------------------------------------------------+     :width: 100%                                 +
-+ R/W  | Yes                                             +                                                  +
++ R/W  | Yes                                             +     :url_parameters: ?start=14                   +
 +------+-------------------------------------------------+                                                  +
 + Code | Copter                                          +                                                  +
 +------+-------------------------------------------------+                                                  +
-+ Info |                                                 +                                                  +  
++ Info | :ref:`copter:frame-type-configuration`          +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
 + **TriCopter**                                                                                             +
 +------+----------------------------------------------------------------------------------------------------+
@@ -102,7 +135,7 @@ Supported Vehicles
 +------+-------------------------------------------------+                                                  +
 + Code | Copter                                          +                                                  +
 +------+-------------------------------------------------+                                                  +
-+ Info |                                                 +                                                  +
++ Info | :ref:`copter:tricopter`                         +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
 + **Petrol-Boosted TriCopter**                                                                              +
 +------+----------------------------------------------------------------------------------------------------+
@@ -114,7 +147,7 @@ Supported Vehicles
 +------+-------------------------------------------------+                                                  +
 + Code | Copter                                          +                                                  +
 +------+-------------------------------------------------+                                                  +
-+ Info |                                                 +                                                  +
++ Info | :ref:`copter:tricopter`                         +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
 + **Bicopter**                                                                                              +
 +------+----------------------------------------------------------------------------------------------------+
@@ -126,11 +159,11 @@ Supported Vehicles
 +------+-------------------------------------------------+                                                  +
 + Code | Copter                                          +                                                  +
 +------+-------------------------------------------------+                                                  +
-+ Info |                                                 +                                                  +
++ Info | :ref:`copter:frame-type-configuration`          +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
 + **SingleCopter**                                                                                          +
 +------+----------------------------------------------------------------------------------------------------+
-+ Desc |                                                                                                    +
++ Desc | Single main lift rotor with vectored control vanes                                                 +
 +------+-------------------------------------------------+--------------------------------------------------+
 + Sim  | Yes                                             + .. vimeo:: 77850133                              +
 +------+-------------------------------------------------+     :width: 400                                  +
@@ -138,11 +171,11 @@ Supported Vehicles
 +------+-------------------------------------------------+                                                  +
 + Code | Copter                                          +                                                  +
 +------+-------------------------------------------------+                                                  +
-+ Info |                                                 +                                                  +
++ Info | :ref:`copter:singlecopter-and-coaxcopter`       +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
 + **CoaxCopter**                                                                                            +
 +------+----------------------------------------------------------------------------------------------------+
-+ Desc |                                                                                                    +
++ Desc | Coaxial counter-rotating motors with vectored control vanes                                        +
 +------+-------------------------------------------------+--------------------------------------------------+
 + Sim  | Yes                                             +  .. youtube::  N12Yw3eWPWo                       +
 +------+-------------------------------------------------+     :width: 100%                                 +
@@ -150,15 +183,15 @@ Supported Vehicles
 +------+-------------------------------------------------+                                                  +
 + Code | Copter                                          +                                                  +
 +------+-------------------------------------------------+                                                  +
-+ Info |                                                 +                                                  +
++ Info | :ref:`copter:singlecopter-and-coaxcopter`       +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
 + **CoaxCopter - Thrust-Vectored**                                                                          +
 +------+----------------------------------------------------------------------------------------------------+
 + Desc | Pitch and roll control by independent thrust vectoring of the coaxial props                        +
 +------+-------------------------------------------------+--------------------------------------------------+
-+ Sim  | No                                              +  .. youtube::  s1GRncR6_KE?t=146                 +
++ Sim  | No                                              +  .. youtube::  s1GRncR6_KE                       +
 +------+-------------------------------------------------+     :width: 100%                                 +
-+ R/W  | Yes                                             +                                                  +
++ R/W  | Yes                                             +     :url_parameters: ?start=146                  +
 +------+-------------------------------------------------+                                                  +
 + Code | Copter                                          +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
@@ -187,18 +220,32 @@ Supported Vehicles
 + Code | Copter                                          +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
 + Info | https://discuss.ardupilot.org/t/collective-pitch-quad-support/21678                                +
++      |                                                                                                    +
++      | :ref:`copter:heliquads`                                                                            +
 +------+----------------------------------------------------------------------------------------------------+
+
+
+.. _common-all-vehicle-types-helicopters:
+
+Helicopters (Copter Firmware)
+=============================
+
+Traditional helicopters use cyclic and collective blade pitch control. Tandem and inter-meshing
+(synchropter) helicopters use counter-rotating dual rotor discs. All vehicles in this section run the
+**Copter** (Traditional Helicopter) firmware.
+
++-----------------------------------------------------------------------------------------------------------+
 + **Helicopter**                                                                                            +
 +------+----------------------------------------------------------------------------------------------------+
 + Desc | Traditional Helicopter                                                                             +
 +------+-------------------------------------------------+--------------------------------------------------+
 + Sim  | Yes                                             +  .. youtube:: 54_YDwJmcfg                        +
 +------+-------------------------------------------------+     :width: 100%                                 +
-+ R/W  | Yes                                             +                                                  + 
++ R/W  | Yes                                             +                                                  +
 +------+-------------------------------------------------+                                                  +
 + Code | Copter                                          +                                                  +
 +------+-------------------------------------------------+                                                  +
-+ Info |                                                 +                                                  +
++ Info | :ref:`copter:traditional-helicopters`           +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
 + **Tandem Helicopter**                                                                                     +
 +------+----------------------------------------------------------------------------------------------------+
@@ -206,35 +253,46 @@ Supported Vehicles
 +------+-------------------------------------------------+--------------------------------------------------+
 + Sim  | Yes                                             +  .. youtube:: FRwll__O84k                        +
 +------+-------------------------------------------------+     :width: 100%                                 +
-+ R/W  | Yes                                             +                                                  +  
++ R/W  | Yes                                             +                                                  +
 +------+-------------------------------------------------+                                                  +
 + Code | Copter                                          +                                                  +
 +------+-------------------------------------------------+                                                  +
-+ Info |                                                 +                                                  +
++ Info | :ref:`copter:dual-helicopter`                   +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
 + **Synchropter**                                                                                           +
 +------+----------------------------------------------------------------------------------------------------+
 + Desc | Dual-disk helicopter with inter-meshing blades                                                     +
 +------+-------------------------------------------------+--------------------------------------------------+
-+ Sim  | Yes                                             + .. youtube:: Iq7c-47DRqY#t=19                    +
++ Sim  | Yes                                             + .. youtube:: Iq7c-47DRqY                         +
 +------+-------------------------------------------------+     :width: 100%                                 +
-+ R/W  | Yes                                             +                                                  +
++ R/W  | Yes                                             +     :url_parameters: ?start=19                   +
 +------+-------------------------------------------------+                                                  +
 + Code | Copter                                          +                                                  +
 +------+-------------------------------------------------+                                                  +
-+ Info |                                                 +                                                  +
++ Info | :ref:`copter:dual-helicopter`                   +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
+
+
+.. _common-all-vehicle-types-fixed-wing:
+
+Conventional Fixed-Wing (Plane Firmware)
+========================================
+
+Fixed-wing aircraft rely on aerodynamic lift generated by airflow over wings, delivering higher cruise
+speeds and longer mission ranges than rotary-wing vehicles. All vehicles in this section run the **Plane** firmware.
+
++-----------------------------------------------------------------------------------------------------------+
 + **AETR Plane - Tractor**                                                                                  +
 +------+----------------------------------------------------------------------------------------------------+
 + Desc | Traditional Aeleron/Elevator/Throttle/Rudder Tractor                                               +
 +------+-------------------------------------------------+--------------------------------------------------+
-+ Sim  | Yes                                             + .. youtube:: _J9Vnfzw9os?t=22                    +
++ Sim  | Yes                                             + .. youtube:: _J9Vnfzw9os                         +
 +------+-------------------------------------------------+    :width: 100%                                  +
-+ R/W  | Yes                                             +                                                  +
++ R/W  | Yes                                             +    :url_parameters: ?start=22                    +
 +------+-------------------------------------------------+                                                  +
 + Code | Plane                                           +                                                  +
 +------+-------------------------------------------------+                                                  +
-+ Info |                                                 +                                                  +
++ Info | :ref:`plane:servo-functions`                    +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
 + **Plank Flying Wing**                                                                                     +
 +------+----------------------------------------------------------------------------------------------------+
@@ -246,7 +304,8 @@ Supported Vehicles
 +------+-------------------------------------------------+                                                  +
 + Code | Plane                                           +                                                  +
 +------+-------------------------------------------------+                                                  +
-+ Info |                                                 +                                                  +
++ Info | :ref:`Differential Thrust Yaw                   +                                                  +
++      | <plane:differential-thrust-yaw>`                +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
 + **AETR Plane - Pusher**                                                                                   +
 +------+----------------------------------------------------------------------------------------------------+
@@ -258,7 +317,7 @@ Supported Vehicles
 +------+-------------------------------------------------+                                                  +
 + Code | Plane                                           +                                                  +
 +------+-------------------------------------------------+                                                  +
-+ Info |                                                 +                                                  +
++ Info | :ref:`plane:servo-functions`                    +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
 + **ETR Plane - Tractor**                                                                                   +
 +------+----------------------------------------------------------------------------------------------------+
@@ -270,8 +329,20 @@ Supported Vehicles
 +------+-------------------------------------------------+                                                  +
 + Code | Plane                                           +                                                  +
 +------+-------------------------------------------------+                                                  +
-+ Info |                                                 +                                                  +
++ Info | :ref:`plane:servo-functions`                    +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
+
+
+.. _common-all-vehicle-types-vtol-quadplanes:
+
+VTOL & QuadPlanes (Plane Firmware)
+==================================
+
+Hybrid Vertical Takeoff and Landing (VTOL) aircraft combine the vertical takeoff/hover capabilities of a
+multicopter with the forward flight efficiency and range of a fixed-wing airplane. All aircraft in this
+section run the **Plane** firmware with QuadPlane options enabled.
+
++-----------------------------------------------------------------------------------------------------------+
 + **QuadPlane X4 Elevon Pusher**                                                                            +
 +------+----------------------------------------------------------------------------------------------------+
 + Desc | Four fixed lifting motors; elevon+rudder control surfaces                                          +
@@ -282,7 +353,7 @@ Supported Vehicles
 +------+-------------------------------------------------+                                                  +
 + Code | Plane                                           +                                                  +
 +------+-------------------------------------------------+                                                  +
-+ Info |                                                 +                                                  +
++ Info | :ref:`plane:quadplane-frame-setup`              +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
 + **Tilt-tricopter-vectored-yaw-QuadPlane**                                                                 +
 +------+----------------------------------------------------------------------------------------------------+
@@ -294,19 +365,19 @@ Supported Vehicles
 +------+-------------------------------------------------+                                                  +
 + Code | Plane                                           +                                                  +
 +------+-------------------------------------------------+                                                  +
-+ Info |                                                 +                                                  +
++ Info | :ref:`plane:guide-tilt-rotor`                   +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
 + **QuadPlane**                                                                                             +
 +------+----------------------------------------------------------------------------------------------------+
 + Desc | Four lifting motors, lifting an elevator/ailieron/rudder plane                                     +
 +------+-------------------------------------------------+--------------------------------------------------+
-+ Sim  | Yes                                             +  .. youtube:: 8196rK-Aoeo#t=225                  +
++ Sim  | Yes                                             +  .. youtube:: 8196rK-Aoeo                        +
 +------+-------------------------------------------------+     :width: 100%                                 +
-+ R/W  | Yes                                             +                                                  +
++ R/W  | Yes                                             +     :url_parameters: ?start=225                  +
 +------+-------------------------------------------------+                                                  +
 + Code | Plane                                           +                                                  +
 +------+-------------------------------------------------+                                                  +
-+ Info |                                                 +                                                  +
++ Info | :ref:`plane:quadplane-frame-setup`              +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
 + **Tri-Tilt-Wing QuadPlane**                                                                               +
 +------+----------------------------------------------------------------------------------------------------+
@@ -318,7 +389,7 @@ Supported Vehicles
 +------+-------------------------------------------------+                                                  +
 + Code | Plane                                           +                                                  +
 +------+-------------------------------------------------+                                                  +
-+ Info |                                                 +                                                  +
++ Info | :ref:`plane:guide-tilt-rotor`                   +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
 + **QuadPlane X8**                                                                                          +
 +------+----------------------------------------------------------------------------------------------------+
@@ -326,11 +397,11 @@ Supported Vehicles
 +------+-------------------------------------------------+--------------------------------------------------+
 + Sim  | Yes                                             +  .. youtube:: yqGWQrjZTBc                        +
 +------+-------------------------------------------------+     :width: 100%                                 +
-+ R/W  | Yes                                             +                                                  +  
++ R/W  | Yes                                             +                                                  +
 +------+-------------------------------------------------+                                                  +
 + Code | Plane                                           +                                                  +
 +------+-------------------------------------------------+                                                  +
-+ Info |                                                 +                                                  +
++ Info | :ref:`plane:quadplane-frame-setup`              +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
 + **QuadPlane Delta Y6**                                                                                    +
 +------+----------------------------------------------------------------------------------------------------+
@@ -338,11 +409,13 @@ Supported Vehicles
 +------+-------------------------------------------------+--------------------------------------------------+
 + Sim  | Yes                                             +  .. youtube:: ulHYegkfSEE                        +
 +------+-------------------------------------------------+     :width: 100%                                 +
-+ R/W  | Yes                                             +                                                  +  
++ R/W  | Yes                                             +                                                  +
 +------+-------------------------------------------------+                                                  +
 + Code | Plane                                           +                                                  +
 +------+-------------------------------------------------+                                                  +
 + Info | e.g. FireFly Y6                                 +                                                  +
++      |                                                 +                                                  +
++      | :ref:`plane:guide-tilt-rotor`                   +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
 + **QuadPlane Delta Y3**                                                                                    +
 +------+----------------------------------------------------------------------------------------------------+
@@ -354,7 +427,7 @@ Supported Vehicles
 +------+-------------------------------------------------+                                                  +
 + Code | Plane                                           +                                                  +
 +------+-------------------------------------------------+                                                  +
-+ Info |                                                 +                                                  +
++ Info | :ref:`plane:guide-tilt-rotor`                   +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
 + **Elevon Tail-Sitter**                                                                                    +
 +------+----------------------------------------------------------------------------------------------------+
@@ -366,7 +439,7 @@ Supported Vehicles
 +------+-------------------------------------------------+                                                  +
 + Code | Plane                                           +                                                  +
 +------+-------------------------------------------------+                                                  +
-+ Info |                                                 +                                                  +
++ Info | :ref:`plane:guide-tailsitter`                   +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
 + **Thrust-Vectored Tail-Sitter**                                                                           +
 +------+----------------------------------------------------------------------------------------------------+
@@ -378,7 +451,7 @@ Supported Vehicles
 +------+-------------------------------------------------+                                                  +
 + Code | Plane                                           +                                                  +
 +------+-------------------------------------------------+                                                  +
-+ Info |                                                 +                                                  +
++ Info | :ref:`plane:guide-tailsitter`                   +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
 + **Thrust-Vectored belly-Sitter**                                                                          +
 +------+----------------------------------------------------------------------------------------------------+
@@ -390,7 +463,7 @@ Supported Vehicles
 +------+-------------------------------------------------+                                                  +
 + Code | Plane                                           +                                                  +
 +------+-------------------------------------------------+                                                  +
-+ Info |                                                 +                                                  +
++ Info | :ref:`plane:tvbs`                               +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
 + **Quad Motor Tailsitter**                                                                                 +
 +------+----------------------------------------------------------------------------------------------------+
@@ -407,7 +480,20 @@ Supported Vehicles
 + Code | Plane                                           + + Plus frame                                     +
 +------+-------------------------------------------------+                                                  +
 + Info | Tri/Hex/Octo also supported                     + .. youtube:: TtF8WSfgQhI                         +
++      |                                                 +                                                  +
++      | :ref:`plane:guide-tailsitter`                   +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
+
+
+.. _common-all-vehicle-types-specialty-aircraft:
+
+Specialty & Experimental Aircraft (Plane Firmware)
+==================================================
+
+ArduPilot supports unconventional flight systems, including rotorcraft with an unpowered, autorotating rotor (gyrocopters)
+and biomimetic flapping-wing fliers (ornithopters). These vehicles run specialized configurations of the **Plane** firmware.
+
++-----------------------------------------------------------------------------------------------------------+
 + **GyroCopter**                                                                                            +
 +------+----------------------------------------------------------------------------------------------------+
 + Desc | Unpowered main rotor disc (tilts laterally), pusher prop, rudder and elevator                      +
@@ -420,7 +506,7 @@ Supported Vehicles
 +------+-------------------------------------------------+                                                  +
 + Info |                                                 +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
-| **Ornithopter**                                                                                           +
++ **Ornithopter**                                                                                           +
 +------+----------------------------------------------------------------------------------------------------+
 + Desc | Ornithopter - flapping wings +rudder                                                               +
 +------+-------------------------------------------------+--------------------------------------------------+
@@ -430,43 +516,82 @@ Supported Vehicles
 +------+-------------------------------------------------+                                                  +
 + Code | Plane                                           +                                                  +
 +------+-------------------------------------------------+                                                  +
-+ Info |                                                 +                                                  +
++ Info | :doc:`Ornithopters <plane:docs/ornithopter>`    +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
-+ **Rover**                                                                                                 +
+
+
+.. _common-all-vehicle-types-ground-water:
+
+Ground Vehicles & Watercraft (Rover Firmware)
+=============================================
+
+ArduPilot powers a diverse range of unmanned ground vehicles (UGVs) and unmanned surface vessels (USVs),
+including wheeled rovers, tracked skid-steer vehicles, robotic walkers, motorboats, and autonomous sailboats.
+All vehicles in this section run the **Rover** firmware.
+
++-----------------------------------------------------------------------------------------------------------+
++ **Ackerman Steering Rover**                                                                               +
 +------+----------------------------------------------------------------------------------------------------+
-+ Desc | Pivotting steering wheels                                                                          +
++ Desc | Pivoting steering wheels                                                                           +
 +------+-------------------------------------------------+--------------------------------------------------+
-+ Sim  | Yes                                             + .. youtube:: tnUho5mfRy8                         +
++ Sim  | Yes                                             + .. youtube:: 2mk8fhbTN3Y                         +
 +------+-------------------------------------------------+     :width: 100%                                 +
 + R/W  | Yes                                             +                                                  +
 +------+-------------------------------------------------+                                                  +
 + Code | Rover                                           +                                                  +
 +------+-------------------------------------------------+                                                  +
-+ Info |                                                 +                                                  +
++ Info | :ref:`Motor and Servo Configuration             +                                                  +
++      | <rover:rover-motor-and-servo-configuration>`    +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
 + **Skid-Steer Rover**                                                                                      +
 +------+----------------------------------------------------------------------------------------------------+
 + Desc | Tank-tread driven                                                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
-+ Sim  | Yes                                             + .. youtube::   UOcFtejMeTg                       +
++ Sim  | Yes                                             + .. youtube::   LWc7Gkazwn4                       +
 +------+-------------------------------------------------+     :width: 100%                                 +
 + R/W  | Yes                                             +                                                  +
 +------+-------------------------------------------------+                                                  +
 + Code | Rover                                           +                                                  +
 +------+-------------------------------------------------+                                                  +
-+ Info |                                                 +                                                  +
++ Info | :ref:`Motor and Servo Configuration             +                                                  +
++      | <rover:rover-motor-and-servo-configuration>`    +                                                  +
++------+-------------------------------------------------+--------------------------------------------------+
++ **Skid-Steer Legged Rover**                                                                               +
++------+----------------------------------------------------------------------------------------------------+
++ Desc | Strandbeast                                                                                        +
++------+-------------------------------------------------+--------------------------------------------------+
++ Sim  | No                                              + .. youtube::   nHqqCRVlUus                       +
++------+-------------------------------------------------+     :width: 100%                                 +
++ R/W  | Yes                                             +                                                  +
++------+-------------------------------------------------+                                                  +
++ Code | Rover                                           +                                                  +
++------+-------------------------------------------------+                                                  +
++ Info | :ref:`Motor and Servo Configuration             +                                                  +
++      | <rover:rover-motor-and-servo-configuration>`    +                                                  +
++------+-------------------------------------------------+--------------------------------------------------+
++ **Skid-Steer Boat**                                                                                       +
++------+----------------------------------------------------------------------------------------------------+
++ Desc | Two fixed props                                                                                    +
++------+-------------------------------------------------+--------------------------------------------------+
++ Sim  | Yes: Gazebo                                     + .. youtube:: Q56golBZ32I                         +
++------+-------------------------------------------------+     :width: 100%                                 +
++ R/W  | Yes                                             +                                                  +
++------+-------------------------------------------------+                                                  +
++ Code | Rover                                           +                                                  +
++------+-------------------------------------------------+                                                  +
++ Info | :ref:`rover:boat-configuration`                 +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
 + **Air-Boat**                                                                                              +
 +------+----------------------------------------------------------------------------------------------------+
 + Desc | Vectored thrust fan                                                                                +
 +------+-------------------------------------------------+--------------------------------------------------+
 + Sim  | Yes                                             + .. youtube:: s4qaEjSPRcU                         +
-+------+-------------------------------------------------+                                                  +
++------+-------------------------------------------------+     :width: 100%                                 +
 + R/W  | Yes                                             +                                                  +
 +------+-------------------------------------------------+                                                  +
 + Code | Rover                                           +                                                  +
 +------+-------------------------------------------------+                                                  +
-+ Info |                                                 +                                                  +
++ Info | :ref:`rover:rover-vectored-thrust`              +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
 + **Fan-Car**                                                                                               +
 +------+----------------------------------------------------------------------------------------------------+
@@ -479,6 +604,8 @@ Supported Vehicles
 + Code | Rover                                           +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
 + Info | https://discuss.ardupilot.org/t/fan-car-a-vectored-thrust-rover/70036                              +
++      |                                                                                                    +
++      | :ref:`rover:rover-vectored-thrust`                                                                 +
 +------+-------------------------------------------------+--------------------------------------------------+
 + **Boat**                                                                                                  +
 +------+----------------------------------------------------------------------------------------------------+
@@ -490,7 +617,7 @@ Supported Vehicles
 +------+-------------------------------------------------+                                                  +
 + Code | Rover                                           +                                                  +
 +------+-------------------------------------------------+                                                  +
-+ Info |                                                 +                                                  +
++ Info | :ref:`rover:boat-configuration`                 +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
 + **Sailboat**                                                                                              +
 +------+----------------------------------------------------------------------------------------------------+
@@ -502,11 +629,11 @@ Supported Vehicles
 +------+-------------------------------------------------+                                                  +
 + Code | Rover                                           +                                                  +
 +------+-------------------------------------------------+                                                  +
-+ Info |                                                 +                                                  +
++ Info | :ref:`rover:sailboat-home`                      +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
 + **Balance Bot**                                                                                           +
 +------+----------------------------------------------------------------------------------------------------+
-+ Desc | Fundametally unstable wheeled platform actively kept balanced by the autopilot                     +
++ Desc | Fundamentally unstable wheeled platform actively kept balanced by the autopilot                    +
 +------+-------------------------------------------------+--------------------------------------------------+
 + Sim  | Yes                                             + .. youtube:: EmhTBPNDpWw                         +
 +------+-------------------------------------------------+    :width: 100%                                  +
@@ -514,8 +641,19 @@ Supported Vehicles
 +------+-------------------------------------------------+                                                  +
 + Code | Rover                                           +                                                  +
 +------+-------------------------------------------------+                                                  +
-+ Info |                                                 +                                                  +
++ Info | :ref:`rover:balance_bot-home`                   +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
+
+
+.. _common-all-vehicle-types-sub:
+
+Underwater Vehicles (Sub Firmware)
+==================================
+
+ArduPilot supports autonomous and remotely operated underwater vehicles (ROVs) operating in 6-DOF
+hydrodynamic environments with multi-thruster vectored configurations. Underwater vehicles run the **Sub** firmware.
+
++-----------------------------------------------------------------------------------------------------------+
 + **Vectored Sub**                                                                                          +
 +------+----------------------------------------------------------------------------------------------------+
 + Desc | Thrusters with 6-DOF                                                                               +
@@ -526,8 +664,18 @@ Supported Vehicles
 +------+-------------------------------------------------+                                                  +
 + Code | Sub                                             +                                                  +
 +------+-------------------------------------------------+                                                  +
-+ Info |                                                 +                                                  +
++ Info | :ref:`sub:sub-frames`                           +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
+
+
+.. _common-all-vehicle-types-specialized-systems:
+
+Specialized Systems (Tracker & Blimp Firmware)
+==============================================
+
+In addition to traditional vehicles, ArduPilot includes dedicated firmware for tracking systems and lighter-than-air vehicles.
+
++-----------------------------------------------------------------------------------------------------------+
 + **AntennaTracker**                                                                                        +
 +------+----------------------------------------------------------------------------------------------------+
 + Desc | Pan/Tilt PWM-driven continuous actuators                                                           +
@@ -538,5 +686,20 @@ Supported Vehicles
 +------+-------------------------------------------------+                                                  +
 + Code | Tracker                                         +                                                  +
 +------+-------------------------------------------------+                                                  +
-+ Info |                                                 +                                                  +
++ Info | :ref:`antennatracker:frame-assembly`            +                                                  +
 +------+-------------------------------------------------+--------------------------------------------------+
++ **Blimp (flapping fin)**                                                                                  +
++------+----------------------------------------------------------------------------------------------------+
++ Desc | Flapping Fin Blimps                                                                                +
++------+-------------------------------------------------+--------------------------------------------------+
++ Sim  | Yes                                             + .. youtube::  t-qaqH-AO2c                        +
++------+-------------------------------------------------+     :width: 100%                                 +
++ R/W  | Yes                                             +                                                  +
++------+-------------------------------------------------+                                                  +
++ Code | Blimp                                           +                                                  +
++------+-------------------------------------------------+                                                  +
++ Info | :ref:`blimp:building-a-blimp`                   +                                                  +
++------+-------------------------------------------------+--------------------------------------------------+
+
+
+[copywiki destination="ardupilot"]

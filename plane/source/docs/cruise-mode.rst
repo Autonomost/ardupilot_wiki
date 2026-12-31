@@ -22,7 +22,7 @@ The way it works is this:
 
 -  if you have any aileron or rudder input then it flies just like
    :ref:`FBWB <fbwb-mode>`. So it holds altitude until you use the elevator
-   to change the target altitude (at the ``FBWB_CLIMB_RATE`` rate) and
+   to change the target altitude (at the :ref:`FBWB_CLIMB_RATE<FBWB_CLIMB_RATE>` rate) and
    it adjusts airspeed based on throttle
 -  when you let go of the aileron and rudder sticks for more than 0.5
    seconds it sets an internal waypoint at your current location, and
@@ -46,7 +46,7 @@ feature you want to head towards. Then when you let go of the rudder it
 will head straight for that point.
 
 Note that you can configure CRUISE mode to do terrain following on
-flight controllers with microSD storage available. See the
+autopilots with microSD storage available. See the
 :ref:`terrain following documentation <common-terrain-following>`.
 
 .. warning::
@@ -54,3 +54,9 @@ flight controllers with microSD storage available. See the
    Make sure you only fly FPV if it is allowed by your country's
    flight and airspace control rules. Many countries do not allow
    non-line-of-sight flight without a special operating license.
+
+Advanced Configuration
+======================
+
+- :ref:`fly-by-wire-low-altitude-limit`
+- :ref:`Min/Max Altitude Fences <common-geofencing-landing-page>`

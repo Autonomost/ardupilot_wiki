@@ -6,38 +6,32 @@ Barometer (external)
 .. image:: ../../../images/baro-top-image.png
     :width: 450px
 
+.. image:: ../../../images/Beyond-Robotix-AUAV.jpg
+    :width: 450px
+
 Most autopilots include a barometer directly on the autopilot but attaching an external barometer can be useful in order to place the barometer away from air pressure disturbances.  It can also allow monitoring the environmental or an internal component's temperature within a typical range of -40 - +85°C.
-
-.. warning::
-
-   Copter-3.6 only supports the Drotek MS5611.  BMP280 support will be released with Copter-4.0.
 
 .. note::
 
-   Copter users can partially reduce the effect of air pressure disurbances by enabling :ref:`Ground Effect Compensation <Copter:ground-effect-compensation>`
+   Copter users can partially reduce the effect of air pressure disturbances by enabling :ref:`Ground Effect Compensation <Copter:ground-effect-compensation>`
 
 Where to Buy
 ------------
 
-- `MS5611 from Drotek <https://drotek.com/shop/en/imu/44-ms5611-pressure-barometric-board.html>`__ (recommended)
+- `Beyond Robotix Air Data Module (Amphenol AUAV) <https://www.beyondrobotix.com/products/air-data-module>`_
 - `BMP280 I2C from Adafruit <https://www.adafruit.com/product/2651>`__
+- `UAV-DEV GmbH DroneCAN Airspeed and Barometer Sensor - AUAV <https://wiki.uav-dev.com/en/product/airspeed/auav>`__
 
 Connecting and Configuring
 --------------------------
 
 Connect the barometer to the autopilot's I2C port as shown below
 
-.. image:: ../../../images/baro-ms5611-pixhawk.jpg
-    :target: ../_images/baro-ms5611-pixhawk.jpg
-    :width: 450px
-
-On the top of the Drotek MS5611 board, the "I2C" jumper should be soldered.  Look for "I2C/SPI" written on the board.
-
 .. image:: ../../../images/baro-bmp280-pixhawk.jpg
     :target: ../_images/baro-bmp280-pixhawk.jpg
     :width: 450px
 
-- :ref:`BARO_PROBE_EXT <BARO_PROBE_EXT>` to 4 for the Drotek MS5611 or 2 for the Adafruit BMP280.  Reboot the autopilot after changing this parameter.
+- :ref:`BARO_PROBE_EXT <BARO_PROBE_EXT>` to 4 for the MS5611 or 2 for the Adafruit BMP280.  Reboot the autopilot after changing this parameter.
 - :ref:`BARO_PRIMARY <BARO_PRIMARY>` to 1 to use the external barometer as the primary
 
 Testing

@@ -1,5 +1,5 @@
 .. _common-cuav-p8:
-[copywiki destination="plane,copter,rover,blimp"]
+[copywiki destination="plane,copter,rover,blimp,sub"]
 =============
 CUAV P8 Radio
 =============
@@ -40,7 +40,7 @@ Connection with Flight Control
 
 .. image:: ../../../images/cuav-radio/p8-connect.png
 
-V5+/v5 nano/X7/X7 PRO/NORA ： Green connector is connected flight controller's telemetry UART, white connector is connected to P8 radio.
+V5+/v5 nano/X7/X7 PRO/NORA ： Green connector is connected autopilot's telemetry UART, white connector is connected to P8 radio.
 
 
 Video
@@ -54,4 +54,4 @@ More information
 ================
 
 - `CUAV docs <https://doc.cuav.net/data-transmission/p8-radio/en/>`__
-- `User manual <http://manual.cuav.net/data-transmission/p8-radio/p8-user-manual-en.pdf>`__
+- `User manual <https://manual.cuav.net/data-transmission/p8-radio/p8_user_manual_en.pdf>`__

@@ -1,6 +1,6 @@
 .. _common-lua-scripts:
 
-[copywiki destination="plane,copter,rover,dev"]
+[copywiki destination="plane,copter,rover,sub,dev"]
 
 ===========
 Lua Scripts
@@ -14,15 +14,12 @@ This page describes how to setup scripts on your autopilot, the scripting API, s
 
 While scripting normally requires at least some LUA programming and editing, there are some `Applets <https://github.com/ArduPilot/ardupilot/tree/master/libraries/AP_Scripting/applets>`__  available which require no user editing and are ready to use. See links below.
 
-.. note::
-
-    Lua scripting support was released with Copter-4.0, Rover-4.0, and Plane-3.9.11.
-
 
 Getting Started
 ===============
 
-- Ensure your autopilot has at least 2 MB of flash and 70 kB of memory.  High powered autopilots like the CubePilot Cube Orange and HolyBro Durandal will certainly work well but check the specifications of your :ref:`autopilot <common-autopilots>`.
+- Ensure your autopilot has at least 2 MB of flash and 80 kB of memory.  Higher end 3MB autopilots with redundant IMUs will certainly work well but verify the specifications needed for your [site wiki="plane,copter,rover,sub"]:ref:`autopilot <common-autopilots>`\ [/site][site wiki="dev"]:ref:`autopilot <copter:common-autopilots>`\ [/site] since even less expensive units with 2MB of flash will work also. Scripting is not available in F4 based autopilots.
+- Autopilots must have an SD card to store the script unless the user builds his own firmware and embeds it directly in the firmware (see :ref:`common-oem-customizations`), or certain dataflash logging chips are included on the board. Check the autopilot's firmware limitation list to be sure int includes ``AP_SCRIPTING_ENABLED`` (see [site wiki="plane,copter,rover,sub"]:ref:`common-limited_firmware`\ [/site][site wiki="dev"]:ref:`copter:common-limited_firmware`\ [/site] for directions on how to do this)
 - Set :ref:`SCR_ENABLE <SCR_ENABLE>` to 1 to enable scripting (refresh or reboot to see all ``SCR_`` parameters).
 - Upload scripts (files with extension .lua) to the autopilot's SD card's ``APM/scripts`` folder.
 
@@ -34,16 +31,29 @@ Getting Started
       :target: ../_images/scripting-MP-mavftp.png
       :width: 450px
 
-- **Sample Scripts** can be found `here for stable Plane <https://github.com/ArduPilot/ardupilot/tree/ArduPlane-stable/libraries/AP_Scripting/examples>`__, `Copter <https://github.com/ArduPilot/ardupilot/tree/ArduCopter-stable/libraries/AP_Scripting/examples>`__ and `Rover <https://github.com/ArduPilot/ardupilot/tree/APMrover2-stable/libraries/AP_Scripting/examples>`__.  The latest development scripts can be found `here <https://github.com/ArduPilot/ardupilot/tree/master/libraries/AP_Scripting/examples>`__.
+- **Sample/Example Scripts** can be found `here for stable Plane <https://github.com/ArduPilot/ardupilot/tree/ArduPlane-stable/libraries/AP_Scripting/examples>`__, `Copter <https://github.com/ArduPilot/ardupilot/tree/ArduCopter-stable/libraries/AP_Scripting/examples>`__ and `Rover <https://github.com/ArduPilot/ardupilot/tree/APMrover2-stable/libraries/AP_Scripting/examples>`__.  The latest development scripts can be found `here <https://github.com/ArduPilot/ardupilot/tree/master/libraries/AP_Scripting/examples>`__.
 
-- **Applets** which are scripts that require no user editing before use, can be found `here <https://github.com/ArduPilot/ardupilot/tree/master/libraries/AP_Scripting/applets>`_ . Each of these has a .md file of the same name detailing its capabilities, use, and setup. For example, there is a script to allow a user to change a SmartAudio capable video transmitter's output power level from a transmitter channel and set its power-up value via parameter.
+- **Applets** which are scripts that require no user editing before use, can be found `here <https://github.com/ArduPilot/ardupilot/tree/master/libraries/AP_Scripting/applets>`_ for the "latest" firmware branch, and may require code extensions included in that branch to function properly. Each of these has a .md file of the same name detailing its capabilities, use, and setup. For example, there is a script to allow a user to change a SmartAudio capable video transmitter's output power level from a transmitter channel and set its power-up value via parameter. See :ref:`common-scripting-applets`.
+
+- **Drivers** Lua scripts can actually provide hardware drivers for new peripheral hardware that is not directly supported in the ArduPilot firmware, such a new EFIs or Gimbals. Examples of these can be found `here <https://github.com/ArduPilot/ardupilot/tree/master/libraries/AP_Scripting/drivers>`__ for the "latest" firmware branch, and may require code extensions included in that branch to function properly.
 
 .. note:: To download from the github locations, first click the script name, then select "raw" in upper right corner, then right mouse click to "Save Page as" a text file with the ".lua" file extension
 
-- Up to 8 RC channels can be assigned as scripting inputs/controls using the``RCX_OPTION`` = "300-307" options. In addition, four dedicated script parameters are available: :ref:`SCR_USER1<SCR_USER1>` thru :ref:`SCR_USER4<SCR_USER4>` and are accessed with the same method as any other parameter, but these are reserved for script use.
-- When the autopilot is powered on it will load and start all scripts.
+- Up to 16 RC channels can be assigned as scripting inputs/controls using the ``RCx_OPTION`` = 300-315 (Scripting1 through Scripting16) options to be used by scripts. In addition, six dedicated script parameters are available: :ref:`SCR_USER1<SCR_USER1>` thru :ref:`SCR_USER6<SCR_USER6>` and are accessed with the same method as any other parameter, but these are reserved for script use. Scripts can also generate their own parameters (see :ref:`common-scripting-parameters`)to be used within the scripts.
+- When the autopilot is powered on it will load and start all scripts. By default it will look in the ROMFS file system for scripts included in the firmware image by a manufacturer, and the APM/scripts directory on the SD Card (or if a SITL simulation, the base directory where the simulation was started.) This can be modified by used the :ref:`SCR_DIR_DISABLE<SCR_DIR_DISABLE>` parameter.
 - Messages and errors are sent to the ground station and, if using Mission Planner, can be viewed in the Data screen's "Messages" tab.
-- :ref:`SCR_HEAP_SIZE <SCR_HEAP_SIZE>` can be adjusted to increase or decrease the amount of memory available for scripts. The default of 43 kB is sufficient for small scripts and fits onto most autopilots. The autopilot's free memory depends highly upon which features and peripherals are enabled. If this parameter is set too low, scripts may fail to run. If set too high other autopilot features such as Terrain Following or even the EKF may fail to initialize. On autopilots with a STM32F4 microcontroller, Smart RTL (Rover, Copter) and Terrain Following (Plane, Copter) need to be nearly always disabled. These features are usually enabled by default, set :ref:`SRTL_POINTS <SRTL_POINTS>` = 0, :ref:`TERRAIN_ENABLE <TERRAIN_ENABLE>` = 0).
+- :ref:`SCR_HEAP_SIZE <SCR_HEAP_SIZE>` can be adjusted to increase or decrease the amount of memory available for scripts. The default , which varies from 43K to 204.8K depending on cpu being used, is sufficient at its smallest (43K) for small scripts, but many will require more (some applets now need 300K). The autopilot's free memory depends highly upon which features and peripherals are enabled. If this parameter is set too low, scripts may fail to run and give an out of memory pre-arm error. If set too high other autopilot features such as Terrain Following or even the EKF may fail to initialize. On autopilots with a STM32F4 microcontroller, Smart RTL (Rover, Copter) and Terrain Following (Plane, Copter) need to be nearly always disabled. These features are usually enabled by default, set [site wiki="copter,rover"]:ref:`SRTL_POINTS <SRTL_POINTS>`\ [/site][site wiki="dev"]:ref:`SRTL_POINTS <copter:SRTL_POINTS>`\ [/site][site wiki="plane,sub"]:ref:`SRTL_POINTS <copter:SRTL_POINTS>`\ [/site] = 0, [site wiki="plane,copter,sub"]:ref:`TERRAIN_ENABLE <TERRAIN_ENABLE>`\ [/site][site wiki="dev"]:ref:`TERRAIN_ENABLE <copter:TERRAIN_ENABLE>`\ [/site][site wiki="rover"]:ref:`TERRAIN_ENABLE <copter:TERRAIN_ENABLE>`\ [/site] = 0). See also [site wiki="plane,copter,rover,sub"]:ref:`RAM Limitations<ram_limitations>`\ [/site][site wiki="dev"]:ref:`RAM Limitations<copter:ram_limitations>`\ [/site] section.
+
+.. note:: upon script load, if insufficient memory has been allocated, an error message will be sent to the GCS. Unfortunately, eliminating this by changing the :ref:`SCR_HEAP_SIZE <SCR_HEAP_SIZE>` does not guarantee that while running after aming, the LUA script could require even more and fail. In order to mitigate this, ArduPilot in versions 4.7 and later, will automatically try to increase the allocated memory and print a warning message to the GCS to allow the user to resize before the next arm, but if the additional memory is NOT available, the script will still fail.
+
+Step by Step Setup and Use Examples
+===================================
+
+.. toctree::
+   :maxdepth: 1
+
+   common-scripting-step-by-step
+
 
 What Scripts Can Do
 ===================
@@ -51,6 +61,8 @@ What Scripts Can Do
 - Multiple scripts can be run at once
 - Monitor the vehicle state
 - Start to manipulate vehicle state
+- Execute MAVLink commands
+- Communicate with DroneCAN peripherals (see `DroneCAN example <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_Scripting/examples/DroneCAN_test.lua>`__)
 
 Lua is a garbage collected, imperative programming language.
 Scripts are run at a low priority on the system, which ensures that the core flight code will continue to execute even if a script is taking a long time to process.
@@ -96,8 +108,14 @@ The last line of the script is also used to schedule the function to be run for 
 
 Script Crashes and Errors
 =========================
-If scripts run out of memory (or panic for any reason) all currently running scripts are terminated, and the scripting engine will restart, and reload all scripts from the disk.
-This is allowed to happen at all flight stages, even while the vehicle is armed and flying.
+If scripts run out of memory (or panic for any reason) all currently running scripts are terminated. If an individual script has an error, it will terminate. If either occurs before arming, a pre-arm failure will be generated. A scripting restart command or reboot would be needed to restart the script or scripting as a whole.
+
+In order to prevent arming if a script is missing (ie. SD card ejected or file corrupted) or if a script that is supposed to run once before arming and then terminate, but does not, then either, or both, of two checksum pre-arm checks can be enabled:
+
+- :ref:`SCR_LD_CHECKSUM<SCR_LD_CHECKSUM>` which checks that the checksum of all loaded scripts matches this value
+- :ref:`SCR_RUN_CHECKSUM<SCR_RUN_CHECKSUM>` which checks that the checksum of all running scripts matches this value
+
+These can be set automatically when the scripts have been loaded and the desired ones running before arming, by setting the :ref:`SCR_DEBUG_OPTS<SCR_DEBUG_OPTS>` bit 5 which will compute and set these parameter's values, and then reset bit 5 automatically.
 
 Scripting and Parameters
 ========================
@@ -107,12 +125,23 @@ Scripting and Parameters
    
    Accessing/Adding Parameters via Scripts <common-scripting-parameters>
 
+In addition to creating accessing ArduPilot parameter values, and creating new parameters dedicated to a script's operation, up to 16 [site wiki="plane,copter,rover,sub"]:ref:`Auxiliary switches <common-auxiliary-functions>`\ [/site][site wiki="dev"]:ref:`Auxiliary switches <copter:common-auxiliary-functions>`\ [/site] state can be read from a script. And auxiliary switch function "316" can be used to stop or restart scripting from the RC transmitter or GCS.
+
+MAVLink commands
+================
+
+The full set of MAVLink commands can be executed from within a LUA script. An `example is shown here <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_Scripting/examples/command_int.lua>`_.
+
 API Documentation
 =================
 
-The API documentation described here is not a complete list, but rather some examples.  For a **full list of the methods** currently available, the LUA auto-generated document file is a complete list, It can be found `here <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_Scripting/docs/docs.lua>`__ and lists all the available bindings and their parameters.
+The API documentation described here is not a complete list, but rather some examples.  For a full list of the methods currently available, the LUA auto-generated document file is a complete list. `It can be found here <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_Scripting/docs/docs.lua>`__  and lists all the available bindings and their parameters.
 
-.. note:: If you use VScode for your editor, by installing `this <https://marketplace.visualstudio.com/items?itemName=sumneko.lua>`__ lua extension (version 2.4.1 only as of now), you can get this information integrated as suggestions and autocomplete in the editor. 
+.. note::
+  If you use VScode for your editor, by installing `this <https://marketplace.visualstudio.com/items?itemName=sumneko.lua>`__ lua extension (version 2.4.1 only as of now), you can get this information integrated as suggestions and autocomplete in the editor.
+
+  | If you are still getting "Undefined global" errors and no completions, you may need to set path in your local copy of ``ardupilot`` repository in the `settings <https://code.visualstudio.com/docs/getstarted/settings>`_, for example:
+  | ``"Lua.workspace.library": [ "~/repos/ardupilot/libraries/AP_Scripting/docs" ]``
 
 For complete information on how a binding works the source can be found in the `binding generator descriptions <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_Scripting/generator/description/bindings.desc>`_ .
 
@@ -360,13 +389,21 @@ GCS (gcs:)
 Serial LED (serialLED:)
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-This library allows the control of WS8212B RGB LED strings via an output reserved for scripting and  selected by SERVOx_FUNCTION = 94 thru 109 (Script Out 1 thru 16)
+This library allows the control of RGB LED strings via an output reserved for scripting and  selected by SERVOx_FUNCTION = 94 thru 109 (Script Out 1 thru 16)
 
-- :code:`set_num_LEDs( output_number ,  number_of_LEDs )` - Sets the number_of_LEDs in the string on a servo output. output_number is servo output number 1-16 that the string is attached to with a string having <number_of_LEDs>.
+Set the length of the string with the call matching the type of LED attached. In each case :code:`chan` is the servo output number, 1 to 16, that the string is attached to. All three return true on success.
 
-- :code:`set_RGB( output_number ,  LED_number ,  r , g , b )` - Set the data for LED_number (1-32) on the string attached servo output_number (1-16) output to the r,g,b values (0-255)
+- :code:`set_num_neopixel( chan ,  num_leds )` - Sets the number of NeoPixels in the string, up to 128.
 
-- :code:`send()` - Sends the data to the LED strings
+- :code:`set_num_neopixel_rgb( chan ,  num_leds )` - As above, for a string driven in RGB mode.
+
+- :code:`set_num_profiled( chan ,  num_leds )` - Sets the number of ProfiLEDs in the string, up to 126.  A second output, in the same PWM group, must have SERVOx_FUNCTION = 132 (ProfiLEDClock) assigned, otherwise this call fails.
+
+Then set and send the colours:
+
+- :code:`set_RGB( chan ,  led_index ,  red , green , blue )` - Set the colour of one LED on the string attached to output :code:`chan`.  :code:`led_index` counts from 0, and -1 sets every LED in the string.  The colour values are 0 to 255.
+
+- :code:`send( chan )` - Sends the configured values to the LED string on output :code:`chan`.
 
 
 Notify (notify:)
@@ -411,7 +448,8 @@ The terrain library provides access to checking heights against a terrain databa
 
 - :code:`height_amsl( Location )` - Returns the height (in meters) above mean sea level at the provided Location userdata, or returns nil if that is not available.
 
-- :code:`height_terrain_difference_home( Location )` - Returns the difference in height (in meters) between the provided location and home, or returns nil if that is not available.
+- :code:`height_terrain_difference_home( difference, extrapolate)` -  find the difference between home terrain height and the terrain
+       height at the current location in meters. Returns false if not available. If extrapolate is true, will return based on last valid terrain data.
 
 - :code:`height_above_terrain()` - Returns the height (in meters) that the vehicle is currently above the terrain, or returns nil if that is not available.
 
@@ -445,17 +483,34 @@ RC Channels (rc:)
 - :code:`get_pwm()` - Returns the RC input PWM value given a channel number. Note that channel here is indexed from 1. Returns false if channel is not available.
 
 
-Serial/UART (serial:)
+Serial (serial:)
 ~~~~~~~~~~~~~~~~~~~~~
 
-- :code:`find_serial(instance)` - Returns the UART instance that allows connections from scripts (those with :code:`SERIALx_PROTOCOL = 28`). For :code:`instance = 0`, returns first such UART, second for :code:`instance = 1`, and so on. If such an instance is not found, returns :code:`nil`.
+The serial library provides access to ArduPilot's serial port infrastructure and associated devices and drivers. The script can communicate with a device attached to the autopilot using the ``find_serial(instance)`` function. The script can also itself simulate being a device attached to the autopilot using the ``find_simulated_device(protocol, instance)`` function and ``SCR_SDEV*`` parameters.
 
-	- :code:`UART:begin(baud)` - Start serial connection at given baud rate.
-	- :code:`UART:read()` - Returns a sequence of bytes from UART instance.
-	- :code:`UART:write(number)` - Writes a sequence of bytes to UART instance.
-	- :code:`UART:available()` -  Returns integer of currently available bytes.
-	- :code:`UART:set_flow_control(flow_control)` - Sets flow control for UART instance.
+- ``find_serial(instance)`` - Returns a serial access object that allows a script to interface with a device over a port set to protocol 28 (Scripting) (e.g. ``SERIALx_PROTOCOL``, though CAN/NET/etc ports work as well). Instance 0 is the first such port, instance 1 the second, and so on. If the requested instance is not found, returns ``nil``.
 
+- ``find_simulated_device(protocol, instance)`` - Returns a serial access object that allows a script to simulate a device attached via a specific protocol. The device protocol is configured by the parameter ``SCR_SDEVx_PROTO``. Instance 0 is the first such protocol, instance 1 the second, and so on. If the requested instance is not found, or the parameter [site wiki="copter,plane,rover,sub"]:ref:`SCR_SDEV_EN<SCR_SDEV_EN>`\ [/site][site wiki="dev"]:ref:`SCR_SDEV_EN<copter:SCR_SDEV_EN>`\ [/site] is disabled, returns ``nil``.
+
+The objects returned by the above functions support the following methods:
+
+- ``port:begin(baud_rate)`` - Start communication at the given baud rate. Must be called to initialize scripting protocol ports (those from ``find_serial``). No effect for device simulation ports (those from ``find_simulated_device``).
+
+- ``port:write(value)`` - Write a single byte. Returns 1 if successful, or 0 if failed (i.e. buffer space full).
+
+- ``port:writestring(data)`` - Write a string. The number of bytes actually written, i.e. the length of the written prefix of the string, is returned. It may be 0 up to the length of the string.
+
+- ``port:read()`` - Read a single byte. Returns the byte if successful, or -1 if failed (i.e. none available or some other error).
+
+- ``port:readstring(count)`` - Read up to ``count`` bytes and return the bytes read as a string. No bytes may be read, in which case a 0-length string is returned. If there is an error, ``nil`` is returned.
+
+- ``port:available()`` - Returns the number of bytes available to read. A read of the given number of bytes may fail on certain errors or if there is another reader (e.g. mavlink passthrough), though these are extremely unlikely occurrences.
+
+- ``port:set_flow_control(fcs)`` - Set flow control setting for scripting protocol ports (those from ``find_serial``). No effect for device simulation ports (those from ``find_simulated_device``). ``fcs`` can be 0 to disable, 1 to enable, or 2 for automatic mode.
+
+- ``port:configure_parity(mode)`` - Configure the UART parity mode for scripting protocol ports (those from ``find_serial``). No effect for device simulation ports (those from ``find_simulated_device``). A value of 0 disables parity (default), 1 enables odd parity, and 2 enables even parity. An internal UART restart may occur when this setting is applied.
+
+- ``port:set_stop_bits(count)`` - Set the UART stop bit configuration for scripting protocol ports. No effect for device simulation ports. A value of 1 selects one stop bit (default), and a value of 2 selects two stop bits. Invalid values are ignored.
 
 Barometer (baro:)
 ~~~~~~~~~~~~~~~~~
@@ -514,8 +569,8 @@ To give Lua scripts access to more features of ArduPilot the API can be extended
 
 - Find the method or function you would like to expose to Lua. For example if you wanted to expose an additional feature of AHRS you would first find the method within `libraries/AP_AHRS/AP_AHRS.h <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_AHRS/AP_AHRS.h>`__. This can be an already existing method (function) or a method (function) newly added to the code.
 - Edit the `libraries/AP_Scripting/generator/description/bindings.desc <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_Scripting/generator/description/bindings.desc>`__ and add a new line in the appropriate section for the method, or add a new section if a new class shall be added by following the examples of the other sections.
-- For releases before Copter/Rover/Plane 4.1: Open a command line prompt and cd to the `/libraries/AP_Scripting/generator <https://github.com/ArduPilot/ardupilot/tree/master/libraries/AP_Scripting/generator>`__ directory and type "make run". 
-- For 4.1 onwards, clean the distribution (./waf distclean) and restart compilation from there as usual.
+- Add the method or function to `libraries/AP_Scripting/docs/docs.lua <https://github.com/ArduPilot/ardupilot/blob/master/libraries/AP_Scripting/docs/docs.lua>`__.
+- Clean the distribution (./waf distclean) and restart compilation from there as usual.
 
 Include Lua scripts in firmware directly
 ========================================
@@ -529,7 +584,8 @@ Further Information
     :hidden: 
 
     Bindings <common-lua-binding-syntax>
-    
+    common-scripting-applets
+
 For more background on technical decisions made before this point you can reference the presentation from the 2019 ArduPilot Unconference.
 
 ..  youtube:: ZUNOZMxOwsI

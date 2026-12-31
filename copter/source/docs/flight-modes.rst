@@ -18,49 +18,53 @@ Flight modes are controlled through the radio (via a :ref:`transmitter switch <c
 via mission commands, or using commands from a ground station (GCS) or
 companion computer.
 
-The table below shows for each flight mode whether it provides altitude or position control, and whether it requires valid position information from a sensor (typically a GPS) in order to arm or switch into this mode.
+The table below shows for each flight mode whether it provides altitude or position control, and whether it requires valid position information from a sensor (typically a GPS) in order to arm or switch into this mode. Position Control also requires a compass for good performance. In addition ALT_HOLD requires an altitude sensor.
 
-.. raw:: html
+.. csv-table::
+   :header: "Mode", "Alt Ctrl", "Pos Ctrl", "Pos Sensor", "Summary"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tr><th>Mode</th><th>Alt Ctrl</th><th>Pos Ctrl</th><th>Pos Sensor</th><th>Summary</th></tr>
-   <tr><td>Acro</td><td>-</td><td>-</td><td></td><td>Holds attitude, no self-level</td></tr>
-   <tr><td>Airmode</td><td>-</td><td>-/+</td><td></td><td>Actually not a mode, but a feature,see below</td></tr>
-   <tr><td>Alt Hold</td><td>s</td><td>+</td><td></td><td>Holds altitude and self-levels the roll & pitch</td></tr>
-   <tr><td>Auto</td><td>A</td><td>A</td><td>Y</td><td>Executes pre-defined mission</td></tr>
-   <tr><td>AutoTune</td><td>s</td><td>A</td><td>Y</td><td>Automated pitch and bank procedure to improve control loops</td></tr>
-   <tr><td>Brake</td><td>A</td><td>A</td><td>Y</td><td>Brings copter to an immediate stop</td></tr>
-   <tr><td>Circle</td><td>s</td><td>A</td><td>Y</td><td>Automatically circles a point in front of the vehicle</td></tr>
-   <tr><td>Drift</td><td>-</td><td>+</td><td>Y</td><td>Like stabilize, but coordinates yaw with roll like a plane</td></tr>
-   <tr><td>Flip</td><td>A</td><td>A</td><td></td><td>Rises and completes an automated flip</td></tr>
-   <tr><td>FlowHold</td><td>s</td><td>A</td><td></td><td>Position control using Optical Flow</td></tr>
-   <tr><td>Follow</td><td>s</td><td>A</td><td>Y</td><td>Follows another vehicle</td></tr>
-   <tr><td>Guided</td><td>A</td><td>A</td><td>Y</td><td>Navigates to single points commanded by GCS</td></tr>
-    <tr><td>Heli_Autorotate</td><td>A</td><td>A</td><td>Y</td><td>Used for emergencies in traditional helicopters. Helicopter only.  Currently SITL only.</td></tr>
-   <tr><td>Land</td><td>A</td><td>s</td><td>(Y)</td><td>Reduces altitude to ground level, attempts to go straight down</td></tr>
-   <tr><td>Loiter</td><td>s</td><td>s</td><td>Y</td><td>Holds altitude and position, uses GPS for movements</td></tr>
-   <tr><td>PosHold</td><td>s</td><td>+</td><td>Y</td><td>Like loiter, but manual roll and pitch when sticks not centered</td></tr>
-   <tr><td>RTL</td><td>A</td><td>A</td><td>Y</td><td>Returns above takeoff location, may also include landing</td></tr>
-   <tr><td>Simple/Super Simple</td><td></td><td></td><td>Y</td><td>An add-on to flight modes to use pilot's view instead of yaw orientation</td></tr>
-   <tr><td>SmartRTL</td><td>A</td><td>A</td><td>Y</td><td>RTL, but traces path to get home</td></tr>
-   <tr><td>Sport</td><td>s</td><td>s</td><td></td><td>Alt-hold, but holds pitch & roll when sticks centered</td></tr>
-   <tr><td>Stabilize</td><td>-</td><td>+</td><td></td><td>Self-levels the roll and pitch axis</td></tr>
-   <tr><td>SysID</td><td>-</td><td>+</td><td></td><td>Special diagnostic/modeling mode</td></tr>
-   <tr><td>Throw</td><td>A</td><td>A</td><td>Y</td><td>Holds position after a throwing takeoff</td></tr>
-   <tr><td>Turtle</td><td>-</td><td>-</td><td></td><td>Allows reversing and spinning up adjacent pairs of motors in order to flip a crashed, inverted vehicle back upright</td></tr>
-   <tr><td>ZigZag</td><td>A</td><td>A</td><td>Y</td><td>Useful for crop spraying</td></tr>
-   </table>
+   Acro,                \-, \-,  ,    "Holds attitude, no self-level"
+   Airmode,             \-, -/+, ,    "Actually not a mode, but a feature,see below"
+   Alt Hold,            s,  \+,  ,    Holds altitude and self-levels the roll & pitch
+   Auto,                A,  A,   Y,   Executes pre-defined mission
+   AutoTune,            s,  A,   Y,   Automated pitch and bank procedure to improve control loops
+   Brake,               A,  A,   Y,   Brings copter to an immediate stop
+   Circle,              s,  A,   Y,   Automatically circles a point in front of the vehicle
+   Drift,               \-, \+,  Y,   "Like stabilize, but coordinates yaw with roll like a plane"
+   Flip,                A,  A,   ,    Rises and completes an automated flip
+   FlowHold,            s,  A,   ,    Position control using Optical Flow
+   Follow,              s,  A,   Y,   Follows another vehicle
+   Guided,              A,  A,   Y,   Navigates to single points commanded by GCS
+   Heli_Autorotate,     A,  A,   Y,   Used for emergencies in traditional helicopters. Helicopter only. Currently SITL only.
+   Land,                A,  s,   \(Y), "Reduces altitude to ground level, attempts to go straight down"
+   Loiter,              s,  s,   Y,   "Holds altitude and position, uses GPS for movements"
+   PosHold,             s,  \+,  Y,   "Like loiter, but manual roll and pitch when sticks not centered"
+   RTL,                 A,  A,   Y,   "Returns above takeoff location, may also include landing"
+   Simple/Super Simple, ,   ,    Y,   An add-on to flight modes to use pilot's view instead of yaw orientation
+   SmartRTL,            A,  A,   Y,   "RTL, but traces path to get home"
+   Sport,               s,  s,   ,    "Alt-hold, but holds pitch & roll when sticks centered"
+   Stabilize,           \-, \+,  ,    Self-levels the roll and pitch axis
+   SysID,               \-, \+,  ,    Special diagnostic/modeling mode
+   Throw,               A,  A,   Y,   Holds position after a throwing takeoff. Multirotors only.
+   Turtle,              \-, \-,  ,    "Allows reversing and spinning up adjacent pairs of motors in order to flip a crashed, inverted vehicle back upright. Multirotors only."
+   ZigZag,              A,  A,   Y,   Useful for crop spraying
 
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tr><th>Symbol</th><th>Definition</th></tr>
-   <tr><td>-</td><td>Manual control</td><tr>
-   <tr><td>+</td><td>Manual control with limits & self-level</td><tr>
-   <tr><td>s</td><td>Pilot controls climb rate</td></tr>
-   <tr><td>A</td><td>Automatic control</td></tr>
-   </table>
+   * - Symbol
+     - Definition
+   * - \-
+     - Manual control
+   * - \+
+     - Manual control with limits & self-level
+   * - s
+     - Pilot controls rate of changes
+   * - A
+     - Automatic control
 
 
 Recommended Flight Modes
@@ -93,12 +97,12 @@ Additional flight modes:
 -  :ref:`Land <land-mode>`
 -  :ref:`PosHold <poshold-mode>`
 -  :ref:`Sport <sport-mode>`
--  :ref:`Throw <throw-mode>`
+-  :ref:`Throw <throw-mode>` for multirotors only.
 -  :ref:`Follow Me <ac2_followme>`
 -  :ref:`Simple and Super Simple <simpleandsuper-simple-modes>`
 -  :ref:`Smart RTL (Return-to-Launch) <smartrtl-mode>`
--  :ref:`SysID (System Identification) <systemid-mode>`
--  :ref:`Turtle <turtle-mode>`
+-  :ref:`SysID (System Identification) <common-systemid-mode>`
+-  :ref:`Turtle <turtle-mode>` for multirotors only.
 -  :ref:`ZigZag <zigzag-mode>`
 -  :ref:`Avoid_ADSB <common-ads-b-receiver>` for ADS-B based avoidance of manned aircraft.  Should not be set-up as a pilot selectable flight mode.
 
@@ -138,7 +142,7 @@ Do not require position information:
 -  :ref:`Alt Hold <altholdmode>`
 -  :ref:`Stabilize <stabilize-mode>`
 -  :ref:`Sport <sport-mode>`
--  :ref:`SysID <systemid-mode>`
+-  :ref:`SysID <common-systemid-mode>`
 -  :ref:`Turtle <turtle-mode>`
 -  :ref:`Land <land-mode>`
 
@@ -169,7 +173,7 @@ Full list of flight modes
     Smart RTL (Return-to-Launch) <smartrtl-mode>
     Sport <sport-mode>
     Stabilize <stabilize-mode>
-    System Identification <systemid-mode>
+    System Identification <common-systemid-mode>
     Throw <throw-mode>
     Turtle <turtle-mode>
     ZigZag <zigzag-mode>

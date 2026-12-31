@@ -7,7 +7,7 @@ C-RTK 2 PPK Module
 C-RTK 2 is a high-performance PPK/RTK positioning module created by CUAV for professional applications such as drone aerial survey/mapping). Its small shape/light weight, industrial-grade IMU combination, and combination of high-precision positioning modules can easily satisfy the most demanding Copter/VTOL Plane/Traditional Helicopter applications.
 
 .. image:: ../../../images/c-rtk2/c-rtk2.png
-	:target: ../images/c-rtk-9p/c-rtk2.png
+    :target: ../images/c-rtk-9p/c-rtk2.png
 
 Other characteristics
 =====================
@@ -18,7 +18,7 @@ Other characteristics
 - Multi-satellite and multi-frequency receivers
 - UAVCAN/Dronecan protocol
 - Supports camera hotshoe and shutter trigger
-- Compatible with ArduPilot/PX4 flight controller software, and using a CUAV X7 series flight controller, it is plug and play.
+- Compatible with ArduPilot/PX4 autopilot software, and using a CUAV X7 series autopilot, it is plug and play.
 - HS_USB C and micro-SD disk interfaces
 
 Key Features
@@ -69,7 +69,7 @@ Key Features
 - Anti-jamming
    - Active CW detection and removal Onboard band pass ﬂter
 - Support flight control type
-   -  Compatible with flight controllers running ArduPilot/PX4 firmware
+   -  Compatible with autopilots running ArduPilot/PX4 firmware
 - Interfaces
    - 1 Hotshoe
    - 1 Shutter in
@@ -100,13 +100,13 @@ LED Indicators
 ==============
 
 .. image:: ../../../images/c-rtk2/led.png
-	:target: ../images/c-rtk2/led.jpg
+    :target: ../images/c-rtk2/led.jpg
 
 - SYS Led
    - 100ms flashing: In bootloader
    - 1000ms flashing: Normal working condition
 - TF LED(TF Card）
-   - Flashing: Noraml SD card reading and writing
+   - Flashing: Normal SD card reading and writing
    - Always bright: No TF card or file system error of TF card. Try cycling the power.
 - Shutter In led (on side)
    - Flashing： Camera shutter signal input
@@ -138,13 +138,13 @@ Pinouts
 =======
 
 .. image:: ../../../images/c-rtk2/c-rtk2_pinouts1.jpg
-	:target: ../images/c-rtk2/c-rtk2_pinouts1.jpg
+    :target: ../images/c-rtk2/c-rtk2_pinouts1.jpg
 
 .. image:: ../../../images/c-rtk2/c-rtk2_pinouts0.jpg
-	:target: ../images/c-rtk2/c-rtk2_pinouts0.jpg
+    :target: ../images/c-rtk2/c-rtk2_pinouts0.jpg
 
 .. image:: ../../../images/c-rtk2/c-rtk2_pinouts2.jpg
-	:target: ../images/c-rtk2/c-rtk2_pinouts2.jpg
+    :target: ../images/c-rtk2/c-rtk2_pinouts2.jpg
 
 Preparation before use
 ======================
@@ -152,7 +152,7 @@ Only use PPK
 ------------
 
 .. image:: ../../../images/c-rtk2/ppk1.jpg
-	:target: ../images/c-rtk2/ppk1.jpg
+    :target: ../images/c-rtk2/ppk1.jpg
 
 - 1 PPK base station/Ntrip account 
 - 1 C-RTK 2 1
@@ -163,7 +163,7 @@ PPK+RTK
 -------
 
 .. image:: ../../../images/c-rtk2/rtk1.jpg
-	:target: ../images/c-rtk2/rtk1.jpg
+    :target: ../images/c-rtk2/rtk1.jpg
 
 - 1 PPK base station/Ntrip account 
 - 1 C-RTK 2 
@@ -178,7 +178,7 @@ PPK+RTK
 User Manual
 ===========
 
-`C-RTK2 Quick start <https://doc.cuav.net/gps/c-rtk2/en/quick-start-c-rtk2.html>`__
+`C-RTK2 Quick start <https://doc.cuav.net/en/gnss/c-rtk-series/c-rtk2/quick-start-c-rtk2.html>`__
 
 Video
 =====
@@ -189,13 +189,13 @@ Video
 Additional CUAV Documentation
 =============================
 
-- `C-RTK2 Quick start <https://doc.cuav.net/gps/c-rtk2/en/quick-start-c-rtk2.html>`__
-- `Setting up aerial survey control points <https://doc.cuav.net/gps/c-rtk2/en/surveying-points.html>`__
-- `Setting up the base station <https://doc.cuav.net/gps/c-rtk2/en/base-station.html>`__
-- `Aerial survey mission planning <https://doc.cuav.net/gps/c-rtk2/en/mapping-waypoints.html>`__
-- `PPK solutions and data processing <https://doc.cuav.net/gps/c-rtk2/en/ppk-solution.html>`__
-- `Modeling with Aerial Three Modeling Software <https://doc.cuav.net/gps/c-rtk2/en/ppk-solution.md.html>`__
+- `C-RTK2 Quick start <https://doc.cuav.net/en/gnss/c-rtk-series/c-rtk2/quick-start-c-rtk2.html>`__
+- `Setting up aerial survey control points <https://doc.cuav.net/en/gnss/c-rtk-series/c-rtk2/surveying-points.html>`__
+- `Setting up the base station <https://doc.cuav.net/en/gnss/c-rtk-series/c-rtk2/base-station.html>`__
+- `Aerial survey mission planning <https://doc.cuav.net/en/gnss/c-rtk-series/c-rtk2/mapping-waypoints.html>`__
+- `PPK solutions and data processing <https://doc.cuav.net/en/gnss/c-rtk-series/c-rtk2/ppk-solution.html>`__
+- `Modeling with Aerial Three Modeling Software <https://doc.cuav.net/en/gnss/c-rtk-series/c-rtk2/ppk-solution.html#3d>`__
 
 More information
 ================
-`CUAV Docs <https://doc.cuav.net>`__
+`CUAV Docs <https://doc.cuav.net/en/gnss/c-rtk-series/c-rtk2/>`__

@@ -8,7 +8,7 @@ This article lists the MAVLink commands that affect the movement of a Copter.  N
 
 .. note::
 
-   The Copter code which processes these commands can be found `here in GCS_Mavlink.cpp <https://github.com/ArduPilot/ardupilot/blob/master/ArduCopter/GCS_Mavlink.cpp#L683>`__
+   The Copter code which processes these commands can be found `here in GCS_MAVLink_Copter.cpp <https://github.com/ArduPilot/ardupilot/blob/master/ArduCopter/GCS_MAVLink_Copter.cpp>`__
 
 Movement Commands
 =================
@@ -30,9 +30,9 @@ These MAV_CMDs can be processed if packaged within a `COMMAND_LONG <https://mavl
 - :ref:`MAV_CMD_DO_PARACHUTE <copter:mav_cmd_do_parachute>`
 - :ref:`MAV_CMD_DO_SET_ROI <copter:mav_cmd_do_set_roi>`
 - :ref:`MAV_CMD_NAV_TAKEOFF <copter:mav_cmd_nav_takeoff>`
-- :ref:`MAV_CMD_NAV_LOITER_UNLIM <copter:mav_cmd_nav_loiter_unlim>`
-- :ref:`MAV_CMD_NAV_RETURN_TO_LAUNCH <copter:mav_cmd_nav_return_to_launch>`
-- :ref:`MAV_CMD_NAV_LAND <copter:mav_cmd_nav_land>`
+- `MAV_CMD_NAV_LOITER_UNLIM <https://mavlink.io/en/messages/common.html#MAV_CMD_NAV_LOITER_UNLIM>`__ : changes to :ref:`Loiter mode <copter:loiter-mode>` (see :ref:`Get and Set FlightMode <mavlink-get-set-flightmode>`)
+- `MAV_CMD_NAV_RETURN_TO_LAUNCH <https://mavlink.io/en/messages/common.html#MAV_CMD_NAV_RETURN_TO_LAUNCH>`__ : changes to :ref:`RTL mode <copter:rtl-mode>` (see :ref:`Get and Set FlightMode <mavlink-get-set-flightmode>`)
+- `MAV_CMD_NAV_LAND <https://mavlink.io/en/messages/common.html#MAV_CMD_NAV_LAND>`__ : changes to :ref:`Land mode <copter:land-mode>` (see :ref:`Get and Set FlightMode <mavlink-get-set-flightmode>`)
 - `MAV_CMD_PREFLIGHT_REBOOT_SHUTDOWN <https://mavlink.io/en/messages/common.html#MAV_CMD_PREFLIGHT_REBOOT_SHUTDOWN>`__
 
 These MAV_CMDs can be processed if packaged within a `COMMAND_INT <https://mavlink.io/en/messages/common.html#COMMAND_INT>`__ message
@@ -51,100 +51,57 @@ SET_POSITION_TARGET_LOCAL_NED
 
 Set the vehicle's target position (as an offset in NED from the EKF origin), velocity, acceleration, heading or turn rate.  The message definition can be found `here <https://mavlink.io/en/messages/common.html#SET_POSITION_TARGET_LOCAL_NED>`__
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>time_boot_ms</strong></td>
-   <td>
-   Sender's system time in milliseconds since boot
-   </td>
-   </tr>
-   <tr>
-   <td><strong>target_system</strong></td>
-   <td>System ID of vehicle</td>
-   </tr>
-   <tr>
-   <td><strong>target_component</strong></td>
-   <td>Component ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>coordinate_frame</strong></td>
-   <td>Valid options are listed below</td>
-   </tr>
-   <tr>
-   <td><strong>type_mask</strong></td>
-   <td>
+   * - Command Field
+     - Description
+   * - **time_boot_ms**
+     - Sender's system time in milliseconds since boot
+   * - **target_system**
+     - System ID of vehicle
+   * - **target_component**
+     - Component ID of flight controller or just 0
+   * - **coordinate_frame**
+     - Valid options are listed below
+   * - **type_mask**
+     - Bitmask to indicate which fields should be **ignored** by the vehicle (see POSITION_TARGET_TYPEMASK enum)
 
-Bitmask to indicate which fields should be **ignored** by the vehicle (see POSITION_TARGET_TYPEMASK enum)
+       bit1:PosX, bit2:PosY, bit3:PosZ, bit4:VelX, bit5:VelY, bit6:VelZ, bit7:AccX, bit8:AccY, bit9:AccZ, bit11:yaw, bit12:yaw rate
 
-bit1:PosX, bit2:PosY, bit3:PosZ, bit4:VelX, bit5:VelY, bit6:VelZ, bit7:AccX, bit8:AccY, bit9:AccZ, bit11:yaw, bit12:yaw rate
+       When providing Pos, Vel and/or Accel all 3 axis must be provided.  At least one of Pos, Vel and Accel must be provided (e.g. providing Yaw or YawRate alone is not supported)
 
-When providing Pos, Vel and/or Accel all 3 axis must be provided.  At least one of Pos, Vel and Accel must be provided (e.g. providing Yaw or YawRate alone is not supported)
+       - Use Position : 0b110111111000 / 0x0DF8 / 3576 (decimal)
+       - Use Velocity : 0b110111000111 / 0x0DC7 / 3527 (decimal)
+       - Use Acceleration : 0b110000111111 / 0x0C3F / 3135 (decimal)
+       - Use Pos+Vel : 0b110111000000 / 0x0DC0 / 3520 (decimal)
+       - Use Pos+Vel+Accel : 0b110000000000 / 0x0C00 / 3072 (decimal)
+       - Use Yaw : 0b100111111111 / 0x09FF / 2559 (decimal)
+       - Use Yaw Rate : 0b010111111111 / 0x05FF / 1535 (decimal)
 
-- Use Position : 0b110111111000 / 0x0DF8 / 3576 (decimal)
-- Use Velocity : 0b110111000111 / 0x0DC7 / 3527 (decimal)
-- Use Acceleration : 0b110000111111 / 0x0C3F / 3135 (decimal)
-- Use Pos+Vel : 0b110111000000 / 0x0DC0 / 3520 (decimal)
-- Use Pos+Vel+Accel : 0b110000000000 / 0x0C00 / 3072 (decimal)
-- Use Yaw : 0b100111111111 / 0x09FF / 2559 (decimal)
-- Use Yaw Rate : 0b010111111111 / 0x05FF / 1535 (decimal)
-   
-.. raw:: html
-   
-   </td>
-   </tr>
-   <tr>
-   <td><strong>x</strong></td>
-   <td>X Position in meters (positive is forward or North)</td>
-   </tr>
-   <tr>
-   <td><strong>y</strong></td>
-   <td>Y Position in meters (positive is right or East)</td>
-   </tr>
-   <tr>
-   <td><strong>z</strong></td>
-   <td>Z Position in meters (positive is down)</td>
-   </tr>
-   <tr>
-   <td><strong>vx</strong></td>
-   <td>X velocity in m/s (positive is forward or North)</td>
-   </tr>
-   <tr>
-   <td><strong>vy</strong></td>
-   <td>Y velocity in m/s (positive is right or East)</td>
-   </tr>
-   <tr>
-   <td><strong>vz</strong></td>
-   <td>Z velocity in m/s (positive is down)</td>
-   </tr>
-   <tr>
-   <td><strong>afx</strong></td>
-   <td>X acceleration in m/s/s (positive is forward or North)</td>
-   </tr>
-   <tr>
-   <td><strong>afy</strong></td>
-   <td>Y acceleration in m/s/s (positive is right or East)</td>
-   </tr>
-   <tr>
-   <td><strong>afz</strong></td>
-   <td>Z acceleration in m/s/s (positive is down)</td>
-   </tr>
-   <tr>
-   <td><strong>yaw</strong></td>
-   <td>yaw or heading in radians (0 is forward or North)</td>
-   </tr>
-   <tr>
-   <td><strong>yaw_rate</strong></td>
-   <td>yaw rate in rad/s</td>
-   </tr>
-   </tbody>
-   </table>
+   * - **x**
+     - X Position in meters (positive is forward or North)
+   * - **y**
+     - Y Position in meters (positive is right or East)
+   * - **z**
+     - Z Position in meters (positive is down)
+   * - **vx**
+     - X velocity in m/s (positive is forward or North)
+   * - **vy**
+     - Y velocity in m/s (positive is right or East)
+   * - **vz**
+     - Z velocity in m/s (positive is down)
+   * - **afx**
+     - X acceleration in m/s/s (positive is forward or North)
+   * - **afy**
+     - Y acceleration in m/s/s (positive is right or East)
+   * - **afz**
+     - Z acceleration in m/s/s (positive is down)
+   * - **yaw**
+     - yaw or heading in radians (0 is forward or North)
+   * - **yaw_rate**
+     - yaw rate in rad/s
 
 The ``coordinate_frame`` field takes the following values:
 
@@ -260,114 +217,63 @@ The message definition can be found `here <https://mavlink.io/en/messages/common
 
 **Command parameters**
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>time_boot_ms</strong></td>
-   <td>
-   Sender's system time in milliseconds since boot
-   </td>
-   </tr>
-   <tr>
-   <td><strong>target_system</strong></td>
-   <td>System ID of vehicle</td>
-   </tr>
-   <tr>
-   <td><strong>target_component</strong></td>
-   <td>Component ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>coordinate_frame</strong></td>
-   <td>
+   * - Command Field
+     - Description
+   * - **time_boot_ms**
+     - Sender's system time in milliseconds since boot
+   * - **target_system**
+     - System ID of vehicle
+   * - **target_component**
+     - Component ID of flight controller or just 0
+   * - **coordinate_frame**
+     - Valid options are:
 
-Valid options are:
+       - MAV_FRAME_GLOBAL (0): alt is in meters above sea level
+       - MAV_FRAME_GLOBAL_INT (5): alt is in meters above sea level
+       - MAV_FRAME_GLOBAL_RELATIVE_ALT (3): alt is in meters above home
+       - MAV_FRAME_GLOBAL_RELATIVE_ALT_INT (6): alt is in meters above home
+       - MAV_FRAME_GLOBAL_TERRAIN_ALT (10): alt is in meters above terrain
+       - MAV_FRAME_GLOBAL_TERRAIN_ALT_INT (11): alt is in meters above terrain
+   * - **type_mask**
+     - Bitmask to indicate which fields should be **ignored** by the vehicle (see POSITION_TARGET_TYPEMASK enum)
 
-- MAV_FRAME_GLOBAL (0): alt is meters above sea level
-- MAV_FRAME_GLOBAL_INT (5): alt is meters above sea level
-- MAV_FRAME_GLOBAL_RELATIVE_ALT (3): alt is meters above home
-- MAV_FRAME_GLOBAL_RELATIVE_ALT_INT (6): alt is meters above home
-- MAV_FRAME_GLOBAL_TERRAIN_ALT (10): alt is meters above terrain
-- MAV_FRAME_GLOBAL_TERRAIN_ALT_INT (11): alt is meters above terrain
+       bit1:PosX, bit2:PosY, bit3:PosZ, bit4:VelX, bit5:VelY, bit6:VelZ, bit7:AccX, bit8:AccY, bit9:AccZ, bit11:yaw, bit12:yaw rate
 
-.. raw:: html
+       When providing Pos, Vel and/or Accel all 3 axis must be provided.  At least one of Pos, Vel and Accel must be provided (e.g. providing Yaw or YawRate alone is not supported)
 
-   </td>
-   </tr>
-   <tr>
-   <td><strong>type_mask</strong></td>
-   <td>
-
-Bitmask to indicate which fields should be **ignored** by the vehicle (see POSITION_TARGET_TYPEMASK enum)
-
-bit1:PosX, bit2:PosY, bit3:PosZ, bit4:VelX, bit5:VelY, bit6:VelZ, bit7:AccX, bit8:AccY, bit9:AccZ, bit11:yaw, bit12:yaw rate
-
-When providing Pos, Vel and/or Accel all 3 axis must be provided.  At least one of Pos, Vel and Accel must be provided (e.g. providing Yaw or YawRate alone is not supported)
-
-- Use Position : 0b110111111000 / 0x0DF8 / 3576 (decimal)
-- Use Velocity : 0b110111000111 / 0x0DC7 / 3527 (decimal)
-- Use Acceleration : 0b110000111000 / 0x0C38 / 3128 (decimal)
-- Use Pos+Vel : 0b110111000000 / 0x0DC0 / 3520 (decimal)
-- Use Pos+Vel+Accel : 0b110000000000 / 0x0C00 / 3072 (decimal)
-- Use Yaw : 0b100111111111 / 0x09FF / 2559 (decimal)
-- Use Yaw Rate : 0b010111111111 / 0x05FF / 1535 (decimal)
-
-.. raw:: html
-
-   </td>
-   </tr>
-   <tr>
-   <td><strong>lat_int</strong></td>
-   <td>Latitude * 1e7</td>
-   </tr>
-   <tr>
-   <td><strong>lon_int</strong></td>
-   <td>Longitude * 1e7</td>
-   </tr>
-   <tr>
-   <td><strong>alt</strong></td>
-   <td>Alt in meters above sea level, home or terrain (see coordinate_frame field)</td>
-   </tr>
-   <tr>
-   <td><strong>vx</strong></td>
-   <td>X velocity in m/s (positive is North)</td>
-   </tr>
-   <tr>
-   <td><strong>vy</strong></td>
-   <td>Y velocity in m/s (positive is East)</td>
-   </tr>
-   <tr>
-   <td><strong>vz</strong></td>
-   <td>Z velocity in m/s (positive is down)</td>
-   </tr>
-   <tr>
-   <td><strong>afx</strong></td>
-   <td>X acceleration in m/s/s (positive is North)</td>
-   </td>
-   </tr>
-   <tr>
-   <td><strong>afy</strong></td>
-   <td>Y acceleration in m/s/s (positive is East)</td>
-   </tr>
-   <tr>
-   <td><strong>afz</strong></td>
-   <td>Z acceleration in m/s/s (positive is Down)</td>
-   </tr>
-   <tr>
-   <td><strong>yaw</strong></td>
-   <td>yaw or heading in radians (0 is forward)</td>
-   </tr>
-   <tr>
-   <td><strong>yaw_rate</strong></td>
-   <td>yaw rate in rad/s</td>
-   </tr>
-   </tbody>
-   </table>
+       - Use Position : 0b110111111000 / 0x0DF8 / 3576 (decimal)
+       - Use Velocity : 0b110111000111 / 0x0DC7 / 3527 (decimal)
+       - Use Acceleration : 0b110000111000 / 0x0C38 / 3128 (decimal)
+       - Use Pos+Vel : 0b110111000000 / 0x0DC0 / 3520 (decimal)
+       - Use Pos+Vel+Accel : 0b110000000000 / 0x0C00 / 3072 (decimal)
+       - Use Yaw : 0b100111111111 / 0x09FF / 2559 (decimal)
+       - Use Yaw Rate : 0b010111111111 / 0x05FF / 1535 (decimal)
+   * - **lat_int**
+     - Latitude * 1e7
+   * - **lon_int**
+     - Longitude * 1e7
+   * - **alt**
+     - Alt in meters above sea level, home or terrain (see coordinate_frame field)
+   * - **vx**
+     - X velocity in m/s (positive is North)
+   * - **vy**
+     - Y velocity in m/s (positive is East)
+   * - **vz**
+     - Z velocity in m/s (positive is down)
+   * - **afx**
+     - X acceleration in m/s/s (positive is North)
+   * - **afy**
+     - Y acceleration in m/s/s (positive is East)
+   * - **afz**
+     - Z acceleration in m/s/s (positive is Down)
+   * - **yaw**
+     - yaw or heading in radians (0 is forward)
+   * - **yaw_rate**
+     - yaw rate in rad/s
 
 .. note::
 
@@ -409,83 +315,52 @@ Set the vehicle's target attitude and climb rate or thrust.  This message is acc
 
 **Command parameters**
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Command Field</th>
-   <th>Type</th>
-   <th>Description</th>
-   </tr>
-   <tr>
-   <td><strong>time_boot_ms</strong></td>
-   <td>uint32_t</td>
-   <td>Sender's system time in milliseconds since boot</td>
-   </tr>
-   <tr>
-   <td><strong>target_system</strong></td>
-   <td>uint8_t</td>
-   <td>System ID of vehicle</td>
-   </tr>
-   <tr>
-   <td><strong>target_component</strong></td>
-   <td>int8_t</td>
-   <td>Component ID of flight controller or just 0</td>
-   </tr>
-   <tr>
-   <td><strong>type_mask</strong></td>
-   <td>int8_t</td>
-   <td>
+   * - Command Field
+     - Type
+     - Description
+   * - **time_boot_ms**
+     - uint32_t
+     - Sender's system time in milliseconds since boot
+   * - **target_system**
+     - uint8_t
+     - System ID of vehicle
+   * - **target_component**
+     - int8_t
+     - Component ID of flight controller or just 0
+   * - **type_mask**
+     - int8_t
+     - Bitmask to indicate which fields should be **ignored** by the vehicle
 
-Bitmask to indicate which fields should be **ignored** by the vehicle
+       bit1:body roll rate, bit2:body pitch rate, bit3:body yaw rate, bit7:throttle, bit8:attitude
 
-bit1:body roll rate, bit2:body pitch rate, bit3:body yaw rate, bit7:throttle, bit8:attitude
+       Two values are accepted:
 
-Should always be 0b00000111 / 0x07 / 7 (decimal)
+       - 0b00000111 / 0x07 / 7 (decimal): ignore body roll/pitch/yaw rates and use the attitude quaternion (**q**) instead
+       - 0b10000000 / 0x80 / 128 (decimal): ignore attitude quaternion (**q**) and use the body roll/pitch/yaw rates instead
+   * - **q**
+     - float[4]
+     - Attitude quaternion (w, x, y, z order, zero-rotation is {1, 0, 0, 0})
 
-.. raw:: html
+       Note that zero-rotation causes vehicle to rotate towards North.
 
-   </td>
-   </tr>
-   <tr>
-   <td><strong>q</strong></td>
-   <td>float[4]</td>
-   <td>
-   Attitude quaternion (w, x, y, z order, zero-rotation is {1, 0, 0, 0})
-   <br>
-   Note that zero-rotation causes vehicle to rotate towards North.
-   </td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>body_roll_rate</strong></td>
-   <td>float</td>
-   <td>Body roll rate not supported</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>body_pitch_rate</strong></td>
-   <td>float</td>
-   <td>Body pitch rate not supported</td>
-   </tr>
-   <tr style="color: #c0c0c0">
-   <td><strong>body_yaw_rate</strong></td>
-   <td>float</td>
-   <td>Body yaw rate not supported</td>
-   </tr>
-   <tr>
-   <td><strong>thrust</strong></td>
-   <td>float</td>
-   <td>
-
-If GUID_OPTIONS = 0: climb rate where 0.5=no climb, 0=descend at WPNAV_SPEED_DN, 1=climb at WPNAV_SPEED_UP
-If GUID_OPTIONS = 8: thrust from 0 to 1
-
-.. raw:: html
-
-   </td>
-   </tr>
-   </tbody>
-   </table>
+       Ignored if type_mask = 0x80
+   * - **body_roll_rate**
+     - float
+     - Body roll rate in rad/s. Ignored if type_mask = 0x07
+   * - **body_pitch_rate**
+     - float
+     - Body pitch rate in rad/s. Ignored if type_mask = 0x07
+   * - **body_yaw_rate**
+     - float
+     - Body yaw rate in rad/s. Ignored if type_mask = 0x07
+   * - **thrust**
+     - float
+     - If GUID_OPTIONS = 0: climb rate where 0.5=no climb, 0=descend at WP_SPD_DN, 1=climb at WP_SPD_UP
+       If GUID_OPTIONS = 8: thrust from 0 to 1
 
 **Examples**
 
@@ -495,19 +370,27 @@ Here are some example commands that can be copy-pasted into MAVProxy (aka SITL) 
 - arm throttle
 - takeoff 10
 
-+------------------------------------------+--------------------------------------------------------------+
-| Example MAVProxy/SITL Command            | Description                                                  |
-+==========================================+==============================================================+
-| ``attitude 1 0 0 0 0.5``                 | hold level attitude with zero climb rate (if GUID_OPTIONS=0) |
-|                                          | OR hold level attitude and 50% throttle (if GUID_OPTIONS=8)  |
-+------------------------------------------+--------------------------------------------------------------+
-| ``attitude 1 0 0 0 1.0``                 | climb at WPNAV_SPEED_UP (if GUID_OPTIONS=0) OR               |
-|                                          | climb at 100% throttle (if GUID_OPTIONS=8)                   |
-+------------------------------------------+--------------------------------------------------------------+
-| ``attitude 1 0 0 0 0.0``                 | descend at WPNAV_SPEED_DN (if GUID_OPTIONS=0) OR             |
-|                                          | descend at 0% throttle (if GUID_OPTIONS=8)                   |
-+------------------------------------------+--------------------------------------------------------------+
-| ``attitude 0.9961947 0.0871557 0 0 0.5`` | roll at 10deg with zero climb rate (if GUID_OPTIONS=0) OR    |
-|                                          | roll at 10deg and 50% throttle (if GUID_OPTIONS=8)           |
-+------------------------------------------+--------------------------------------------------------------+
++------------------------------------------+----------------------------------------------------------------+
+| Example MAVProxy/SITL Command            | Description                                                    |
++==========================================+================================================================+
+| ``attitude 1 0 0 0 0.5``                 | hold level attitude with zero climb rate (if GUID_OPTIONS=0)   |
+|                                          | OR hold level attitude and 50% throttle (if GUID_OPTIONS=8)    |
++------------------------------------------+----------------------------------------------------------------+
+| ``attitude 1 0 0 0 1.0``                 | climb at WP_SPD_UP (if GUID_OPTIONS=0) OR climb at 100%        |
+|                                          | throttle (if GUID_OPTIONS=8)                                   |
++------------------------------------------+----------------------------------------------------------------+
+| ``attitude 1 0 0 0 0.0``                 | descend at WP_SPD_DN (if GUID_OPTIONS=0) OR descend at 0%      |
+|                                          | throttle (if GUID_OPTIONS=8)                                   |
++------------------------------------------+----------------------------------------------------------------+
+| ``attitude 0.9961947 0.0871557 0 0 0.5`` | roll at 10deg with zero climb rate (if GUID_OPTIONS=0) OR roll |
+|                                          | at 10deg and 50% throttle (if GUID_OPTIONS=8)                  |
++------------------------------------------+----------------------------------------------------------------+
+| ``attitude 128 1 0 0 0 30 0 0 0.5``      | body roll rate of 30deg/s with zero climb rate (if             |
+|                                          | GUID_OPTIONS=0) OR body roll rate of 30deg/s and 50% throttle  |
+|                                          | (if GUID_OPTIONS=8)                                            |
++------------------------------------------+----------------------------------------------------------------+
+| ``attitude 128 1 0 0 0 0 0 45 0.5``      | body yaw rate of 45deg/s with zero climb rate (if              |
+|                                          | GUID_OPTIONS=0) OR body yaw rate of 45deg/s and 50% throttle   |
+|                                          | (if GUID_OPTIONS=8)                                            |
++------------------------------------------+----------------------------------------------------------------+
 

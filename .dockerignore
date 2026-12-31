@@ -17,6 +17,10 @@ planner2
 rover
 scripts
 blimp
+sub
 
 
 !Sphinxsetup.sh
+.cache/
+new_params_mversion/
+old_params_mversion/

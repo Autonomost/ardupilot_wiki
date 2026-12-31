@@ -8,7 +8,7 @@ This is the parent topic for grouping "archived" topics - topics that
 are no longer considered relevant to most users, but which may have some
 value to users with old hardware.
 
-[site wiki="copter,plane,rover,planner"]
+[site wiki="copter,plane,rover,sub,planner"]
 .. toctree::
     :maxdepth: 1
 
@@ -28,13 +28,22 @@ value to users with old hardware.
     Erle-Brain2 Wiring Quick Start <common-erle-brain2-wiring-quick-start>
     PXFmini Wiring Quick Start <common-pxfmini-wiring-quick-start>
     Web Apps <common-web-apps>
+    Camera Triggering using CHDK <common-apm-to-chdk-camera-link-tutorial>
+    Camera Triggering using CHDK Tutorial <common-chdk-camera-control-tutorial>
 
 [/site]
-[site wiki="copter,plane,rover"]
+[site wiki="copter,plane,rover,sub"]
     Edge Quick Start <common-edge-quick-start>
     Skysight Mono Camera Trigger <common-camera-trigger-skysight-mono>
     PPM Encoders <common-ppm-encoder-8-channel-standalone-encoder>
     PPM Encoder <common-ppm-encoder>
+    common-toshiba-can-escs
+    common-tarot-gimbal
+    DROTAG x Geotagger <common-geotagging-drotagx>
+    Robsense SwarmLink <common-telemetry-robsense-swarmlink>
+    MSP OSD (version 4.1) <common-msp-overview>
+    ArduSimple GPS <common-gps-ardusimple>
+
 [/site]
 [site wiki="copter"]
     Boat Mode <boat-mode>
@@ -61,20 +70,32 @@ value to users with old hardware.
     Advanced Tuning <tuning>
     Basic Tuning <basic-tuning>
     Auxiliary Function Switches (3.6 and earlier) <channel-7-and-8-options>
+    TradHeli Loading Firmware <loading-the-code>
+    GPS Failsafe and Glitch Protection <gps-failsafe-glitch-protection>
 [/site]
 [site wiki="rover"]
     Pre-4.0 Rover Avoidance <rover-object-avoidance>
     Sonar Sensors <sonar-sensors>
     Tuning Steering and Navigation (ver 3.1 and older) <tuning-steering-and-navigation-for-a-rover>
     Tuning Waypoint Turn Speed (ver 3.1 and older) <speed-turn-parameter-tuning>
+    ADNS3080 Mouse Sensor (no longer supported) <common-mouse-based-optical-flow-sensor-adns3080>
+    ArduRoller Balance Bot <reference-frames-arduroller>
+    Learning Mode (removed in 3.2) <learning-mode>
+    Tuning Navigation (4.2 and lower) <rover-tuning-navigation-420>
 [/site]
 
 [site wiki="plane"]
     Migration from release 3.7 to 3.8 <plane-3-7-to-3-8-migration>
+    Automated Aerobatics prior to 4.4 <common-scripting-aerobatics>
     Mandatory Hardware Configuration <first-time-apm-setup>
     Normal/Elevon/VTail Mode & Reversing Servos <reversing-servos-and-setting-normalelevon-mode>
     Channel Output Functions <channel-output-functions>
     ADNS3080 Mouse Sensor (no longer supported) <common-mouse-based-optical-flow-sensor-adns3080>
+    LAND mode <land-mode>
+    Geofencing prior to 4.1 <geofencing>
+    Soaring prior to 4.1 <soaring>
+    Manual Roll, Pitch and Yaw Controller Tuning(firmware before 4.1) <roll-pitch-controller-tuning>
+    Configuration Values for Common Airframes (firmware before 4.1) <configuration-files-for-common-airframes>
 [/site]
 [site wiki="dev"]
 .. toctree::
@@ -99,7 +120,9 @@ value to users with old hardware.
     Building for Erle-Brain 2 <building-for-erle-brain-2>
     Building for Erle-Brain <building-for-erle-brain>
     Building for Navio on RPI 2<building-for-navio-on-rpi2>
+    Setup the waf Build Environment on Windows10 using WSL <building-setup-windows10>
     Intel Edison <intel-edison>
+    ODroid <odroid-via-mavlink>
     Interfacing with Pixhawk Using the NSH <interfacing-with-pixhawk-using-the-nsh>
     BeaglePilot Project <beaglepilot>
     Making a MAVLink WiFi bridge using the Raspberry Pi <making-a-mavlink-wifi-bridge-using-the-raspberry-pi>
@@ -108,7 +131,18 @@ value to users with old hardware.
     How to sign a Pixhawk with your Certificate of Authenticity <how-to-use-the-auth-command-to-sign-a-pixhawk-board-with-your-certificate-of-authenticity>
     SITL Serial Mapping <sitl-serial-mapping>
     2020/2021 Roadmap <roadmap>
+    Trouble Shooting Pixhawk4 Boot <troubleshooting-pixhawkpx4-boot>
+    AirSim Simulator <sitl-with-airsim>
+    Morse Simulator <sitl-with-morse>
+    SCRIMMAGE Simulator <sitl-with-scrimmage>
+[/site]
+[site wiki="copter,rover"]
+.. toctree::
+    :maxdepth: 1
+
+    Visual Odometry with OpenKai and ZED <common-zed>
 [/site]
 
+    Advanced user tools (downloads) <common-downloads_advanced_user_tools>
 
-[copywiki destination="copter,plane,rover,dev"]
+[copywiki destination="copter,plane,rover,dev,sub"]

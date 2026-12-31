@@ -13,7 +13,7 @@ Avoidance in Loiter
 ..  youtube:: BDBSpR1Dw_8
     :width: 100%
 
-The video above shows a test of an EnRoute EX700 copter fitted with a :ref:`Lightware SF40C 360degree lidar<common-lightware-sf40c-objectavoidance>`.
+The video above shows a test of an EnRoute EX700 copter fitted with a :ref:`Lightware SF40C 360degree lidar<copter:common-lightware-sf40c-objectavoidance>`.
 The vehicle stops 2m from the fence regardless of the speed of the vehicle towards the fence.
 This is possible because ArduPilot knows the speed of the vehicle (using the GPS and accelerometers), the distance to the barrier and the maximum acceleration/deceleration of the vehicle.
 
@@ -81,7 +81,7 @@ Providing Distance Sensor messages to ArduPilot
 ===============================================
 
 For developers of new "proximity" sensors (i.e. sensors that can somehow provide the distance to nearby objects) the easiest method to get your distance measurements into ardupilot is to send `DISTANCE_SENSOR <https://mavlink.io/en/messages/common.html#DISTANCE_SENSOR>`__ message for each direction the sensor is capable of.
-The system id of the message should match the system id of the vehicle (default is "1" but can be changed using the SYSID_THISMAV parameter).
+The system id of the message should match the system id of the vehicle (default is "1" but can be changed using the MAV_SYSID parameter).
 The component id can be anything but MAV_COMP_ID_PATHPLANNER (195) or MAV_COMP_ID_PERIPHERAL (158) are probably good choices.
 
 These messages should be sent at between 10hz and 50hz (the faster the better).  The fields should be filled in as shown below:

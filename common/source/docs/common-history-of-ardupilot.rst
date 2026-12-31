@@ -27,7 +27,7 @@ May 2009 - `First ArduPilot board <https://diydrones.com/profiles/blogs/ardupilo
 `thermopiles <https://diydrones.com/profiles/blogs/attopilot-ir-sensors-now>`__)
 released by Jordi/3DRobotics
 
-Nov 2009 - `ArduPilot code repository <https://code.google.com/p/ardupilot/>`__ created by Jordi
+Nov 2009 - `ArduPilot code repository <https://code.google.com/archive/p/ardupilot>`__ created by Jordi
 
 Nov 2009 - First version of ArduIMU written by Jordi, Doug Weibel, Jose
 Julio using DCM from William Premerlani
@@ -70,7 +70,7 @@ which were adopted as the original standard
 
 Oct 2010 - CopterNG (AeroQuad/ArduCopter merged code) project abandoned
 by ArduPilot team and handed over, with encouragement, to the
-`ArduPirates <https://code.google.com/p/ardupirates/>`__ team for
+`ArduPirates <https://code.google.com/archive/p/ardupirates>`__ team for
 further development. Jason restarts Copter with alternative control
 logic based on Plane making Copter autonomous. Adds Loiter, Circle, RTL,
 Mission scripting, failsafe, takeoff, landing, etc.
@@ -78,7 +78,7 @@ Mission scripting, failsafe, takeoff, landing, etc.
 Aug 2010 - `the Mission Planner <https://diydrones.com/profiles/blogs/ardupilot-mega-mission-planner>`__
 is released by Michael Oborne
 
-Aug 2010 - `TradHeli support <https://vimeo.com/14135066>`__\ added by
+Aug 2010 - `TradHeli support <https://vimeo.com/14135066>`__ added by
 Randy
 
 Dec 2010 - First successful fork of ArduPilot code as `MegaPirates group extends original CopterNG code <https://diydrones.com/profiles/blogs/arducopter-ng-taken-over-by>`__
@@ -118,7 +118,7 @@ Jonathan Challinger leads to Copter's inertial based altitude hold by
 Randy and Leonard
 (`AC2.9 <https://diydrones.com/forum/topics/arducopter-2-9-released>`__).
 
-Jan 2013 - ArduPilot code moved from `google code <http://code.google.com/p/ardupilot/>`__ to
+Jan 2013 - ArduPilot code moved from `google code <https://code.google.com/archive/p/ardupilot>`__ to
 `github <https://github.com/ArduPilot/ardupilot>`__
 
 Jan/Feb 2013 - Android GCSs appear (`DroidPlanner from
@@ -154,12 +154,9 @@ Mar 2014 - `Emlid presented Navio <https://diydrones.com/profiles/blogs/navio-ra
 Aug 2014 - `First Plane flight on Linux <https://diydrones.com/profiles/blogs/first-flight-of-ardupilot-on-linux>`__
 board (Pixhawk Fire cape)
 
-Sep 2014 - `Tridge & Canberra UAV win the Outback Challenge <https://diydrones.com/profiles/blogs/congratulations-canberra-uav-stunning-outback-challenge-win>`__
-with an ArduPilot based UAV plane (`Tridge's
-debrief <https://diydrones.com/profiles/blogs/canberrauav-outback-challenge-2014-debrief>`__).
+Sep 2014 - `Tridge & Canberra UAV win the Outback Challenge <https://diydrones.com/profiles/blogs/congratulations-canberra-uav-stunning-outback-challenge-win>`__ with an ArduPilot based UAV plane (`Tridge's debrief <https://diydrones.com/profiles/blogs/canberrauav-outback-challenge-2014-debrief>`__ ).
 
-Sep 2014 - `First Copter flight on Linux <https://diydrones.com/profiles/blogs/apm4-0-first-copter-flight>`__
- +board (Pixhawk Fire cape)
+Sep 2014 - `First Copter flight on Linux <https://diydrones.com/profiles/blogs/apm4-0-first-copter-flight>`__ +board (Pixhawk Fire cape)
 
 Oct 2014 - `DroneCode foundation <https://www.dronecode.org/>`__ is
 formed
@@ -191,7 +188,7 @@ March 2016 - Formation of the `ardupilot.org non profit organisation <https://di
 
 May 2016 - `Flirtey delivery drone (using ArduPilot) is entered into Smithsonian Air and Space Museum <https://www.smithsonianmag.com/smart-news/first-delivery-drone-united-states-lands-spot-smithsonian-180958964/>`__.
 
-Sep 2016 - Flymaple board support removed ( not actively tested or used , also lacks a maintainer see PR #4191 ).
+Sep 2016 - Flymaple board support removed (not actively tested or used, also lacks a maintainer see PR #4191).
 
 Sep 2016 - Relationship with 3DR, Chris Anderson and PX4 team lead sours as DroneCode Platinum board members outvote Silver board members to remove GPLv3 projects including ArduPilot from DroneCode.
 
@@ -233,8 +230,25 @@ Nov 2019 - Rover 4.0.0 released with Boat and Sailboat improvements, OSD support
 
 Dec 2019 - Copter 4.0.0 with RCx_OPTION support, LUA Scripting support, new modes, up to ten battery monitors
 
+Oct 2021 - Plane, Copter, Rover `4.1.0 released <https://discuss.ardupilot.org/t/copter-4-1-0-released-as-the-official-default-version/76889>`__
 
+May 2022 - Plane, Copter, Rover `4.2.0 released <https://discuss.ardupilot.org/t/copter-4-2-0-has-been-released/85859>`__
 
+Oct 2022 - Plane, Copter `4.3.0 released <https://discuss.ardupilot.org/t/copter-4-3-0-released/92530>`__
+
+Aug 2023 - Plane, Copter, Rover `4.4.0 released <https://discuss.ardupilot.org/t/copter-4-4-0-released/105233>`__
+
+Apr 2024 - Plane, Copter, Rover, Tracker `4.5.0 released <https://discuss.ardupilot.org/t/copter-4-5-0-released/115614>`__
+
+Oct 2024 - `ArduPilot Developer Conference held in Kaga, Japan <https://discuss.ardupilot.org/t/ap-dev-conference-presentations/125861>`__
+
+May 2025 - Plane, Copter, Rover, Tracker `4.6.0 released <https://discuss.ardupilot.org/t/copter-4-6-0-released/134617>`__
+
+Oct 2025 - `ArduPilot Developer Conference held in Richmond, UK <https://discuss.ardupilot.org/t/ardupilot-conference-2025-thanks/138764>`__
+
+Jul 2026 - Plane, Copter, Rover, Tracker, Sub `4.7.0 released <https://discuss.ardupilot.org/t/copter-4-7-0-released/144650>`__
+
+Oct 2026 - `ArduPilot Developer Conference held in Ottawa, Canada <https://discuss.ardupilot.org/t/ardupilot-developers-conference-2026-ottawa/145914>`__
 
 .. note::
 
@@ -244,4 +258,4 @@ Dec 2019 - Copter 4.0.0 with RCx_OPTION support, LUA Scripting support, new mode
    for a more complete list of contributors to the project.
 
 
-[copywiki destination="copter,plane,rover,planner,planner2,antennatracker,dev,ardupilot,mavproxy"]
+[copywiki destination="copter,plane,rover,sub,blimp,planner,planner2,antennatracker,dev,ardupilot,mavproxy"]

@@ -17,7 +17,7 @@ Configuration and Setup
     - GPS(optional)
     - Telemetry(optional)
 
-#. :ref:`Install GCS<common-install-gcs>` (Mission Planner recommended) and :ref:`upload rover firmware<common-loading-firmware-onto-pixhawk>`, if ArduPilot firmware already is installed, or :ref:`Loading Firmware onto boards without existing ArduPilot firmware (first time only) <common-loading-firmware-onto-chibios-only-boards>`
+#. :ref:`Install GCS<common-install-gcs>` (Mission Planner recommended) and :ref:`upload rover firmware<common-loading-firmware>`
 #. Perform all the :ref:`hardware calibration<rover-code-configuration>` steps for:
 
     - :ref:`Accelerometer<common-accelerometer-calibration>`
@@ -61,7 +61,7 @@ The vehicle must be armed for the wheels to start moving. Check the :ref:`rover 
 
 #. Set a :ref:`transmitter switch<common-auxiliary-functions>` for arming. Ensure the channel used for the switch has been :ref:`calibrated<common-radio-control-calibration>`. To configure a channel for arming, for example channel 7, then set the parameter:
 
-    - :ref:`RC7_OPTION<RC7_OPTION>` =41 (Sets function of channel 7 as arming/disarming)
+    - :ref:`RC7_OPTION<RC7_OPTION>` =153 (Sets function of channel 7 as arming/disarming)
 
 #. Connect the battery. Connect the autopilot board to GCS via USB or telemetry.
 

@@ -1,5 +1,5 @@
 .. _common-connecting-sport-fport:
-[copywiki destination="plane,copter,rover,blimp"]
+[copywiki destination="plane,copter,rover,blimp,sub"]
 ===================================
 Connecting to FrSky Sport and FPort
 ===================================
@@ -10,7 +10,7 @@ This was done initially via their SPort capability. And later, via an additional
 
 In order to connect to these ports on the FrSky receiver, any UART on the autopilot (normally a "TELEM" port) is used. However, both SPort and FPort are bi-directional protocols and require signal inversion in both directions in order to interface to the autopilot's UART.
 
-.. note:: if Sport is being used to send telemetry, then RC data must still be sent to the autopilot via its RCin pin as PPM or SBus from the FrSky receiver. See :ref:`common-flight-controller-wiring`.
+.. note:: if Sport is being used to send telemetry, then RC data must still be sent to the autopilot via its RCin pin as PPM or SBus from the FrSky receiver. See [site wiki="plane,copter,rover,sub"]:ref:`common-flight-controller-wiring`\ [/site][site wiki="blimp"]:ref:`copter:common-flight-controller-wiring`\ [/site].
 
 If the autopilot uses an F7 or H7 processor, then this can be done by appropriately configuring the UART port on the autopilot. However, most F4 based autopilots do not have this capability and required inverters externally. A few F4 autopilots have these on the boards themselves and label the port "FrSky Telem", but most do not. Those require an added :ref:`bi-directional inverter <frsky_cables>` connected between the autopilot and the receiver's SPort or FPort.
 
@@ -50,13 +50,13 @@ ___________________________________________________________________
 
 
 - Fport: ``SERIALx_PROTOCOL`` = 23, ``SERIALx_OPTIONS`` = 7
-- Sport: ``SERIALx_PROTOCOL`` = 10, ``SERIALx_OPTIONS`` = 15 (invert TX/RX, Half Duplex)
+- Sport: ``SERIALx_PROTOCOL`` = 10, ``SERIALx_OPTIONS`` = 7 (invert TX/RX, Half Duplex)
 
 ______________________________________________________________________
 
 .. note:: F7/H7 boards can have the FPort connected to the UARTs RX pin, instead of the TX pin as shown above, and use the UART's SWAP option. F4 boards do not have this SWAP capability See :ref:`common-Fport-receivers` for more information.
 
-.. note::  some autopilots, like the Cube Orange flight controller, have level shifters on their UART pins used on their Telemetry ports. This requires a 10K pulldown resistor externally on the receiver's SPort signal to work properly. 
+.. note::  some autopilots, like the Cube Orange autopilot, have level shifters on their UART pins used on their Telemetry ports. This requires a 10K pulldown resistor externally on the receiver's SPort signal to work properly. 
 
 .. _frsky_cables:
 
@@ -104,4 +104,4 @@ Or a more compact version using the following components:
 
       DIY FRSky Smartport adapter cable
 
-.. warning ::  DO NOT PLUG THE TELEMETRY CABLE TO THE AUTOPILOT OR RECIEVER WHILE POWER IS ON!
+.. warning ::  DO NOT PLUG THE TELEMETRY CABLE TO THE AUTOPILOT OR RECEIVER WHILE POWER IS ON!

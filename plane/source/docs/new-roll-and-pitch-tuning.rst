@@ -3,21 +3,13 @@
 =====================================
 Roll, Pitch and Yaw Controller Tuning
 =====================================
-
-As of versions 4.1 and later, the PID controllers have significantly changed, as well as the algorithm used for :ref:`Autotuning <automatic-tuning-with-autotune>`, although the procedure remains almost identical as in the past.
-
 Except for very heavy, slow, or extremely nimble vehicles, Autotune should produce very acceptable results. Manual tuning should be reserved for vehicles that do not fly well after Autotune has been done.
 
 .. note::
 
-   The default values for the roll and pitch controllers in Plane prior to Autotuning are quite deliberately a bit small for
-   most aircraft. This is because small values will cause ArduPilot to not
-   navigate as well and be sluggish, but are less likely to cause the aircraft
-   to crash.
+   The default values for the roll and pitch controllers in Plane prior to Autotuning are quite deliberately a bit small for most aircraft. This is because small values may cause ArduPilot to not navigate as well and be sluggish, but are less likely to cause the aircraft to crash.
 
-.. note:: If you upgrade to 4.1 or later firmware from a previous version, the existing PID values will be converted automatically to the new system. Re-autotuning is still recommended as the new AUTOTUNE system produces a better tune in most cases. If you wish to manually convert your old PID values to the new system's values, you can use this `web based converter <https://uav.tridgell.net/convert_pid.html>`__
-
-.. note:: as of firmware version 4.2, there is a new YAW controller which can be used in ACRO mode (previous versions had no YAW rate stabilization in ACRO mode). This controller can be AutoTuned just like roll and pitch during an AutoTuning session using AUTOTUNE mode or RCx_OPTION = 107 on a switch.
+.. note:: There is a new YAW controller which can be used in ACRO mode (previous versions had no YAW rate stabilization in ACRO mode). This controller can be AutoTuned just like roll and pitch during an AutoTuning session using AUTOTUNE mode or RCx_OPTION = 107 on a switch. This is independent of the yaw dampner and side-slip controller used in other angle stabilized modes such as CRUISE or AUTO (see :ref:`yaw-controller-tuning`) below.
 
 
 Preconditions
@@ -91,12 +83,14 @@ First the amount of FF term can be determined by analyzing the data log after th
 here is an example plot using `UAV LogViwer online <https://ardupilot.org/plane/docs/common-uavlogviewer.html>`__.
 
 .. image:: ../../../images/ff1.png
+    :target: ../_images/ff1.png
 
 you can see that the second curve exceeds the third, indicating that the FF term (0.345 used in the first curve) is too high....re-plotting the same data with the first curve multiplied by a lower FF proposal of 0.11:
 
 - .11*PIDR.Act*AETR.SS (.11 was the actual FF gain result of an Autotune done later)
 
 .. image:: ../../../images/ff2.png
+    :target: ../_images/ff2.png
 
 you can see that the two curves match in magnitude, indicating that the FF term should be .11.
 
@@ -106,7 +100,7 @@ For the pitch axis the plots are:
 
 #.  ATT.Pitch (as a reference on when the hard stick transitions occur)
 #. (proposed FF)\*PIDP.Act\*AETR.SS  (proposed FF is the proposed :ref:`PTCH_RATE_FF<PTCH_RATE_FF>` term as a starting point). This is taking the total output from the PID controller, which results in the surface deflection in the next graph, as a proposed feedforward.
-#.  AETR.Ele*0.01
+#.  AETR.Elev*0.01
 
 Now we can tune the other PID gains to take care of disturbances and miss-trims.
 
@@ -126,7 +120,7 @@ P and D term
 - :ref:`PTCH_RATE_D<PTCH_RATE_D>`
 - :ref:`RLL_RATE_D<RLL_RATE_D>`
 
-Now vehicle can be flown again to start trimming P and D. Starting with D and P at 0:
+Now, the vehicle can be flown again to start trimming P and D. Starting with D and P at 0:
 
 #. With the model in FBWA mode, increase P in 0.01 increments. Check each change by putting in a rapid angle demand, hold
    it and release. Do the same in the other direction. You want the
@@ -143,7 +137,7 @@ Now vehicle can be flown again to start trimming P and D. Starting with D and P 
 ACRO YAW Rate Controller Tuning
 ===============================
 
-As of version 4.2, a full YAW rate controller for use in ACRO mode is also provided. ``YAW_RATE_x`` parameters exist and can be adjusted after :ref:`YAW_RATE_ENABLE<YAW_RATE_ENABLE>` is set to 1. When enabled, the :ref:`ACRO_YAW_RATE<ACRO_YAW_RATE>` parameter can be used to adjust maximum yaw rate demanded at rudder stick full deflections in ACRO mode.
+A full YAW rate controller for use in ACRO mode is also provided. ``YAW_RATE_x`` parameters exist and can be adjusted after :ref:`YAW_RATE_ENABLE<YAW_RATE_ENABLE>` is set to 1. When enabled, the :ref:`ACRO_YAW_RATE<ACRO_YAW_RATE>` parameter can be used to adjust maximum yaw rate demanded at rudder stick full deflections in ACRO mode.
 
 Manual tuning adjustment follows the same methodology as explained above for the pitch and roll axes. PID parameters can also be AutoTuned in the same manner as those for the pitch and roll axes.
 
@@ -152,7 +146,7 @@ Manual tuning adjustment follows the same methodology as explained above for the
 Roll to Pitch Compensation
 ==========================
 
-Another tuning parameter is :ref:`PTCH2SRV_RLL<PTCH2SRV_RLL>` which compenstates pitch in turns to avoid altitude loss due to loss of lift caused by the roll. To set this:
+Another tuning parameter is :ref:`PTCH2SRV_RLL<PTCH2SRV_RLL>` which compensates pitch in turns to avoid altitude loss due to loss of lift caused by the roll. To set this:
 
 Roll the model to maximum bank in each direction. The nose should
 stay fairly level during the turns without significant gain or loss
@@ -195,7 +189,7 @@ Tuning tips
    small enough so that it cannot stall the plane. The default for Plane is 2/3 of total throw, which could
    produce this problem.
 -  Be sure that :ref:`STAB_PITCH_DOWN<STAB_PITCH_DOWN>` is setup to add 
-   negative pitch at low throttle in stablized modes.
+   negative pitch at low throttle in stabilized modes.
 -  The rate of pitch (and therefore the reduce the number of g's) used
    to correct pitch angle errors can be limited setting the pitch rate
    limit :ref:`PTCH2SRV_RMAX_DN<PTCH2SRV_RMAX_DN>` and :ref:`PTCH2SRV_RMAX_UP<PTCH2SRV_RMAX_UP>` 
@@ -229,6 +223,29 @@ The new PID-FF controller in Plane also has a number of lowpass filters whose fr
 - :ref:`RLL_RATE_FLTE<RLL_RATE_FLTE>`: filter on roll rate error
 - :ref:`RLL_RATE_FLTD<RLL_RATE_FLTD>`: filter on D term (tends to be noisy)
 
+Speed Scaling (SS)
+==================
+
+ArduPilot automatically adjusts the stabilization gains in the PID-FF loops based on the airspeed. This helps avoid oscillations when 
+flying fast and ensures effective stabilization during slower flight, even if the aircraft doesn't have an airspeed sensor. 
+This parameter is :ref:`SCALING_SPEED<SCALING_SPEED>`. This should be set close to the normal cruising speed of the aircraft. 
+The loop gains are scaled above and below this value with a multiplier determined base on the above min  and max flying speeds. 
+These parameters are :ref:`AIRSPEED_MIN<AIRSPEED_MIN>` and :ref:`AIRSPEED_MAX<AIRSPEED_MAX>`, respectively. 
+See :ref:`airspeed-parameters-setup` for more details.
+
+.. warning::
+
+   Changing this parameter after tuning will affect your controller settings, and can cause poor performance of your aircraft. 
+   If you change the SCALING_SPEED after completing a tune, you must re-run AUTOTUNE or manually retune the controller gains.
+
+Slew Rate Limiter
+=================
+
+ArduPilot includes an algorithm that monitors the actuator slew rates. If the rates exceed the thresholds defined by the _SMAX parameters, 
+it automatically reduces the control loop gains to help stop the oscillations. One can set the slew rate limits for the pitch and 
+roll control surfaces using the following parameters: :ref:`PTCH_RATE_SMAX<PTCH_RATE_SMAX>` for pitch and :ref:`RLL_RATE_SMAX<RLL_RATE_SMAX>`
+for roll. See :ref:`common-servo-limit-cycle-detection` for more details.
+
 PID Controller Flow Diagram
 ===========================
 
@@ -251,10 +268,10 @@ this feature, but can still benefit from the yaw damper provided they
 have a yaw control (rudder, differential airbrakes, etc)
 
 Tuning the yaw damper
-=====================
+---------------------
 
 #. Verify that the :ref:`YAW2SRV_SLIP<YAW2SRV_SLIP>` and :ref:`YAW2SRV_INT<YAW2SRV_INT>` gain terms are
-   set to zero, the ``YAW2SRV_RLL`` gain term is set to 1.0 and the
+   set to zero, the :ref:`YAW2SRV_RLL<YAW2SRV_RLL>` gain term is set to 1.0 and the
    :ref:`YAW2SRV_DAMP<YAW2SRV_DAMP>` gain term is set to zero
 #. Now rapidly roll the model from maximum bank angle in one direction
    to maximum bank angle in the opposite direction. Do this several
@@ -279,7 +296,7 @@ Tuning the yaw damper
    calibration if airspeed is being used.
 
 Tuning the sideslip controller
-==============================
+------------------------------
 
 #. Tune the yaw damper first
 #. Bring up the tuning graph window in the mission planner and plot the

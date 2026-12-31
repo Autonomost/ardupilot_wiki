@@ -5,7 +5,7 @@
 Pixhawk4-Mini Flight Controller
 ===============================
 
-The Pixhawk4-Mini flight controller is sold by `Holybro <https://shop.holybro.com/pixhawk4-mini_p1120.html>`__
+The Pixhawk4-Mini autopilot is sold by `Holybro <https://shop.holybro.com/pixhawk4-mini_p1120.html>`__
 
 Features
 ========
@@ -26,7 +26,7 @@ Pinout
 ======
 
 .. image:: ../../../images/PH4-mini-pinout.jpg
-    :target: ../_iamges/PH4-mini-pinout.jpg
+    :target: ../_images/PH4-mini-pinout.jpg
 
 UART Mapping
 ============
@@ -107,12 +107,11 @@ GPIOs
 =====
 
 The 11 PWM ports plus the CAP4 ports can be used as GPIOs (relays,
-buttons, RPM etc). To use them you need to limit the number of these
-pins that is used for PWM by setting the BRD_PWM_COUNT to a number
-less than 11. See :ref:`common-gpios` page for more information.
+buttons, RPM etc). To use a PWM port as a GPIO, set its ``SERVOx_FUNCTION``
+parameter to "-1". See [site wiki="plane,copter,rover,sub"]:ref:`common-gpios`\ [/site][site wiki="blimp"]:ref:`copter:common-gpios`\ [/site] page for more information.
 
-For example if you set BRD_PWM_COUNT to 8 then CAP1,
-CAP2 and CAP3 will be available for use as GPIOs, in addition to CAP4.
+For example, setting :ref:`SERVO9_FUNCTION<SERVO9_FUNCTION>`, :ref:`SERVO10_FUNCTION<SERVO10_FUNCTION>` and :ref:`SERVO11_FUNCTION<SERVO11_FUNCTION>`
+to "-1" makes CAP1, CAP2 and CAP3 available for use as GPIOs, in addition to CAP4.
 
 The numbering of the GPIOs for PIN variables in ArduPilot is:
 
@@ -151,287 +150,165 @@ Unless noted otherwise all connectors are JST GH
 
 TELEM port
 ----------
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin </th>
-   <th>Signal </th>
-   <th>Volt </th>
-   </tr>
-   <tr>
-   <td>1 (red)</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2 (blk)</td>
-   <td>TX (OUT)</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>3 (blk)</td>
-   <td>RX (IN)</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>4 (blk)</td>
-   <td>CTS</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>5 (blk)</td>
-   <td>RTS</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>6 (blk)</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Pin
+     - Signal
+     - Volt
+   * - 1 (red)
+     - VCC
+     - +5V
+   * - 2 (blk)
+     - TX (OUT)
+     - +3.3V
+   * - 3 (blk)
+     - RX (IN)
+     - +3.3V
+   * - 4 (blk)
+     - CTS
+     - +3.3V
+   * - 5 (blk)
+     - RTS
+     - +3.3V
+   * - 6 (blk)
+     - GND
+     - GND
 
 GPS port
 --------
-.. raw:: html
+.. csv-table::
+   :header: "Pin", "Signal", "Volt"
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin </th>
-   <th>Signal </th>
-   <th>Volt </th>
-   </tr>
-   <tr>
-   <td>1 (red)</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2 (blk)</td>
-   <td>SERIAL3 TX (OUT)</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>3 (blk)</td>
-   <td>SERIAL3 RX (IN)</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>4 (blk)</td>
-   <td>SCL</td>
-   <td>+3.3 (pullups)</td>
-   </tr>
-   <tr>
-   <td>5 (blk)</td>
-   <td>SDA</td>
-   <td>+3.3 (pullups)</td>
-   </tr>
-   <tr>
-   <td>6 (blk)</td>
-   <td>SafetyButton</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>7 (blk)</td>
-   <td>SafetyLED</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>8 (blk)</td>
-   <td>VDD 3.3 (OUT)</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>9 (blk)</td>
-   <td>Buzzer</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>10 (blk)</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   1 (red),  VCC,              +5V
+   2 (blk),  SERIAL3 TX (OUT), +3.3V
+   3 (blk),  SERIAL3 RX (IN),  +3.3V
+   4 (blk),  SCL,              +3.3 (pullups)
+   5 (blk),  SDA,              +3.3 (pullups)
+   6 (blk),  SafetyButton,     +3.3V
+   7 (blk),  SafetyLED,        +3.3V
+   8 (blk),  VDD 3.3 (OUT),    +3.3V
+   9 (blk),  Buzzer,           +3.3V
+   10 (blk), GND,              GND
 
 TELEM2 & I2CB port
 ------------------
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin</th>
-   <th>Signal</th>
-   <th>Volt</th>
-   </tr>
-   <tr>
-   <td>1 (red)</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2 (blk)</td>
-   <td>TX (OUT)</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>3 (blk)</td>
-   <td>RX (IN)</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>4 (blk)</td>
-   <td>SCL I2C2</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>5 (blk)</td>
-   <td>SDA I2C2</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>6 (blk)</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Pin
+     - Signal
+     - Volt
+   * - 1 (red)
+     - VCC
+     - +5V
+   * - 2 (blk)
+     - TX (OUT)
+     - +3.3V
+   * - 3 (blk)
+     - RX (IN)
+     - +3.3V
+   * - 4 (blk)
+     - SCL I2C2
+     - +3.3V
+   * - 5 (blk)
+     - SDA I2C2
+     - +3.3V
+   * - 6 (blk)
+     - GND
+     - GND
 
 POWER1
 --------
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin</th>
-   <th>Signal</th>
-   <th>Volt</th>
-   </tr>
-   <tr>
-   <td>1 (red)</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2 (red)</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>3 (blk)</td>
-   <td>CURRENT</td>
-   <td>up to +3.3V</td>
-   </tr>
-   <tr>
-   <td>4 (blk)</td>
-   <td>VOLTAGE</td>
-   <td>up to +3.3V</td>
-   </tr>
-   <td>5 (blk)</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   <td>6 (blk)</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Pin
+     - Signal
+     - Volt
+   * - 1 (red)
+     - VCC
+     - +5V
+   * - 2 (red)
+     - VCC
+     - +5V
+   * - 3 (blk)
+     - CURRENT
+     - up to +3.3V
+   * - 4 (blk)
+     - VOLTAGE
+     - up to +3.3V
+   * - 5 (blk)
+     - GND
+     - GND
+   * - 6 (blk)
+     - GND
+     - GND
 
 RCIN port
 ---------
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: auto
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin </th>
-   <th>Signal </th>
-   <th>Volt </th>
-   </tr>
-   <tr>
-   <td>1 (red)</td>
-   <td>VCC</td>
-   <td>+5V</td>
-   </tr>
-   <tr>
-   <td>2 (blk)</td>
-   <td>RCIN (IN)</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>3 (blk)</td>
-   <td>RSSI (IN)</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>4 (blk)</td>
-   <td>VDD3.3</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>5 (blk)</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Pin
+     - Signal
+     - Volt
+   * - 1 (red)
+     - VCC
+     - +5V
+   * - 2 (blk)
+     - RCIN (IN)
+     - +3.3V
+   * - 3 (blk)
+     - RSSI (IN)
+     - +3.3V
+   * - 4 (blk)
+     - VDD3.3
+     - +3.3V
+   * - 5 (blk)
+     - GND
+     - GND
 
 Debug
 -----
 The Pixhawk4 supports SWD debugging on the debug port
-.. raw:: html
 
-   <table border="1" class="docutils">
-   <tbody>
-   <tr>
-   <th>Pin </th>
-   <th>Signal </th>
-   <th>Volt </th>
-   </tr>
-   <tr>
-   <td>1 (red)</td>
-   <td>FMU VDD 3.3</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>2 (blk)</td>
-   <td>UART TX Debug (OUT)</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>3 (blk)</td>
-   <td>UART RX Debug (IN)</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>4 (blk)</td>
-   <td>SWDIO</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>5 (blk)</td>
-   <td>SWCLK</td>
-   <td>+3.3V</td>
-   </tr>
-   <tr>
-   <td>6 (blk)</td>
-   <td>GND</td>
-   <td>GND</td>
-   </tr>
-   </tbody>
-   </table>
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Pin
+     - Signal
+     - Volt
+   * - 1 (red)
+     - FMU VDD 3.3
+     - +3.3V
+   * - 2 (blk)
+     - UART TX Debug (OUT)
+     - +3.3V
+   * - 3 (blk)
+     - UART RX Debug (IN)
+     - +3.3V
+   * - 4 (blk)
+     - SWDIO
+     - +3.3V
+   * - 5 (blk)
+     - SWCLK
+     - +3.3V
+   * - 6 (blk)
+     - GND
+     - GND
 
 Loading Firmware
 ================
 
 The board comes pre-installed with an ArduPilot compatible bootloader,
-allowing the loading of xxxxxx.apj firmware files with any ArduPilot
+allowing the loading of \*.apj firmware files with any ArduPilot
 compatible ground station.
 
 Firmware for this board can be found `here <https://firmware.ardupilot.org>`_ in  sub-folders labeled
@@ -444,4 +321,4 @@ Thanks to
 [PX4](https://docs.px4.io/en/flight_controller/pixhawk4_mini.html) for
 images used under the [CC-BY 4.0 license](https://creativecommons.org/licenses/by/4.0/)
 
-[copywiki destination="plane,copter,rover,blimp"]
+[copywiki destination="plane,copter,rover,blimp,sub"]

@@ -43,7 +43,7 @@ the partner can ask questions, post logs for review or discuss
 features. We also have a shared channel that all partners can access
 to facilitate discussions between partners.
 
-The partners program funds 3 highly qualified support engineers to
+The partners program funds highly qualified support engineers to
 help support the needs of partners. These support engineers are not
 full time, but we do strive to provide very timely support for
 partners and we're proud of our track record of providing top quality
@@ -75,7 +75,8 @@ are:
 
  - you will receive a link to a form to fill in giving details of your application
  - you will need to agree to abide by the `ArduPilot Code of Conduct <https://ardupilot.org/dev/docs/developer-code-of-conduct.html>`__
- - you will need to make a payment of a minimum of US$1000. For larger companies we strongly encourage larger contributions, with typical amounts of $5000 to $10000 for companies that rely on ArduPilot for their business. Details of payment methods are given below
+ - companies interested in joining the program must demonstrate compliance with the `ArduPilot Code of Conduct <https://ardupilot.org/dev/docs/developer-code-of-conduct.html>`__, either by providing a link to their official website or through other verifiable means.
+ - you will need to make a payment of a minimum of US$1500. For larger companies we strongly encourage larger contributions, with typical amounts of $5000 to $10000 for companies that rely on ArduPilot for their business. Details of payment methods are given below
  - you will need to send a logo to put on our website, unless you specifically ask not to be included in the public list of partners
  - once payment is received we will create the private support channel for your company (on `discord <https://ardupilot.org/discord>`__ or skype) and add you to the partners list
  - the partners coordinator will setup a time to have an onboarding call to get to know you and to learn how we can best support your use of ArduPilot
@@ -83,6 +84,7 @@ are:
  - you will be added to the partners mailing list and partners discord channel
  - you will receive an invitation to the monthly partners development call
 
+If you have not received a reply from the Partners Program Coordinator in 2 business days, please check the SPAM folder of your inbox. Otherwise, fill out `this form <https://forms.gle/pZN81bcjiVez7QpN9>`__ and the Coordinator will reach out to you shortly. 
 
 Payment Methods
 ===============
@@ -98,7 +100,7 @@ in a number of ways.
 
 How are collected funds spent?
 ==============================
-Funds are first used to cover fixed costs including servers to host the wiki, forum, autotest and build servers and other running expenses. We also fund 3 part time highly qualified support engineers to help partners with support, and the partners coordinator position to ensure the partners program runs smoothly.
+Funds are first used to cover fixed costs including servers to host the wiki, forum, autotest and build servers and other running expenses. We also fund 3 part time highly qualified support engineers to help partners with support, a Wiki documentation maintainer, and the partners coordinator position to ensure the partners program runs smoothly.
 
 A Funding Committee of 3 members is voted on annually from within the Development Team to oversee and control financial matters.
 
@@ -110,5 +112,5 @@ I want a new feature, do I have to be a partner to get it?
 ==========================================================
 No.  ArduPilot is, and always will be, open source.  Contributions to the code base, wherever they come from, are accepted based on their technical merits.  If you're not in a position to make the changes yourself, please add it to the `Issues list <https://github.com/ArduPilot/ardupilot/issues>`__ or consider contracting one of the companies listed on the :ref:`Commercial Support page <common-commercial-support>` to make the change.
 
-[copywiki destination="copter,plane,rover,planner,planner2,antennatracker,dev,ardupilot,mavproxy"]
+[copywiki destination="copter,plane,rover,sub,blimp,planner,planner2,antennatracker,dev,ardupilot,mavproxy"]
 

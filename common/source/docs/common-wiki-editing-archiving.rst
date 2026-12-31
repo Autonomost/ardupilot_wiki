@@ -27,7 +27,7 @@ This is done by:
            This topic is archived.
 
 #. Move the topic under "Archived Topics" in the menu (you will need to edit the toctree
-   directive in :ref:`common-archived-topics`).
+   directive in [site wiki="copter,plane,rover,sub,dev"]:ref:`common-archived-topics`\ [/site][site wiki="planner,planner2,antennatracker,ardupilot,mavproxy"]:ref:`copter:common-archived-topics`\ [/site][site wiki="blimp"]:ref:`copter:common-archived-topics`\ [/site]).
 
 
 Deleting wiki pages
@@ -40,4 +40,4 @@ Wiki pages can be deleted by removing them from github and any menu in which the
     Before deleting a wiki page it is important to ensure that it is not the 
     parent of other menu items (e.g. it does not contain a "toctree")
 
-[copywiki destination="copter,plane,rover,planner,planner2,antennatracker,dev,ardupilot,mavproxy"]
+[copywiki destination="copter,plane,rover,sub,blimp,planner,planner2,antennatracker,dev,ardupilot,mavproxy"]

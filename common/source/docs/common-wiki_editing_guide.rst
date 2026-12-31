@@ -16,6 +16,7 @@ All members of the ArduPilot community are encouraged to contribute to the wiki,
     Submitting Changes <common-wiki-editing-submitting-changes>
     Style Guide <common-wiki-editing-style-guide>
     Archiving and Deleting pages <common-wiki-editing-archiving>
+    Auto-generating a new copter frame motor diagram <common-generating-motor-diagrams>
 
 License
 =======
@@ -27,7 +28,7 @@ All content on this wiki is licensed under the terms of the `Creative Commons At
    Only post content that you have the legal right to make
    available under the `CC BY-SA 3.0 <https://creativecommons.org/licenses/by-sa/3.0/>`__ license. If you
    do use images or content that belongs to others, seek permission for
-   re-use and clearly state their origin and terms for re-use.
+   reuse and clearly state their origin and terms for reuse.
 
 Translating wiki pages
 ======================
@@ -40,4 +41,4 @@ FAQ - Why are my changes not published?
 
 All changes to the wiki are `reviewed <https://github.com/ArduPilot/ardupilot_wiki/pulls>`__ by the wiki "maintainers" to help reduce the chance of misleading or incorrect information being posted.  Feel free to post comments in the PullRequest and/or attend the :ref:`weekly dev meeting <dev:ardupilot-discord-server>` to escalate getting your changes submitted.
 
-[copywiki destination="copter,plane,rover,planner,planner2,antennatracker,dev,ardupilot,mavproxy"]
+[copywiki destination="copter,plane,rover,sub,blimp,planner,planner2,antennatracker,dev,ardupilot,mavproxy"]

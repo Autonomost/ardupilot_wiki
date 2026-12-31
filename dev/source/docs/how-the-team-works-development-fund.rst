@@ -4,8 +4,10 @@
 Funding Committee
 =================
 
-ArduPilot collects funds through donations from :ref:`individuals <common-donation>` and `Partners <https://ardupilot.org/about/Partners>`__ and these are held within SPI.
-Some of these funds go to pay for fixed costs including servers (i.e. build servers, wiki servers, etc) and are billed directly to ArduPilot's account within SPI.
+ArduPilot collects funds through donations from :ref:`individuals <common-donation>` and `Partners <https://ardupilot.org/about/Partners>`__ and these are held within SPI and the ArduPilot Foundation.
+Some of these funds go to pay for fixed costs including servers (i.e. build servers, wiki servers, etc) and are billed directly to ArduPilot's account within SPI. Other project expenses and support engineer compensation is paid from the ArduPilot Foundation account.
+
+The rules governing the Fundinng committee are setforth here: `Funding Committee Rules <https://docs.google.com/document/d/1l6M5fxjoLEv4TQYzvZhbcBYsUlxJOXSIEfELrACp6f8/edit?usp=sharing>`__.
 
 Each month SPI publishes an in-month and year-to-date financial report on the Treasurer `page <https://spi-inc.org/treasurer/>`__.  Annual Reports, containing a high level summary, are published `here <https://spi-inc.org/corporate/annual-reports/>`__
 
@@ -28,14 +30,16 @@ Proposals should be no more than 2 pages and include:
 
 All proposal submissions are considered public information, and may be disclosed to whatever audience is relevant at the time, such as developer or partner meetings and group calls, and may be published on the website or forums.
 
+After posting the proposal, ping the Funding Committee in the dev-team-funding channel on Discord with a link to the proposal.
+
 Evaluating Proposals
 --------------------
 
 The ArduPilot funding committee is made up of three elected members from the team with elections held each December.  The currently elected members are:
 
-- Francisco Ferreira
+- Andrew Tridgell
 - James Pattison
-- Pierre Kancir
+- Andy Piper
 
 This committee reviews the `Proposal category <https://discuss.ardupilot.org/c/proposals>`__ regularly and evaluates proposals based on both the benefit to ArduPilot and likelihood of success.
 The approve/reject decision is made by a simple majority vote (i.e. 2 of 3 must approve).
@@ -53,7 +57,9 @@ Additional guidance:
 Getting Paid
 ------------
 
-Payments from ArduPilot are made in one of two ways:
+Payments from ArduPilot are made via PayPal:
 
-- ArduPilot's SPI liaison (the team member who has been elected to be the main point of contact with SPI) can make payments via PayPal
-- Through direct bank transfer.  Follow the `instructions here to create a Reimbursement Request <http://spi-inc.org/treasurer/reimbursement-form/>`__ and send to ArduPilot's SPI liaison along with receipts
+- Email the receipts to funding@ardupilot.org, with a clear subject title linking it back to the original funding proposal. In the case of multiple receipts, collate them into a single email.
+- Send a request for funds to ardupilot.devel@gmail.com. The request description must have a clear reference back to the original funding proposal
+- Again ping the Funding Committee in the dev-team-funding channel on Discord to ask if they can check the PayPal account and push the "send funds" button
+

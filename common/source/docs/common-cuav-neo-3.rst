@@ -4,14 +4,10 @@
 NEO 3  GPS
 ==========
 
-Neo 3 is a UAV positioning module developed by  CUAV. It integrates industrial-grade compass, barometer, flight controller status light, buzzer, and safety switch all in one package. It has the characteristics of high safety and strong interference resistance.It integrates ublox m9n module and can receive signals from GPS, Galileo, GLONASS and Beidou at the same time.
+Neo 3 is a UAV positioning module developed by  CUAV. It integrates industrial-grade compass, barometer, autopilot status light, buzzer, and safety switch all in one package. It has the characteristics of high safety and strong interference resistance.It integrates ublox m9n module and can receive signals from GPS, Galileo, GLONASS and Beidou at the same time.
 
 .. image:: ../../../images/cuav-gnss/neo-3.jpg
-	:target: ../_images/neo-3.jpg
-
-.. note::
-
-     NEO 3 is supported in ArduPilot 4.0 firmware (and higher).
+    :target: ../_images/neo-3.jpg
 
 Key Features
 ============
@@ -94,20 +90,20 @@ Connect to CUAV v5+
 ===================
 
 .. image:: ../../../images/cuav-gnss/neo-3-connection.png
-	:target: ../_images/neo-3-connection.png
+    :target: ../_images/neo-3-connection.png
 
 .. note::
 
-    The connection to other flight controllers is similar.
+    The connection to other autopilots is similar.
 
 Pinouts
 =======
 
 .. image:: ../../../images/cuav-gnss/neo3-pinouts.png
-	:target: ../_images/neo3-pinouts.png
+    :target: ../_images/neo3-pinouts.png
 
 
 More information
 ================
 
-`CUAV docs <http://doc.cuav.net/gps/neo-series-gnss/en/>`__.
+`CUAV docs <https://doc.cuav.net/gps/neo-series-gnss/en/neo-3.html>`__.

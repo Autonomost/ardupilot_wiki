@@ -22,10 +22,11 @@ Required Hardware
 
 The sensors can be purchased directly from `uAvionix <https://uavionix.com/products/>`__ or `Sagetech <https://sagetech.com/>`__ or from the following distributors:
 
-   -  USA: `Unmanned Systems Source <https://www.unmannedsystemssource.com/shop/atc-devices/pingrx-ads-b-receiver/>`__
-   -       `R Cubed Engineering <http://www.rcubedengineering.com/ecommerce/>`__
+   -  USA: `Unmanned Systems Source <https://www.unmannedsystemssource.com/product-category/atc-devices/>`__
+   -       `R Cubed Engineering <http://www.rcubedengineering.com/>`__
    -  U.K.: `Unmanned Tech <http://www.unmannedtech.co.uk/>`__
-   -  Germany: `UAV Store <http://www.uav-store.de/ads-b-receivers/>`__
+   -       `SoftRF Nano Edition <https://github.com/lyusupov/SoftRF/wiki/Nano-Edition>`__ uses `RadioMaster® XR1 <https://radiomasterrc.com/products/xr1-nano-multi-frequency-expresslrs-receiver>`__ ELRS receiver hardware (10+ USD) to display FLARM AIR V7, OGNTP, P3I, FANET+ or SRD 860 / ADS-L instead of ADS-B data
+
 
 Connecting to the autopilot
 ===========================
@@ -46,11 +47,11 @@ The serial port to which the receiver is connected should be configured to also 
 +----------------+-----------------------------+---------------------------------+----------------+
 |ADSB Protocol   |:ref:`ADSB_TYPE <ADSB_TYPE>` |``SERIALx_PROTOCOL``             |``SERIALx_BAUD``|
 +================+=============================+=================================+================+
-|MAVLINK         |              1              |     MAVLink2 (2)                |   57600        |
-+----------------+-----------------------------+---------------------------------+----------------+
-|Sagetech        |              2              |     ADSB (28)                   |    115200      |
-+----------------+-----------------------------+                                 +                +
-|UCP             |              3              |                                 |                |
+|MAVLINK         |              1              |     MAVLink2 (2)                |    57600       |
++----------------+-----------------------------+---------------------------------+                +
+|Sagetech        |              2              |                                 |                |
++----------------+-----------------------------+                                 +----------------+
+|UCP             |              3              |     ADSB (35)                   |    115200      |
 +----------------+-----------------------------+                                 +                +
 |Sagetech MX     |              4              |                                 |                |
 +----------------+-----------------------------+---------------------------------+----------------+
@@ -63,20 +64,34 @@ For example, if you plugged a uAvionix Ping2020i into a UART designated as SERIA
 
 .. note:: the specifications for the ADSB receiver may only state MAVLink as the protocol. In that case try MAVLink2, first, and if that does not succeed, use MAVLink as the serial port protocol.
 
+.. note:: :ref:`ADSB_TYPE <ADSB_TYPE>` = 1 was previously named "uAvionix-MAVLink". It is now named "MAVLink" since it is not limited to uAvionix devices.
+
+ADS-B traffic from a companion computer
+---------------------------------------
+
+ArduPilot processes incoming MAVLink `ADSB_VEHICLE <https://mavlink.io/en/messages/common.html#ADSB_VEHICLE>`__ messages whenever :ref:`ADSB_TYPE <ADSB_TYPE>` is non-zero. To use ADS-B traffic sent from a companion computer, or from any other MAVLink source such as an on-vehicle traffic feed, with no ADS-B hardware attached to the autopilot, set :ref:`ADSB_TYPE <ADSB_TYPE>` = 1 (MAVLink) and reboot. No serial port needs to be set up for ADS-B. The messages can come in over any MAVLink link. With no transceiver attached, this setup only receives traffic. ADS-B out messages are only sent once a transceiver reports that it is healthy.
+
 You will need to reboot your board after making those changes.
 
 To enable streaming the ADSB data to the GCS you'll want to check your StreamRate param. In some cases it is already set but it's good to check. These rates are adjustable per telemetry like in the case of having both a high-bandwidth and a low-bandwitdh link attached. The param to adjust the rate would depend on which one your GCS is connected to. In most cases, it is telem1.
 
--  :ref:`SR1_ADSB <SR1_ADSB>` 5 (meaning 5Hz)
+-  :ref:`MAV2_ADSB <MAV2_ADSB>` 5 (meaning 5Hz)
 
 Once operational aircraft within about 50km should appear on the ground
 station map.
 
-.. image:: ../../../images/ADSB_MissionPlanner.jpg
-    :target: ../_images/ADSB_MissionPlanner.jpg
+.. image:: ../../../images/ADSB_MissionPlanner_tooltip.jpg
+    :target: ../_images/ADSB_MissionPlanner_tooltip.jpg
 
 To test the system you can compare with flights shown on
 `flightradar24.com <https://www.flightradar24.com/>`__.
+
+Mission Planner
+===============
+
+Mission Planner shows each aircraft that the vehicle reports in ``ADSB_VEHICLE`` messages as an aircraft icon on the Flight Data map. Hovering over an icon shows its ICAO address, callsign, squawk, altitude, speed, vertical speed, heading and distance from the vehicle. Icons are orange, and turn red when the vehicle reports a high collision threat for that aircraft (see :ref:`Enabling Manned Vehicle Avoidance <common-ads-b-avoidance>` below). Aircraft not reported for 30 seconds are removed.
+
+Mission Planner can also show traffic received at the ground station, and send nearby aircraft from it to the vehicle. See :ref:`ADS-B Traffic in Mission Planner <planner:mission-planner-ground-control-station>`.
 
 ADSB-out configuration
 ======================================
@@ -100,6 +115,10 @@ In many cases the defaults are OK and you don't need to change any of these exce
 
 There are additional MAVLink messages for ADSB in uavionix.xml to allow a GCS to set all of these options. Namely, msg UAVIONIX_ADSB_OUT_CFG and UAVIONIX_ADSB_OUT_DYNAMIC where the _cfg is the only place where you can assign a custom callsign.
 
+.. note:: Mission Planner's transponder tab will not send correct messages to Sagetech's XP series transponders. In order to change operating mode, Sagetech's Engineering GUI can be used to set the transponder to ALT mode to ensure transmission is working with the flight controller.
+
+.. _common-ads-b-avoidance:
+
 Enabling Manned Vehicle Avoidance
 =================================
 
@@ -110,13 +129,13 @@ To enable this feature connect with a Ground Station and set the following param
 -  :ref:`AVD_ENABLE <AVD_ENABLE>`: set to "1" to enable ADS-B based avoidance (param refresh may be necessary after setting this)
 -  :ref:`AVD_F_DIST_XY <AVD_F_DIST_XY>`: the horizontal distance in meters that should be considered a near-miss
 -  :ref:`AVD_F_DIST_Z <AVD_F_DIST_Z>`: the vertical distance in meters above or below the vehicle that should be considered a near-miss
--  :ref:`AVD_F_TIME <AVD_F_TIME>`: how many seconds in advance of a projected near-miss (based on the vehicle's current position and velocity) the vehicle should begin the ``AVD_F_ACTION``.
+-  :ref:`AVD_F_TIME <AVD_F_TIME>`: how many seconds in advance of a projected near-miss (based on the vehicle's current position and velocity) the vehicle should begin the :ref:`AVD_F_ACTION<AVD_F_ACTION>`.
 -  :ref:`AVD_F_ACTION <AVD_F_ACTION>`: controls how the vehicle should respond to a projected near-miss (i.e. 2:Climb Or Descend, 3:Move Horizontally, 4:Move Perpendicularly in 3D, 5:RTL or 6:Hover)
 -  :ref:`AVD_F_RCVRY <AVD_F_RCVRY>`: sets how the vehicle will behave after the vehicle has cleared the near-miss area (i.e. 1 = resume previous flight mode)
 
 Note: there are equivalent "Warn" parameters (i.e. AVD_W_DIST_XY) that can be used to adjust when warnings to the pilot will appear on the ground station.
 
-In ArduPilot firmware versions 4.0 and later, the entry into this mode can be enabled or disabled via an RC channel switch by setting the channel's RCx_OPTION = 38 (ADSB Avoidance En). If the RC PWM is >1800us, then entry into this mode is enabled if a threat presents.
+The entry into this mode can be enabled or disabled via an RC channel switch by setting the channel's RCx_OPTION = 38 (ADSB Avoidance En). If the RC PWM is >1800us, then entry into this mode is enabled if a threat presents.
 
 
    ..  youtube:: quomxCIPP74
@@ -132,8 +151,9 @@ enabled, the detected vehicle list is checked once per second for potential conf
 Developer information including Simulation
 ==========================================
 The data is transmitted via the `ADSB_VEHICLE message <https://mavlink.io/en/messages/common.html#ADSB_VEHICLE>`__. When
-received by ArduPilot, it is streamed out using the ``SRx_ADSB`` value where x is the telemetry port number and the
-value is how many vehicles per second to be streamed. If using telem1 the streamrate param would be ``SR1_ADSB``. The list will not repeat any faster than 1 second. This
+received by ArduPilot, it is streamed out using the ``MAVx_ADSB`` value, where x is the MAVLink port instance (MAV1 is
+normally SERIAL0/USB) and the value is how many vehicles per second to be streamed. If using TELEM1 (SERIAL1) the streamrate
+param would normally be :ref:`MAV2_ADSB<MAV2_ADSB>` (``SR1_ADSB`` in firmware 4.6 and earlier). The list will not repeat any faster than 1 second. This
 flexibility is useful to conserve bandwidth on data links but also allow maximum update rate for high-speed links
 such as an on-board companion computer.
 
@@ -145,8 +165,8 @@ an older version, use:
 
     sudo pip install --upgrade pymavlink MAVProxy
 
-Set the number of aircraft to simulate using the ``SIM_ADSB_COUNT`` parameter. Ping2020 simulation support
-can be enabled by setting parameter `'SIM_ADSB_TX``. Other simulation options for ADS-B are present, all
+Set the number of aircraft to simulate using the :ref:`SIM_ADSB_COUNT<SIM_ADSB_COUNT>` parameter. Ping2020 simulation support
+can be enabled by setting parameter :ref:`SIM_ADSB_TX <SIM_ADSB_TX>`. Other simulation options for ADS-B are present, all
 starting with ``SIM_ADSB_``.
 
 Plugging in a hardware ADS-B receiver to your computer using a USB-to-Serial converter, or using the PingUSB, will allow you to overlay real ADS-B
@@ -154,7 +174,7 @@ traffic into the simulation.  You might invoke SITL in this way to achieve this 
 
 ::
 
-   sim_vehicle.py -v ArduCopter -A "--uartC uart:$SERIAL_DEVICE:57600"
+   sim_vehicle.py -v ArduCopter -A "--serial3 uart:$SERIAL_DEVICE:57600"
 
 Where SERIAL_DEVICE might be /dev/serial/by-id/usb-FTDI_FT232R_USB_UART_A4008ZND-if00-port0 on a Linux system (find a list of valid serial devices with the command ``ls /dev/serial/by-id/*`` or ``ls /dev/ttyS*`` for a COM port on Cygwin).  Once SITL has started it may be necessary to set the ``SERIAL3_`` parameters:
 

@@ -65,7 +65,7 @@ Creating and editing common pages is similar to editing other pages except:
       [xcopywiki destination="copter,plane"]
 
 - If no copywiki shortcode is specified, common pages are automatically copied to the copter, 
-  plane and rover wikis
+  plane, rover, and sub wikis
 
 - Vehicle-specific content can be added to the common topic using the
   ``site`` shortcode. Text that is not applicable to a target wiki is stripped out 
@@ -287,8 +287,11 @@ to link to this anchor defined other wikis you would do:
 
 .. tip::
 
-    For links within a wiki and in most common topics you can use the "bare" format. Sometimes
-    you will need to explicitly specify a target wiki.
+    A "bare" link (no wiki prefix) only links to an anchor in the wiki being built; it never
+    falls back to another wiki, and the build reports an "undefined label" warning if the anchor
+    is missing. In a common topic, a bare link's anchor must exist on every wiki the page is
+    copied to. If it only exists on some of them, put the link in a ``[site wiki="..."]`` block
+    for those wikis, or add the prefix of the wiki that has the page.
 
 
 External links
@@ -359,7 +362,7 @@ Our general advice for images is:
 - Use captions ("figure directive") where possible
 - Link to the image if it is larger than can be displayed on the page.
 - Name the file using all lower case, and underscores between words.
-- Name the file "descriptively" so it is easy to find, and possibly re-use. 
+- Name the file "descriptively" so it is easy to find, and possibly reuse. 
   A name like **planner2_flight_screen.jpg** is much more useful than **image1.jpg**.
 - To change an image, simply replace the file in the source tree and commit the change.
     
@@ -381,4 +384,26 @@ Note that the path is absolute, and relative to the source directory for the wik
 
     .. image:: /images/image_file_name.jpg
 
-[copywiki destination="copter,plane,rover,planner,planner2,antennatracker,dev,ardupilot,mavproxy"]
+Embedding YouTube videos in your wiki pages
+-------------------------------------------
+
+YouTube videos are embedded with the ``youtube`` directive, which takes the video's
+ID (the part of the URL after ``watch?v=`` or after ``youtu.be/``), not the full URL:
+
+.. code-block:: rst
+
+    ..  youtube:: zJbephAEFWQ
+        :width: 100%
+
+Our general advice for videos is:
+
+- Always set ``:width: 100%`` so the player scales with the page and stays usable on
+  narrow screens. Do not set ``:height:``, the aspect ratio is preserved automatically.
+- Give the video a short introduction in the text above it. The video should support the
+  written instructions, not replace them, since readers may have video blocked.
+- Prefer videos from the ArduPilot channel or from the developer of the feature being
+  described. Third party videos can go stale or be removed without warning.
+- Where a page has several videos, put them under their own **Videos** heading at the
+  bottom of the page rather than scattering them through the instructions.
+
+[copywiki destination="copter,plane,rover,sub,blimp,planner,planner2,antennatracker,dev,ardupilot,mavproxy"]
